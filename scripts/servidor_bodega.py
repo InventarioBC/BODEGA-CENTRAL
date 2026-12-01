@@ -606,6 +606,7 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                     "total_items": len(consolidated),
                     "items": consolidated,
                     "pallets": photo_map,
+                    "val_info": getattr(gen, "LAST_VALUATION_INFO", {}),
                     "server_time": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
                     "last_updated": LAST_SERVER_UPDATE
                 })

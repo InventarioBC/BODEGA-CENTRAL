@@ -19,8 +19,129 @@ MAPEO_FOTOS_FILE = FOTOS_DIR / "mapeo_fotos.json"
 OUT_HTML = BASE_DIR / "Buscador_Bodega_Central.html"
 OUT_XLSX = BASE_DIR / "Inventario_Consolidado_Bodega_Central.xlsx"
 MASTER_CATALOG: list[dict] = []
+VALUATION_CACHE_FILE = DATOS_DIR / "valorizacion_bodega_central.json"
+REPORT_INV_DIRS = [Path(r"C:\Bodega\downloads"), Path(r"C:\Users\Bodeg\Downloads")]
+LAST_VALUATION_INFO: dict = {"fecha": "", "total": 0.0, "total_56": 0.0, "total_121": 0.0}
 
 DEFAULT_PHOTO_MAPPING = {}
+
+
+def load_valuation_data() -> dict:
+    """Carga los PPP y valores de stock para Bodegas 56 y 121 (Bodega Central).
+
+    Usa el reporte_inventario_*.xlsx más reciente si es más nuevo que el caché JSON,
+    guardando un caché ligero en datos_origen/valorizacion_bodega_central.json.
+    """
+    cache_data = {"fecha": "", "source_mtime": 0.0, "items": {"56": {}, "121": {}}}
+    if VALUATION_CACHE_FILE.exists():
+        try:
+            loaded = json.loads(VALUATION_CACHE_FILE.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and isinstance(loaded.get("items"), dict):
+                cache_data = loaded
+        except Exception as e:
+            print(f"[WARN] Error leyendo caché de valorización: {e}")
+
+    report_candidates: list[Path] = []
+    for rdir in REPORT_INV_DIRS:
+        if rdir.exists():
+            report_candidates.extend(rdir.glob("reporte_inventario_*.xlsx"))
+            report_candidates.extend(rdir.glob("ReporteInventario-*.xlsx"))
+
+    if not report_candidates:
+        return cache_data
+
+    report_candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    latest_rep = report_candidates[0]
+    latest_mtime = latest_rep.stat().st_mtime
+
+    cache_mtime = VALUATION_CACHE_FILE.stat().st_mtime if VALUATION_CACHE_FILE.exists() else 0.0
+    if cache_data.get("items", {}).get("56") and latest_mtime <= cache_mtime + 1.0:
+        return cache_data
+
+    try:
+        wb = openpyxl.load_workbook(latest_rep, read_only=True, data_only=True)
+        ws = wb["InventarioFechaStock"] if "InventarioFechaStock" in wb.sheetnames else wb.active
+        row_iter = ws.iter_rows(values_only=True)
+
+        val_fecha = ""
+        header_idx = None
+        col_map: dict[str, int] = {}
+
+        for r_idx, row in enumerate(row_iter):
+            if r_idx == 1 and row and len(row) > 1 and row[1]:
+                val_fecha = clean_str(row[1])
+            if r_idx < 10 and row:
+                norm_cells = [strip_accents(clean_str(c).lower()) for c in row]
+                if "bodega" in norm_cells and "codigo" in norm_cells and "stock valorizado" in norm_cells:
+                    header_idx = r_idx
+                    for ci, cn in enumerate(norm_cells):
+                        if cn == "bodega":
+                            col_map["bod"] = ci
+                        elif cn == "codigo":
+                            col_map["cod"] = ci
+                        elif "centro gestion" in cn:
+                            col_map["cg"] = ci
+                        elif cn == "stock":
+                            col_map["stk"] = ci
+                        elif cn == "ppp":
+                            col_map["ppp"] = ci
+                        elif "stock valorizado" in cn:
+                            col_map["val"] = ci
+                    break
+
+        if header_idx is None or "cod" not in col_map or "val" not in col_map:
+            wb.close()
+            return cache_data
+
+        items_out: dict[str, dict[str, dict]] = {"56": {}, "121": {}}
+        max_col = max(col_map.values())
+        for row in row_iter:
+            if not row or len(row) <= max_col:
+                continue
+            cg_norm = strip_accents(clean_str(row[col_map["cg"]]).lower()) if "cg" in col_map else ""
+            if "bodega central" not in cg_norm:
+                continue
+            bod_raw = clean_str(row[col_map["bod"]])
+            bod_norm = strip_accents(bod_raw.lower())
+            if "electric" not in bod_norm:
+                continue
+            cc = detect_bodega_from_row(bod_raw, "")
+            if cc not in ("56", "121"):
+                continue
+
+            cod = clean_str(row[col_map["cod"]]).upper()
+            if not cod:
+                continue
+            stk = parse_number(row[col_map["stk"]]) if "stk" in col_map else 0.0
+            ppp = parse_number(row[col_map["ppp"]]) if "ppp" in col_map else 0.0
+            val = parse_number(row[col_map["val"]])
+
+            prev = items_out[cc].get(cod)
+            if prev:
+                prev["stk"] += stk
+                prev["val"] += val
+                if ppp > 0:
+                    prev["ppp"] = ppp
+            else:
+                items_out[cc][cod] = {"stk": stk, "ppp": ppp, "val": val}
+
+        wb.close()
+
+        if items_out["56"] or items_out["121"]:
+            new_cache = {
+                "fecha": val_fecha,
+                "source_file": latest_rep.name,
+                "source_mtime": latest_mtime,
+                "items": items_out,
+            }
+            DATOS_DIR.mkdir(parents=True, exist_ok=True)
+            VALUATION_CACHE_FILE.write_text(json.dumps(new_cache, ensure_ascii=False), encoding="utf-8")
+            return new_cache
+    except Exception as e:
+        print(f"[WARN] Error leyendo valorización desde {latest_rep}: {e}")
+
+    return cache_data
+
 
 
 def load_photo_mapping() -> dict[str, dict]:
@@ -459,8 +580,13 @@ def consolidate_inventory(
             item["c121"] = max(item["c121"], r["crit"])
             item["h121"] = 1
 
-    global MASTER_CATALOG
+    global MASTER_CATALOG, LAST_VALUATION_INFO
     MASTER_CATALOG = []
+    val_data = load_valuation_data()
+    val_items = val_data.get("items", {})
+    val_56_map = val_items.get("56", {})
+    val_121_map = val_items.get("121", {})
+
     consolidated = []
     for item in by_code.values():
         item["st"] = round(item["s56"] + item["s121"], 2)
@@ -483,6 +609,33 @@ def consolidate_inventory(
         # Regla: Excluir artículos sin stock (solo materiales con stock > 0)
         if item["sd"] <= 0:
             continue
+
+        # Valorización (Stock Valorizado / PPP desde reporte iConstruye)
+        cod = item["c"]
+        info56 = val_56_map.get(cod)
+        info121 = val_121_map.get(cod)
+        ppp56 = info56.get("ppp", 0.0) if info56 else 0.0
+        ppp121 = info121.get("ppp", 0.0) if info121 else 0.0
+        ppp_fallback = ppp56 or ppp121
+
+        v56 = 0.0
+        if item["d56"] > 0:
+            if info56 and abs(item["d56"] - info56.get("stk", 0.0)) < 0.01:
+                v56 = info56.get("val", 0.0)
+            else:
+                v56 = item["d56"] * (ppp56 or ppp_fallback)
+
+        v121 = 0.0
+        if item["d121"] > 0:
+            if info121 and abs(item["d121"] - info121.get("stk", 0.0)) < 0.01:
+                v121 = info121.get("val", 0.0)
+            else:
+                v121 = item["d121"] * (ppp121 or ppp_fallback)
+
+        item["ppp"] = round(ppp_fallback, 2)
+        item["v56"] = round(v56, 2)
+        item["v121"] = round(v121, 2)
+        item["vt"] = round(v56 + v121, 2)
 
         item["w"] = "56+121" if (item["d56"] > 0 and item["d121"] > 0) else ("56" if item["d56"] > 0 else "121")
         thr = item["sc"] if item["sc"] > 0 else smart_low_threshold(item["u"])
@@ -545,6 +698,13 @@ def consolidate_inventory(
             + (" " + item["pallet_lbl"] if item["pallet_lbl"] else "")
         ).strip()
         consolidated.append(item)
+
+    LAST_VALUATION_INFO = {
+        "fecha": val_data.get("fecha", ""),
+        "total_56": round(sum(x["v56"] for x in consolidated), 2),
+        "total_121": round(sum(x["v121"] for x in consolidated), 2),
+        "total": round(sum(x["vt"] for x in consolidated), 2),
+    }
 
     consolidated.sort(key=lambda x: (-x["sd"], -x["g_cnt"], x["c"]))
     return consolidated
@@ -701,6 +861,25 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
     low_count = sum(1 for it in items if it["low"] == 1)
     total_guides = sum(it["g_cnt"] for it in items)
 
+    total_val_56 = round(sum(float(it.get("v56", 0.0) or 0.0) for it in items))
+    total_val_121 = round(sum(float(it.get("v121", 0.0) or 0.0) for it in items))
+    total_val_all = round(sum(float(it.get("vt", 0.0) or 0.0) for it in items))
+    val_fecha = clean_str(LAST_VALUATION_INFO.get("fecha", ""))
+
+    def fmt_clp(amount: float) -> str:
+        return "$" + f"{round(amount):,}".replace(",", ".")
+
+    val_total_str = fmt_clp(total_val_all)
+    val_56_str = fmt_clp(total_val_56)
+    val_121_str = fmt_clp(total_val_121)
+    val_fecha_label = f"Valorizado PPP al {val_fecha}" if val_fecha else "Valorizado PPP iConstruye"
+    val_meta_json = json.dumps({
+        "fecha": val_fecha,
+        "total_56": total_val_56,
+        "total_121": total_val_121,
+        "total": total_val_all,
+    }, ensure_ascii=False)
+
     categories = sorted({it["cat"] for it in items})
     unit_totals: dict[str, float] = {}
     for it in items:
@@ -778,6 +957,40 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         .header-box {{ background: linear-gradient(135deg, #6C8299 0%, #586F86 100%); color: white; padding: 22px 26px; border-radius: 14px; margin-bottom: 16px; box-shadow: 0 4px 18px rgba(88, 111, 134, 0.16); border: 1px solid rgba(255,255,255,0.18); }}
         .card-stat {{ border: 1px solid #E5EDF4; border-radius: 12px; box-shadow: 0 2px 8px rgba(88, 111, 134, 0.05); transition: transform 0.15s, box-shadow 0.15s; cursor: pointer; background: #FFFFFF; }}
         .card-stat:hover {{ transform: translateY(-2px); box-shadow: 0 6px 14px rgba(88, 111, 134, 0.1); }}
+
+        .valuation-banner-card {{
+            background: linear-gradient(135deg, #FFFFFF 0%, #F2F8F5 100%);
+            border: 1px solid #C6DFD1;
+            border-left: 5px solid #2D7A56;
+            border-radius: 12px;
+            padding: 12px 18px;
+            box-shadow: 0 2px 10px rgba(45, 122, 86, 0.07);
+            margin-bottom: 14px;
+        }}
+        .valuation-amount {{
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #1F5E40;
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }}
+        .valuation-sub-pill {{
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #FFFFFF;
+            border: 1px solid #D3E3DC;
+            border-radius: 20px;
+            padding: 4px 11px;
+            font-size: 0.8rem;
+            color: #334E5E;
+            font-weight: 600;
+        }}
+        @media (max-width: 768px) {{
+            .valuation-banner-card {{ padding: 10px 12px !important; margin-bottom: 10px !important; }}
+            .valuation-amount {{ font-size: 1.28rem !important; }}
+            .valuation-sub-pill {{ font-size: 0.72rem !important; padding: 3px 8px !important; }}
+        }}
 
         .kpi-stat-active {{ border-top: 4px solid #7E99B2 !important; }}
         .kpi-stat-56 {{ border-top: 4px solid #78B7D0 !important; }}
@@ -1073,6 +1286,34 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             </div>
         </div>
 
+        <!-- Cuadro Resumen Valor Total de Materiales en Bodega Central -->
+        <div class="valuation-banner-card" id="bodegaValuationCard">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2 gap-md-3">
+                    <span class="rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:42px; height:42px; background:#E3F2EA; color:#2D7A56; border:1px solid #B7DEC8;">
+                        <i class="bi bi-cash-coin fs-4"></i>
+                    </span>
+                    <div>
+                        <div class="small fw-bold text-uppercase" style="color:#4A657E; letter-spacing:0.4px; font-size:0.74rem;">
+                            Valor Total Materiales en Bodega Central
+                        </div>
+                        <div class="valuation-amount" id="kpiValTotalBanner">{val_total_str}</div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="valuation-sub-pill" title="Valorizado Bodega N° 56 Departamento Eléctrico">
+                        <i class="bi bi-building text-info"></i> Bod. 56: <strong id="kpiVal56Banner" style="color:#28728F;">{val_56_str}</strong>
+                    </span>
+                    <span class="valuation-sub-pill" title="Valorizado Bodega N° 121 Departamento Eléctrico">
+                        <i class="bi bi-building text-success"></i> Bod. 121: <strong id="kpiVal121Banner" style="color:#2D7A56;">{val_121_str}</strong>
+                    </span>
+                    <span class="small text-muted ms-1" id="kpiValFechaBanner" style="font-size:0.75rem;">
+                        <i class="bi bi-calendar-check me-1"></i>{val_fecha_label}
+                    </span>
+                </div>
+            </div>
+        </div>
+
         <!-- VISTA 1: BULTOS Y PALLETS (PRINCIPAL) -->
         <div id="viewCamera" style="display:block;">
             <!-- Hero Banner con Control de Bultos y Botón Registrar Nuevo Bulto -->
@@ -1347,6 +1588,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <span class="small fw-bold" style="color:#28728F;">BODEGA N° 56</span>
                     <h3 class="my-1 fw-bold kpi-num-56" id="kpi56">{b56_active:,}</h3>
                     <small class="text-muted">Ítems con stock en 56</small>
+                    <div class="small fw-bold mt-1" style="color:#28728F;" id="kpi56ValSub">{val_56_str}</div>
                 </div>
             </div>
             <div class="col-md-3 col-6">
@@ -1354,6 +1596,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <span class="small fw-bold" style="color:#2D7A56;">BODEGA N° 121</span>
                     <h3 class="my-1 fw-bold kpi-num-121" id="kpi121">{b121_active:,}</h3>
                     <small class="text-muted">Ítems con stock en 121</small>
+                    <div class="small fw-bold mt-1" style="color:#2D7A56;" id="kpi121ValSub">{val_121_str}</div>
                 </div>
             </div>
             <div class="col-md-3 col-6">
@@ -1882,6 +2125,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
     <script>
         let INVENTORY_DATA = {catalog_json};
         let ALL_CATALOG = {master_catalog_json};
+        let VALUATION_META = {val_meta_json};
         const BACKEND_TUNNEL_URL = '{tunnel_url}';
         function getApiUrl(endpoint) {{
             if (!endpoint.startsWith('/')) endpoint = '/' + endpoint;
@@ -1937,6 +2181,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             return Number(n || 0).toLocaleString('es-CL', {{ maximumFractionDigits: 2 }});
         }}
 
+        function fmtClp(n) {{
+            return '$' + Math.round(Number(n || 0)).toLocaleString('es-CL');
+        }}
+
         function smartThreshold(unit) {{
             const u = (unit || '').toUpperCase();
             if (u === 'ML' || u === 'MT' || u === 'M') return 300;
@@ -1965,6 +2213,29 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             document.getElementById('kpiLow').textContent = INVENTORY_DATA.filter(it => it.low === 1).length.toLocaleString('es-CL');
             const totalG = INVENTORY_DATA.reduce((acc, it) => acc + (it.g_cnt || 0), 0);
             document.getElementById('kpiGuidesSub').textContent = `Guías y traspasos: ${{totalG.toLocaleString('es-CL')}}`;
+
+            let val56 = INVENTORY_DATA.reduce((acc, it) => acc + Number(it.v56 || 0), 0);
+            let val121 = INVENTORY_DATA.reduce((acc, it) => acc + Number(it.v121 || 0), 0);
+            let valTot = INVENTORY_DATA.reduce((acc, it) => acc + Number(it.vt || 0), 0);
+            if (valTot === 0 && typeof VALUATION_META === 'object' && VALUATION_META && Number(VALUATION_META.total || 0) > 0) {{
+                val56 = Number(VALUATION_META.total_56 || 0);
+                val121 = Number(VALUATION_META.total_121 || 0);
+                valTot = Number(VALUATION_META.total || 0);
+            }}
+            const elTot = document.getElementById('kpiValTotalBanner');
+            if (elTot) elTot.textContent = fmtClp(valTot);
+            const el56B = document.getElementById('kpiVal56Banner');
+            if (el56B) el56B.textContent = fmtClp(val56);
+            const el121B = document.getElementById('kpiVal121Banner');
+            if (el121B) el121B.textContent = fmtClp(val121);
+            const el56S = document.getElementById('kpi56ValSub');
+            if (el56S) el56S.textContent = fmtClp(val56);
+            const el121S = document.getElementById('kpi121ValSub');
+            if (el121S) el121S.textContent = fmtClp(val121);
+            const elF = document.getElementById('kpiValFechaBanner');
+            if (elF && typeof VALUATION_META === 'object' && VALUATION_META && VALUATION_META.fecha) {{
+                elF.innerHTML = `<i class="bi bi-calendar-check me-1"></i>Valorizado PPP al ${{VALUATION_META.fecha}}`;
+            }}
 
             const unitMap = {{}};
             active.forEach(it => {{
@@ -6089,6 +6360,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                 // 1. Actualizar el inventario global en memoria
                 INVENTORY_DATA = data.items;
+                if (data.val_info) {{
+                    VALUATION_META = data.val_info;
+                }}
 
                 // 2. Actualizar sellos de tiempo
                 if (data.sync_ts) {{
