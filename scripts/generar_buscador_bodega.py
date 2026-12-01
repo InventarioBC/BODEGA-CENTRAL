@@ -42,6 +42,12 @@ def load_valuation_data() -> dict:
             print(f"[WARN] Error leyendo caché de valorización: {e}")
 
     report_candidates: list[Path] = []
+    shared_val_xlsx = DATOS_DIR / "valorizacion_bodega_central.xlsx"
+    if shared_val_xlsx.exists():
+        report_candidates.append(shared_val_xlsx)
+    bc_dl_dir = Path(r"C:\Bodega\downloads\bodega_central")
+    if bc_dl_dir.exists():
+        report_candidates.extend(bc_dl_dir.glob("valorizacion_bc_*.xlsx"))
     for rdir in REPORT_INV_DIRS:
         if rdir.exists():
             report_candidates.extend(rdir.glob("reporte_inventario_*.xlsx"))
