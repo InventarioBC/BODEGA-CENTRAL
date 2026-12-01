@@ -43,40 +43,6 @@
         .card-stat { border: 1px solid #E5EDF4; border-radius: 12px; box-shadow: 0 2px 8px rgba(88, 111, 134, 0.05); transition: transform 0.15s, box-shadow 0.15s; cursor: pointer; background: #FFFFFF; }
         .card-stat:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(88, 111, 134, 0.1); }
 
-        .valuation-banner-card {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F2F8F5 100%);
-            border: 1px solid #C6DFD1;
-            border-left: 5px solid #2D7A56;
-            border-radius: 12px;
-            padding: 12px 18px;
-            box-shadow: 0 2px 10px rgba(45, 122, 86, 0.07);
-            margin-bottom: 14px;
-        }
-        .valuation-amount {
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #1F5E40;
-            letter-spacing: -0.3px;
-            line-height: 1.1;
-        }
-        .valuation-sub-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #FFFFFF;
-            border: 1px solid #D3E3DC;
-            border-radius: 20px;
-            padding: 4px 11px;
-            font-size: 0.8rem;
-            color: #334E5E;
-            font-weight: 600;
-        }
-        @media (max-width: 768px) {
-            .valuation-banner-card { padding: 10px 12px !important; margin-bottom: 10px !important; }
-            .valuation-amount { font-size: 1.28rem !important; }
-            .valuation-sub-pill { font-size: 0.72rem !important; padding: 3px 8px !important; }
-        }
-
         .kpi-stat-active { border-top: 4px solid #7E99B2 !important; }
         .kpi-stat-56 { border-top: 4px solid #78B7D0 !important; }
         .kpi-stat-121 { border-top: 4px solid #86C1A4 !important; }
@@ -371,34 +337,6 @@
             </div>
         </div>
 
-        <!-- Cuadro Resumen Valor Total de Materiales en Bodega Central -->
-        <div class="valuation-banner-card" id="bodegaValuationCard">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div class="d-flex align-items-center gap-2 gap-md-3">
-                    <span class="rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:42px; height:42px; background:#E3F2EA; color:#2D7A56; border:1px solid #B7DEC8;">
-                        <i class="bi bi-cash-coin fs-4"></i>
-                    </span>
-                    <div>
-                        <div class="small fw-bold text-uppercase" style="color:#4A657E; letter-spacing:0.4px; font-size:0.74rem;">
-                            Valor Total Materiales en Bodega Central
-                        </div>
-                        <div class="valuation-amount" id="kpiValTotalBanner">$481.548.277</div>
-                    </div>
-                </div>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <span class="valuation-sub-pill" title="Valorizado Bodega N° 56 Departamento Eléctrico">
-                        <i class="bi bi-building text-info"></i> Bod. 56: <strong id="kpiVal56Banner" style="color:#28728F;">$437.145.923</strong>
-                    </span>
-                    <span class="valuation-sub-pill" title="Valorizado Bodega N° 121 Departamento Eléctrico">
-                        <i class="bi bi-building text-success"></i> Bod. 121: <strong id="kpiVal121Banner" style="color:#2D7A56;">$44.402.354</strong>
-                    </span>
-                    <span class="small text-muted ms-1" id="kpiValFechaBanner" style="font-size:0.75rem;">
-                        <i class="bi bi-calendar-check me-1"></i>Valorizado PPP al 30-11-2026 17:04
-                    </span>
-                </div>
-            </div>
-        </div>
-
         <!-- VISTA 1: BULTOS Y PALLETS (PRINCIPAL) -->
         <div id="viewCamera" style="display:block;">
             <!-- Hero Banner con Control de Bultos y Botón Registrar Nuevo Bulto -->
@@ -662,10 +600,11 @@
         <!-- KPI Dashboard Cards Pastel -->
         <div class="row g-3 mb-3">
             <div class="col-md-3 col-6">
-                <div class="card card-stat kpi-stat-active p-3 text-center" onclick="quickSetStock('all')">
+                <div class="card card-stat kpi-stat-active p-3 text-center" onclick="quickSetStock('all')" title="Valorizado PPP al 30-11-2026 17:04">
                     <span class="small fw-bold" style="color:#5A738E;">MATERIALES CON STOCK</span>
                     <h3 class="my-1 fw-bold kpi-num-active" id="kpiActive">188</h3>
                     <small class="text-secondary" id="kpiCatalogSub">Bodega Central (56 + 121)</small>
+                    <div class="small fw-bold mt-1" style="color:#4A657E;" id="kpiTotalValSub">$481.548.277</div>
                 </div>
             </div>
             <div class="col-md-3 col-6">
@@ -1307,20 +1246,12 @@
                 val121 = Number(VALUATION_META.total_121 || 0);
                 valTot = Number(VALUATION_META.total || 0);
             }
-            const elTot = document.getElementById('kpiValTotalBanner');
-            if (elTot) elTot.textContent = fmtClp(valTot);
-            const el56B = document.getElementById('kpiVal56Banner');
-            if (el56B) el56B.textContent = fmtClp(val56);
-            const el121B = document.getElementById('kpiVal121Banner');
-            if (el121B) el121B.textContent = fmtClp(val121);
+            const elTotS = document.getElementById('kpiTotalValSub');
+            if (elTotS) elTotS.textContent = fmtClp(valTot);
             const el56S = document.getElementById('kpi56ValSub');
             if (el56S) el56S.textContent = fmtClp(val56);
             const el121S = document.getElementById('kpi121ValSub');
             if (el121S) el121S.textContent = fmtClp(val121);
-            const elF = document.getElementById('kpiValFechaBanner');
-            if (elF && typeof VALUATION_META === 'object' && VALUATION_META && VALUATION_META.fecha) {
-                elF.innerHTML = `<i class="bi bi-calendar-check me-1"></i>Valorizado PPP al ${VALUATION_META.fecha}`;
-            }
 
             const unitMap = {};
             active.forEach(it => {
