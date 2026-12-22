@@ -1161,27 +1161,33 @@
         }
 
         async function fetchAutoBackendUrl() {
-            try {
-                const res = await fetch('https://raw.githubusercontent.com/InventarioBC/BODEGA-CENTRAL/main/url_celular.txt?t=' + Date.now(), { cache: 'no-store' });
-                if (res.ok) {
-                    const text = await res.text();
-                    for (const line of text.split('\n')) {
-                        if (line.includes('trycloudflare.com') || line.includes('lhr.life')) {
-                            const m = line.match(/https:\/\/[^\s]+/);
-                            if (m) {
-                                const newUrl = m[0].split('?')[0].trim();
-                                if (newUrl) {
-                                    if (newUrl !== localStorage.getItem('bodega_backend_url')) {
-                                        localStorage.setItem('bodega_backend_url', newUrl);
-                                        console.log('[BACKEND] URL del servidor actualizada automticamente:', newUrl);
+            const sources = [
+                'https://inventariobc.github.io/BODEGA-CENTRAL/url_celular.txt?t=' + Date.now(),
+                'https://raw.githubusercontent.com/InventarioBC/BODEGA-CENTRAL/main/url_celular.txt?t=' + Date.now()
+            ];
+            for (const srcUrl of sources) {
+                try {
+                    const res = await fetch(srcUrl, { cache: 'no-store' });
+                    if (res.ok) {
+                        const text = await res.text();
+                        for (const line of text.split('\n')) {
+                            if (line.includes('trycloudflare.com') || line.includes('lhr.life')) {
+                                const m = line.match(/https:\/\/[^\s]+/);
+                                if (m) {
+                                    const newUrl = m[0].split('?')[0].trim();
+                                    if (newUrl) {
+                                        if (newUrl !== localStorage.getItem('bodega_backend_url')) {
+                                            localStorage.setItem('bodega_backend_url', newUrl);
+                                            console.log('[BACKEND] URL del servidor actualizada automticamente:', newUrl);
+                                        }
+                                        return newUrl;
                                     }
-                                    return newUrl;
                                 }
                             }
                         }
                     }
-                }
-            } catch(e) {}
+                } catch(e) {}
+            }
             return null;
         }
         let whFilter = 'all';
