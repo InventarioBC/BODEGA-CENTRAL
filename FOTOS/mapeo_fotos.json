@@ -252,7 +252,7 @@
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "BULTO 7.jpeg",
+        "foto": "FOTOS/BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( BLANCO ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
@@ -276,7 +276,7 @@
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "BULTO 7.jpeg",
+        "foto": "FOTOS/BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
@@ -300,7 +300,7 @@
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "BULTO 7.jpeg",
+        "foto": "FOTOS/BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
@@ -318,5 +318,53 @@
     "proveedor": "Dartel",
     "obra": "Sin obra",
     "fecha_registro": "22/12/2026 11:34"
+  },
+  "1UB1385": {
+    "pallets": [
+      {
+        "pallet": "Bulto 9",
+        "ubicacion": "Rack 5A4",
+        "foto": "BULTO 9.jpeg",
+        "descripcion": "GABINETE DE POLIESTER 500 x 400 x 200 mm",
+        "guia": "1808577",
+        "cantidad_pallet": 4.0,
+        "proveedor": "Sonepar",
+        "obra": "Sin obra",
+        "fecha_registro": "22/12/2026 11:38"
+      }
+    ],
+    "pallet": "Bulto 9",
+    "ubicacion": "Rack 5A4",
+    "foto": "BULTO 9.jpeg",
+    "descripcion": "GABINETE DE POLIESTER 500 x 400 x 200 mm",
+    "guia": "1808577",
+    "cantidad_pallet": 4.0,
+    "proveedor": "Sonepar",
+    "obra": "Sin obra",
+    "fecha_registro": "22/12/2026 11:38"
+  },
+  "1UB1971": {
+    "pallets": [
+      {
+        "pallet": "Bulto 9",
+        "ubicacion": "Rack 5A4",
+        "foto": "BULTO 9.jpeg",
+        "descripcion": "CAJA ESTANCA 150 x 150 x 70 mm IP55 S/ENT COD. 11233434",
+        "guia": "1808577",
+        "cantidad_pallet": 12.0,
+        "proveedor": "Sonepar",
+        "obra": "Sin obra",
+        "fecha_registro": "22/12/2026 11:38"
+      }
+    ],
+    "pallet": "Bulto 9",
+    "ubicacion": "Rack 5A4",
+    "foto": "BULTO 9.jpeg",
+    "descripcion": "CAJA ESTANCA 150 x 150 x 70 mm IP55 S/ENT COD. 11233434",
+    "guia": "1808577",
+    "cantidad_pallet": 12.0,
+    "proveedor": "Sonepar",
+    "obra": "Sin obra",
+    "fecha_registro": "22/12/2026 11:38"
   }
 }
