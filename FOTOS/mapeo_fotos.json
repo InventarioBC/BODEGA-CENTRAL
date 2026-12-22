@@ -1007,24 +1007,35 @@
         "proveedor": "Depto. Eléctrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 15:20"
+      },
+      {
+        "pallet": "Bulto 41",
+        "ubicacion": "Rack 6A3",
+        "foto": "BULTO 41.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2\"",
+        "guia": "26071",
+        "cantidad_pallet": 1000.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "22/12/2026 15:21"
       }
     ],
-    "pallet": "Bulto 40",
+    "pallet": "Bulto 41",
     "ubicacion": "Rack 6A3",
-    "foto": "BULTO 40.jpeg",
+    "foto": "BULTO 41.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2\"",
-    "guia": "26061",
-    "cantidad_pallet": 2000.0,
-    "proveedor": "Depto. Eléctrico",
+    "guia": "26071",
+    "cantidad_pallet": 1000.0,
+    "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 15:20"
+    "fecha_registro": "22/12/2026 15:21"
   },
   "1XA0283": {
     "pallets": [
       {
         "pallet": "Bulto 31",
         "ubicacion": "6A3",
-        "foto": "BULTO 31.jpeg",
+        "foto": "FOTOS/BULTO 31.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26088",
         "cantidad_pallet": 1000.0,
@@ -1035,7 +1046,7 @@
       {
         "pallet": "Bulto 32",
         "ubicacion": "Rack 6A3",
-        "foto": "BULTO 32.jpeg",
+        "foto": "FOTOS/BULTO 32.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26065",
         "cantidad_pallet": 1000.0,
@@ -1046,7 +1057,7 @@
       {
         "pallet": "Bulto 33",
         "ubicacion": "Rack 33",
-        "foto": "BULTO 33.jpeg",
+        "foto": "FOTOS/BULTO 33.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26062",
         "cantidad_pallet": 1000.0,
@@ -1057,7 +1068,7 @@
       {
         "pallet": "Bulto 36",
         "ubicacion": "Rack 6A3",
-        "foto": "BULTO 36.jpeg",
+        "foto": "FOTOS/BULTO 36.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26960",
         "cantidad_pallet": 100.0,
@@ -1068,7 +1079,7 @@
       {
         "pallet": "Bulto 37",
         "ubicacion": "Rack 6A3",
-        "foto": "BULTO 37.jpeg",
+        "foto": "FOTOS/BULTO 37.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "25068",
         "cantidad_pallet": 1000.0,
@@ -1079,7 +1090,7 @@
       {
         "pallet": "Bulto 38",
         "ubicacion": "",
-        "foto": "BULTO 38.jpeg",
+        "foto": "FOTOS/BULTO 38.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26074",
         "cantidad_pallet": 1000.0,
@@ -1090,7 +1101,7 @@
       {
         "pallet": "Bulto 40",
         "ubicacion": "Rack 6A3",
-        "foto": "BULTO 40.jpeg",
+        "foto": "FOTOS/BULTO 40.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26061",
         "cantidad_pallet": 1000.0,
@@ -1209,17 +1220,28 @@
         "proveedor": "Depto. Eléctrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 15:20"
+      },
+      {
+        "pallet": "Bulto 41",
+        "ubicacion": "Rack 6A3",
+        "foto": "BULTO 41.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
+        "guia": "26071",
+        "cantidad_pallet": 3200.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "22/12/2026 15:21"
       }
     ],
-    "pallet": "Bulto 40",
+    "pallet": "Bulto 41",
     "ubicacion": "Rack 6A3",
-    "foto": "BULTO 40.jpeg",
+    "foto": "BULTO 41.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
-    "guia": "26061",
-    "cantidad_pallet": 2000.0,
-    "proveedor": "Depto. Eléctrico",
+    "guia": "26071",
+    "cantidad_pallet": 3200.0,
+    "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 15:20"
+    "fecha_registro": "22/12/2026 15:21"
   },
   "1XA0292": {
     "pallets": [
