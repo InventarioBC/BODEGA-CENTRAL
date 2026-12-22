@@ -3588,7 +3588,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             checkServerStatus();
             renderPalletMaterialsList();
             if (!document.getElementById('camPallet').value) {{
-                document.getElementById('camPallet').value = getNextPalletNameClient();
+                const nextLocal = getNextPalletNameClient();
+                document.getElementById('camPallet').value = nextLocal;
+                const bEl = document.getElementById('selectedPalletBadge');
+                if (bEl) bEl.textContent = nextLocal;
             }}
             try {{
                 const res = await fetch(getApiUrl('/api/next_pallet'));
@@ -3596,6 +3599,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     const data = await res.json();
                     if (data.next_pallet_name) {{
                         document.getElementById('camPallet').value = data.next_pallet_name;
+                        const bEl = document.getElementById('selectedPalletBadge');
+                        if (bEl) bEl.textContent = data.next_pallet_name;
                     }}
                 }}
             }} catch (e) {{}}
@@ -3708,19 +3713,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
         function deleteAndClearAllPhotoData() {{
             currentScanSequence++;
-            clearCapturedPhoto();
-            clearMaterialSelection();
-
-            const r = document.getElementById('camRack');
-            if (r) r.value = '';
-            const q = document.getElementById('camQty');
-            if (q) q.value = '';
-            const g = document.getElementById('camGuia');
-            if (g) g.value = '';
-            const p = document.getElementById('camProv');
-            if (p) p.value = '';
-            const o = document.getElementById('camObra');
-            if (o) o.value = '';
+            clearCameraFormInputsOnly();
 
             const ocrInd = document.getElementById('ocrScanIndicator');
             if (ocrInd) ocrInd.style.display = 'none';
@@ -3740,6 +3733,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 upAlert.innerHTML = '';
             }}
             initCameraTab();
+            renderPalletQuickChips();
             showToast('🗑️ Foto eliminada y formulario limpiado correctamente.');
         }}
 
@@ -5012,16 +5006,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function suggestNextPallet() {{
-            let maxNum = 0;
-            const bultoRegex = /(?:bulto|pallet)[\\s\\-_]*(\\d+)/i;
-            INVENTORY_DATA.forEach(it => {{
-                const photos = (it.photos && it.photos.length) ? it.photos : (it.photo ? [it.photo] : []);
-                photos.forEach(ph => {{
-                    const m = (ph.pallet || '').match(bultoRegex);
-                    if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
-                }});
-            }});
-            const nextName = `Bulto ${{maxNum + 1}}`;
+            clearCameraFormInputsOnly();
+            const upAlert = document.getElementById('cameraUploadAlert');
+            if (upAlert) {{
+                upAlert.style.display = 'none';
+                upAlert.innerHTML = '';
+            }}
+            const nextName = getNextPalletNameClient();
             selectOrLoadPallet(nextName);
         }}
 
@@ -5087,9 +5078,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 const data = await resp.json();
 
                 if (data.success && data.found && data.materiales && data.materiales.length > 0) {{
-                    if (data.ubicacion) document.getElementById('camRack').value = data.ubicacion;
-                    if (data.guia) document.getElementById('camGuia').value = data.guia;
-                    if (data.proveedor) document.getElementById('camProv').value = data.proveedor;
+                    window._lastLoadedExistingPallet = cleanName;
+                    document.getElementById('camRack').value = data.ubicacion || '';
+                    document.getElementById('camGuia').value = data.guia || '';
+                    document.getElementById('camProv').value = data.proveedor || '';
                     if (document.getElementById('camObra')) document.getElementById('camObra').value = data.obra || '';
 
                     window.palletMaterialsList = [];
@@ -5113,9 +5105,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         const metaBadge = document.getElementById('photoMetaBadge');
                         if (metaBadge) metaBadge.textContent = `Foto de ${{cleanName}}`;
                     }} else {{
-                        currentCapturedBase64 = '';
-                        document.getElementById('photoEmptyState').style.display = 'flex';
-                        document.getElementById('photoPreviewBox').style.display = 'none';
+                        clearCapturedPhoto();
                     }}
 
                     const matCount = window.palletMaterialsList.length;
@@ -5167,9 +5157,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }});
 
             if (matchingItems.length > 0) {{
-                if (rack) document.getElementById('camRack').value = rack;
-                if (guia) document.getElementById('camGuia').value = guia;
-                if (prov) document.getElementById('camProv').value = prov;
+                window._lastLoadedExistingPallet = cleanName;
+                document.getElementById('camRack').value = rack || '';
+                document.getElementById('camGuia').value = guia || '';
+                document.getElementById('camProv').value = prov || '';
                 if (document.getElementById('camObra')) document.getElementById('camObra').value = obra || '';
 
                 window.palletMaterialsList = [];
@@ -5191,6 +5182,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     document.getElementById('photoPreviewBox').style.display = 'flex';
                     const metaBadge = document.getElementById('photoMetaBadge');
                     if (metaBadge) metaBadge.textContent = `Foto de ${{cleanName}}`;
+                }} else {{
+                    clearCapturedPhoto();
                 }}
 
                 if (statusBanner) {{
@@ -5198,6 +5191,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     statusBanner.innerHTML = `<strong>📦 ${{cleanName}} cargado:</strong> ${{matchingItems.length}} material(es) registrados · Rack: <strong>${{rack || '-'}}</strong>`;
                 }}
             }} else {{
+                if (window._lastLoadedExistingPallet) {{
+                    clearCameraFormInputsOnly();
+                    const pEl = document.getElementById('camPallet');
+                    if (pEl) pEl.value = cleanName;
+                    const bEl = document.getElementById('selectedPalletBadge');
+                    if (bEl) bEl.textContent = cleanName;
+                }}
+                window._lastLoadedExistingPallet = null;
                 if (statusBanner) {{
                     statusBanner.className = 'alert alert-primary border-primary p-2 small mb-2';
                     statusBanner.innerHTML = `<strong>✨ Nuevo Pallet:</strong> ${{cleanName}}. Agrega abajo todos los materiales que contiene.`;
@@ -5293,12 +5294,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     }}
                 }}
 
+                const savedCountOnly = window.palletMaterialsList.length;
                 alertBox.className = 'alert alert-success shadow-sm border-success';
                 alertBox.innerHTML = `
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <div>
                             <h6 class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>¡Contenido de ${{palletVal}} guardado con éxito!</h6>
-                            <p class="mb-0 small">Registrado con <strong>${{window.palletMaterialsList.length}} materiales</strong> en <strong>${{palletVal}} (${{rackVal || 'Sin Rack'}})</strong>. Planilla Excel e inventario actualizados.</p>
+                            <p class="mb-0 small">Registrado con <strong>${{savedCountOnly}} materiales</strong> en <strong>${{palletVal}} (${{rackVal || 'Sin Rack'}})</strong>. Planilla Excel e inventario actualizados.</p>
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="triggerNativeCamera()">
@@ -5310,14 +5312,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         </div>
                     </div>`;
                 alertBox.style.display = 'block';
-                showToast(`¡${{palletVal}} guardado con ${{window.palletMaterialsList.length}} materiales!`);
-                renderRegisteredPalletsGrid();
-                renderPalletQuickChips();
+                showToast(`¡${{palletVal}} guardado con ${{savedCountOnly}} materiales!`);
+                resetCameraForm(true);
                 refreshKpis();
                 applyFilters();
             }} catch(err) {{
                 console.warn("Servidor no disponible directamente, guardando localmente en dispositivo:", err);
 
+                const savedOfflineOnly = window.palletMaterialsList.length;
                 for (const itm of window.palletMaterialsList) {{
                     const locPayload = {{
                         codigo: itm.codigo,
@@ -5366,7 +5368,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <div>
                             <h6 class="fw-bold mb-1"><i class="bi bi-clock-history text-warning me-2"></i>¡Bulto guardado en tu celular!</h6>
-                            <p class="mb-0 small">Guardado seguro en este dispositivo. Se sincronizará con el computador cuando esté conectado.</p>
+                            <p class="mb-0 small">Guardado seguro en este dispositivo (${{savedOfflineOnly}} materiales). Se sincronizará con el computador cuando esté conectado.</p>
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-outline-warning btn-sm fw-bold" onclick="resetCameraForm()">
@@ -5376,8 +5378,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     </div>`;
                 alertBox.style.display = 'block';
                 showToast(`💾 ¡${{palletVal}} guardado en tu celular!`);
-                renderRegisteredPalletsGrid();
-                renderPalletQuickChips();
+                resetCameraForm(true);
                 refreshKpis();
                 applyFilters();
                 setTimeout(fetchAutoBackendUrl, 500);
@@ -5550,6 +5551,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     }}
                 }}
 
+                const savedFirstCode = window.palletMaterialsList[0].codigo;
+                const savedCount = window.palletMaterialsList.length;
                 const savedCodesStr = window.palletMaterialsList.map(m => `[${{m.codigo}}]`).join(' + ');
                 alertBox.className = 'alert alert-success shadow-sm border-success';
                 alertBox.innerHTML = `
@@ -5559,7 +5562,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             <p class="mb-0 small">Guardado como <strong>${{resData.filename}}</strong> para <strong>${{savedCodesStr}}</strong> en <strong>${{palletVal}} (${{rackVal}})</strong>. Inventario y Excel actualizados.</p>
                         </div>
                         <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="viewInInventory('${{window.palletMaterialsList[0].codigo}}')">
+                            <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="viewInInventory('${{savedFirstCode}}')">
                                 <i class="bi bi-eye me-1"></i>Ver en Inventario
                             </button>
                             <button type="button" class="btn btn-outline-success btn-sm fw-bold" onclick="resetCameraForm()">
@@ -5568,16 +5571,16 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         </div>
                     </div>`;
                 alertBox.style.display = 'block';
-                showToast(`¡${{palletVal}} subido exitosamente con ${{window.palletMaterialsList.length}} código(s)!`);
+                showToast(`¡${{palletVal}} subido exitosamente con ${{savedCount}} código(s)!`);
 
-                renderRegisteredPalletsGrid();
-                renderPalletQuickChips();
+                resetCameraForm(true);
                 refreshKpis();
                 applyFilters();
 
             }} catch (err) {{
                 console.warn('Servidor backend no disponible directamente, guardando localmente en dispositivo:', err);
 
+                const savedOfflineCount = window.palletMaterialsList.length;
                 for (const itm of window.palletMaterialsList) {{
                     const locPayload = {{
                         codigo: itm.codigo,
@@ -5610,12 +5613,11 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                 alertBox.className = 'alert alert-info shadow-sm border-info';
                 alertBox.innerHTML = `
-                    <h6 class="fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-2"></i>Guardado en este dispositivo (${{window.palletMaterialsList.length}} códigos)</h6>
+                    <h6 class="fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-2"></i>Guardado en este dispositivo (${{savedOfflineCount}} códigos)</h6>
                     <p class="mb-0 small">Se sincronizarán automáticamente con el servidor y Excel cuando haya conexión.</p>`;
                 alertBox.style.display = 'block';
-                showToast(`Guardado en el dispositivo con ${{window.palletMaterialsList.length}} código(s)`);
-                renderRegisteredPalletsGrid();
-                renderPalletQuickChips();
+                showToast(`Guardado en el dispositivo con ${{savedOfflineCount}} código(s)`);
+                resetCameraForm(true);
                 refreshKpis();
                 applyFilters();
             }} finally {{
@@ -5913,7 +5915,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function prepareLinkPhotoToPallet(palletName) {{
+            window._openingForExistingPallet = true;
             ensureBultoFormOpen();
+            setTimeout(() => {{ window._openingForExistingPallet = false; }}, 400);
             const pInput = document.getElementById('camPallet');
             if (pInput) {{
                 pInput.value = palletName;
@@ -5927,7 +5931,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function addMoreMaterialsToPallet(palletName) {{
+            window._openingForExistingPallet = true;
             ensureBultoFormOpen();
+            setTimeout(() => {{ window._openingForExistingPallet = false; }}, 400);
             const pInput = document.getElementById('camPallet');
             if (pInput) {{
                 pInput.value = palletName;
