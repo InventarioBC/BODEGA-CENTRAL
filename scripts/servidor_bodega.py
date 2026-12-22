@@ -275,7 +275,8 @@ def update_launcher_files(public_url: str, local_ip: str, port: int) -> None:
             try:
                 auto_push_script = Path(r"C:\Bodega\scripts\git_auto_push.py")
                 if auto_push_script.exists():
-                    subprocess.run([sys.executable, str(auto_push_script)], capture_output=True, timeout=45)
+                    cf = 0x08000000 if sys.platform == "win32" else 0
+                    subprocess.run([sys.executable, str(auto_push_script)], capture_output=True, timeout=45, creationflags=cf)
             except Exception:
                 pass
         threading.Thread(target=_bg_push, daemon=True).start()
@@ -298,7 +299,8 @@ def rebuild_inventory_async():
             try:
                 auto_push_script = Path(r"C:\Bodega\scripts\git_auto_push.py")
                 if auto_push_script.exists():
-                    subprocess.run([sys.executable, str(auto_push_script), "Auto: Sincronizar nuevo pallet / foto"], capture_output=True, timeout=60)
+                    cf = 0x08000000 if sys.platform == "win32" else 0
+                    subprocess.run([sys.executable, str(auto_push_script), "Auto: Sincronizar nuevo pallet / foto"], capture_output=True, timeout=60, creationflags=cf)
             except Exception as e_push:
                 print(f"[WARN] Error al auto-push de pallet a GitHub: {e_push}")
         except Exception as e_reb:
