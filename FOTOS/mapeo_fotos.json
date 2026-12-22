@@ -4,7 +4,7 @@
       {
         "pallet": "Bulto 1",
         "ubicacion": "Rack 5A9",
-        "foto": "FOTOS/BULTO 1.jpeg",
+        "foto": "BULTO 1.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "9836",
         "cantidad_pallet": 7500.0,
@@ -15,7 +15,7 @@
       {
         "pallet": "Bulto 2",
         "ubicacion": "Rack 5A7",
-        "foto": "FOTOS/BULTO 2.jpeg",
+        "foto": "BULTO 2.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "62442",
         "cantidad_pallet": 7500.0,
@@ -25,7 +25,7 @@
       {
         "pallet": "Bulto5",
         "ubicacion": "Rack 5B7",
-        "foto": "FOTOS/BULTO5.jpeg",
+        "foto": "BULTO5.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "62442",
         "cantidad_pallet": 7500.0,
@@ -36,7 +36,7 @@
       {
         "pallet": "Bulto 12",
         "ubicacion": "Rack 5C5",
-        "foto": "FOTOS/BULTO 12.jpeg",
+        "foto": "BULTO 12.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "76359",
         "cantidad_pallet": 5000.0,
@@ -47,7 +47,7 @@
       {
         "pallet": "Bulto 13",
         "ubicacion": "Rack 5C4",
-        "foto": "FOTOS/BULTO 13.jpeg",
+        "foto": "BULTO 13.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "76359",
         "cantidad_pallet": 5000.0,
@@ -58,7 +58,7 @@
       {
         "pallet": "Bulto 15",
         "ubicacion": "Rack 5A2",
-        "foto": "FOTOS/BULTO 15.jpeg",
+        "foto": "BULTO 15.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "76359",
         "cantidad_pallet": 5000.0,
@@ -69,7 +69,7 @@
       {
         "pallet": "Bulto 18",
         "ubicacion": "Rack 5C3",
-        "foto": "FOTOS/BULTO 18.jpeg",
+        "foto": "BULTO 18.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "76357",
         "cantidad_pallet": 5000.0,
@@ -80,7 +80,7 @@
       {
         "pallet": "Bulto 20",
         "ubicacion": "Rack 5C2",
-        "foto": "FOTOS/BULTO 20.jpeg",
+        "foto": "BULTO 20.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "76358",
         "cantidad_pallet": 5000.0,
@@ -91,7 +91,7 @@
       {
         "pallet": "Bulto 22",
         "ubicacion": "Rack 5B1",
-        "foto": "FOTOS/BULTO 22.jpeg",
+        "foto": "BULTO 22.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "76110",
         "cantidad_pallet": 5000.0,
@@ -102,24 +102,35 @@
       {
         "pallet": "Bulto 44",
         "ubicacion": "Rack 3A5",
-        "foto": "FOTOS/BULTO 44.jpeg",
+        "foto": "BULTO 44.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
         "guia": "62206",
         "cantidad_pallet": 9000.0,
         "proveedor": "CBM",
         "obra": "",
         "fecha_registro": "22/12/2026 15:42"
+      },
+      {
+        "pallet": "Bulto 57",
+        "ubicacion": "Rack 4A11",
+        "foto": "BULTO 57.jpeg",
+        "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
+        "guia": "76359",
+        "cantidad_pallet": 15300.0,
+        "proveedor": "CBM",
+        "obra": "",
+        "fecha_registro": "22/12/2026 16:02"
       }
     ],
-    "pallet": "Bulto 44",
-    "ubicacion": "Rack 3A5",
-    "foto": "BULTO 44.jpeg",
+    "pallet": "Bulto 57",
+    "ubicacion": "Rack 4A11",
+    "foto": "BULTO 57.jpeg",
     "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 2,5 MM ROJO",
-    "guia": "62206",
-    "cantidad_pallet": 9000.0,
+    "guia": "76359",
+    "cantidad_pallet": 15300.0,
     "proveedor": "CBM",
     "obra": "",
-    "fecha_registro": "22/12/2026 15:42"
+    "fecha_registro": "22/12/2026 16:02"
   },
   "1UA0154": {
     "pallets": [
@@ -1425,7 +1436,7 @@
       {
         "pallet": "Bulto 54",
         "ubicacion": "Rack 4A12",
-        "foto": "BULTO 54.jpeg",
+        "foto": "FOTOS/BULTO 54.jpeg",
         "descripcion": "CINTA AISLADORA DE GOMA",
         "guia": "N/A",
         "cantidad_pallet": 160.0,
@@ -1436,7 +1447,7 @@
       {
         "pallet": "Bulto 55",
         "ubicacion": "Rack 4A12",
-        "foto": "BULTO 55.jpeg",
+        "foto": "FOTOS/BULTO 55.jpeg",
         "descripcion": "CINTA AISLADORA DE GOMA",
         "guia": "",
         "cantidad_pallet": 78.0,
@@ -1447,7 +1458,7 @@
       {
         "pallet": "Bulto 56",
         "ubicacion": "Rack 4A12",
-        "foto": "BULTO 56.jpeg",
+        "foto": "FOTOS/BULTO 56.jpeg",
         "descripcion": "CINTA AISLADORA DE GOMA",
         "guia": "247220",
         "cantidad_pallet": 700.0,
