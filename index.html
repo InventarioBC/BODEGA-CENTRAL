@@ -5505,18 +5505,36 @@
             searchInput.focus();
         }
 
-        function resetCameraForm() {
+        function clearCameraFormInputsOnly() {
             window.currentDetectedMultiMaterials = null;
+            window._lastLoadedExistingPallet = null;
             clearCapturedPhoto();
             clearMaterialSelection();
-            document.getElementById('cameraUploadAlert').style.display = 'none';
             const gEl = document.getElementById('camGuia'); if (gEl) gEl.value = '';
             const qEl = document.getElementById('camQty'); if (qEl) qEl.value = '';
             const rEl = document.getElementById('camRack'); if (rEl) rEl.value = '';
             const pEl = document.getElementById('camProv'); if (pEl) pEl.value = '';
             const oEl = document.getElementById('camObra'); if (oEl) oEl.value = '';
+            const cpEl = document.getElementById('camPallet'); if (cpEl) cpEl.value = '';
+            const sbEl = document.getElementById('palletStatusBanner');
+            if (sbEl) {
+                sbEl.style.display = 'none';
+                sbEl.innerHTML = '';
+            }
+        }
+
+        function resetCameraForm(keepAlert = false) {
+            clearCameraFormInputsOnly();
+            if (!keepAlert) {
+                const upAlert = document.getElementById('cameraUploadAlert');
+                if (upAlert) {
+                    upAlert.style.display = 'none';
+                    upAlert.innerHTML = '';
+                }
+            }
             initCameraTab();
             renderRegisteredPalletsGrid();
+            renderPalletQuickChips();
         }
         async function forceAppRefresh() {
             showToast('🔄 Limpiando caché y recargando última versión...');
@@ -5598,6 +5616,18 @@
                     console.log('[PWA] Service Worker v37 registrado:', reg.scope);
                 }).catch(err => {
                     console.warn('[PWA] Service Worker notice:', err);
+                });
+            }
+
+            // Al abrir el formulario de Registrar Nuevo Bulto desde cero, limpiar cualquier dato residual
+            const bultoCollapse = document.getElementById('formNuevoBultoCollapse');
+            if (bultoCollapse) {
+                bultoCollapse.addEventListener('show.bs.collapse', () => {
+                    if (window._openingForExistingPallet) {
+                        window._openingForExistingPallet = false;
+                        return;
+                    }
+                    resetCameraForm();
                 });
             }
 
