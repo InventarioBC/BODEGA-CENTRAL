@@ -217,7 +217,7 @@
       {
         "pallet": "Bulto 6",
         "ubicacion": "Rack 5B6",
-        "foto": "BULTO 6.jpeg",
+        "foto": "FOTOS/BULTO 6.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28638",
         "cantidad_pallet": 1800.0,
@@ -228,7 +228,7 @@
       {
         "pallet": "Bulto 8",
         "ubicacion": "Rack 5B5",
-        "foto": "BULTO 8.jpeg",
+        "foto": "FOTOS/BULTO 8.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28387",
         "cantidad_pallet": 1800.0,
@@ -246,5 +246,77 @@
     "proveedor": "DEPTO. ELECTRICO",
     "obra": "",
     "fecha_registro": "22/12/2026 11:30"
+  },
+  "1UA0335": {
+    "pallets": [
+      {
+        "pallet": "Bulto 7",
+        "ubicacion": "Rack 5A5",
+        "foto": "BULTO 7.jpeg",
+        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( BLANCO ) ( rollo de 100 metros )",
+        "guia": "2698132",
+        "cantidad_pallet": 50.0,
+        "proveedor": "Dartel",
+        "obra": "Sin obra",
+        "fecha_registro": "22/12/2026 11:34"
+      }
+    ],
+    "pallet": "Bulto 7",
+    "ubicacion": "Rack 5A5",
+    "foto": "BULTO 7.jpeg",
+    "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( BLANCO ) ( rollo de 100 metros )",
+    "guia": "2698132",
+    "cantidad_pallet": 50.0,
+    "proveedor": "Dartel",
+    "obra": "Sin obra",
+    "fecha_registro": "22/12/2026 11:34"
+  },
+  "1UA0334": {
+    "pallets": [
+      {
+        "pallet": "Bulto 7",
+        "ubicacion": "Rack 5A5",
+        "foto": "BULTO 7.jpeg",
+        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
+        "guia": "2698132",
+        "cantidad_pallet": 50.0,
+        "proveedor": "Dartel",
+        "obra": "Sin obra",
+        "fecha_registro": "22/12/2026 11:34"
+      }
+    ],
+    "pallet": "Bulto 7",
+    "ubicacion": "Rack 5A5",
+    "foto": "BULTO 7.jpeg",
+    "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
+    "guia": "2698132",
+    "cantidad_pallet": 50.0,
+    "proveedor": "Dartel",
+    "obra": "Sin obra",
+    "fecha_registro": "22/12/2026 11:34"
+  },
+  "1UA0336": {
+    "pallets": [
+      {
+        "pallet": "Bulto 7",
+        "ubicacion": "Rack 5A5",
+        "foto": "BULTO 7.jpeg",
+        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
+        "guia": "2698132",
+        "cantidad_pallet": 50.0,
+        "proveedor": "Dartel",
+        "obra": "Sin obra",
+        "fecha_registro": "22/12/2026 11:34"
+      }
+    ],
+    "pallet": "Bulto 7",
+    "ubicacion": "Rack 5A5",
+    "foto": "BULTO 7.jpeg",
+    "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
+    "guia": "2698132",
+    "cantidad_pallet": 50.0,
+    "proveedor": "Dartel",
+    "obra": "Sin obra",
+    "fecha_registro": "22/12/2026 11:34"
   }
 }
