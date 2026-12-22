@@ -485,72 +485,105 @@
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "FOTOS/BULTO 7.jpeg",
+        "foto": "BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( BLANCO ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
         "proveedor": "Dartel",
         "obra": "Sin obra",
         "fecha_registro": "22/12/2026 11:34"
+      },
+      {
+        "pallet": "Bulto 21",
+        "ubicacion": "Rack 5B1",
+        "foto": "BULTO 21.jpeg",
+        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( BLANCO ) ( rollo de 100 metros )",
+        "guia": "2701615 / 2701617",
+        "cantidad_pallet": 60.0,
+        "proveedor": "DARTEL",
+        "obra": "San Peter burgo",
+        "fecha_registro": "22/12/2026 12:41"
       }
     ],
-    "pallet": "Bulto 7",
-    "ubicacion": "Rack 5A5",
-    "foto": "BULTO 7.jpeg",
+    "pallet": "Bulto 21",
+    "ubicacion": "Rack 5B1",
+    "foto": "BULTO 21.jpeg",
     "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( BLANCO ) ( rollo de 100 metros )",
-    "guia": "2698132",
-    "cantidad_pallet": 50.0,
-    "proveedor": "Dartel",
-    "obra": "Sin obra",
-    "fecha_registro": "22/12/2026 11:34"
+    "guia": "2701615 / 2701617",
+    "cantidad_pallet": 60.0,
+    "proveedor": "DARTEL",
+    "obra": "San Peter burgo",
+    "fecha_registro": "22/12/2026 12:41"
   },
   "1UA0334": {
     "pallets": [
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "FOTOS/BULTO 7.jpeg",
+        "foto": "BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
         "proveedor": "Dartel",
         "obra": "Sin obra",
         "fecha_registro": "22/12/2026 11:34"
+      },
+      {
+        "pallet": "Bulto 21",
+        "ubicacion": "Rack 5B1",
+        "foto": "BULTO 21.jpeg",
+        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
+        "guia": "2701615 / 2701617",
+        "cantidad_pallet": 60.0,
+        "proveedor": "DARTEL",
+        "obra": "San Peter burgo",
+        "fecha_registro": "22/12/2026 12:41"
       }
     ],
-    "pallet": "Bulto 7",
-    "ubicacion": "Rack 5A5",
-    "foto": "BULTO 7.jpeg",
+    "pallet": "Bulto 21",
+    "ubicacion": "Rack 5B1",
+    "foto": "BULTO 21.jpeg",
     "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
-    "guia": "2698132",
-    "cantidad_pallet": 50.0,
-    "proveedor": "Dartel",
-    "obra": "Sin obra",
-    "fecha_registro": "22/12/2026 11:34"
+    "guia": "2701615 / 2701617",
+    "cantidad_pallet": 60.0,
+    "proveedor": "DARTEL",
+    "obra": "San Peter burgo",
+    "fecha_registro": "22/12/2026 12:41"
   },
   "1UA0336": {
     "pallets": [
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "FOTOS/BULTO 7.jpeg",
+        "foto": "BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
         "proveedor": "Dartel",
         "obra": "Sin obra",
         "fecha_registro": "22/12/2026 11:34"
+      },
+      {
+        "pallet": "Bulto 21",
+        "ubicacion": "Rack 5B1",
+        "foto": "BULTO 21.jpeg",
+        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
+        "guia": "2701615 / 2701617",
+        "cantidad_pallet": 60.0,
+        "proveedor": "DARTEL",
+        "obra": "San Peter burgo",
+        "fecha_registro": "22/12/2026 12:41"
       }
     ],
-    "pallet": "Bulto 7",
-    "ubicacion": "Rack 5A5",
-    "foto": "BULTO 7.jpeg",
+    "pallet": "Bulto 21",
+    "ubicacion": "Rack 5B1",
+    "foto": "BULTO 21.jpeg",
     "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
-    "guia": "2698132",
-    "cantidad_pallet": 50.0,
-    "proveedor": "Dartel",
-    "obra": "Sin obra",
-    "fecha_registro": "22/12/2026 11:34"
+    "guia": "2701615 / 2701617",
+    "cantidad_pallet": 60.0,
+    "proveedor": "DARTEL",
+    "obra": "San Peter burgo",
+    "fecha_registro": "22/12/2026 12:41"
   },
   "1UB1385": {
     "pallets": [
@@ -651,7 +684,7 @@
       {
         "pallet": "Bulto 8",
         "ubicacion": "Rack 5B5",
-        "foto": "BULTO 8.jpeg",
+        "foto": "FOTOS/BULTO 8.jpeg",
         "descripcion": "Soporte Metal Montaje Seccionador NH-00",
         "guia": "28387",
         "cantidad_pallet": 18.0,
@@ -662,7 +695,7 @@
       {
         "pallet": "Bulto 19",
         "ubicacion": "Rack 5A1",
-        "foto": "BULTO 19.jpeg",
+        "foto": "FOTOS/BULTO 19.jpeg",
         "descripcion": "Soporte Metal Montaje Seccionador NH-00",
         "guia": "26419",
         "cantidad_pallet": 18.0,
