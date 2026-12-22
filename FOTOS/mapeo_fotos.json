@@ -224,16 +224,27 @@
         "proveedor": "Depto Electrico",
         "obra": "",
         "fecha_registro": "22/12/2026 11:28"
+      },
+      {
+        "pallet": "Bulto 8",
+        "ubicacion": "Rack 5B5",
+        "foto": "BULTO 8.jpeg",
+        "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
+        "guia": "28387",
+        "cantidad_pallet": 1800.0,
+        "proveedor": "DEPTO. ELECTRICO",
+        "obra": "",
+        "fecha_registro": "22/12/2026 11:30"
       }
     ],
-    "pallet": "Bulto 6",
-    "ubicacion": "Rack 5B6",
-    "foto": "BULTO 6.jpeg",
+    "pallet": "Bulto 8",
+    "ubicacion": "Rack 5B5",
+    "foto": "BULTO 8.jpeg",
     "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
-    "guia": "28638",
+    "guia": "28387",
     "cantidad_pallet": 1800.0,
-    "proveedor": "Depto Electrico",
+    "proveedor": "DEPTO. ELECTRICO",
     "obra": "",
-    "fecha_registro": "22/12/2026 11:28"
+    "fecha_registro": "22/12/2026 11:30"
   }
 }
