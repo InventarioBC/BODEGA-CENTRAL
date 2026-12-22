@@ -658,16 +658,27 @@
         "proveedor": "DEPTO. ELECTRICO",
         "obra": "",
         "fecha_registro": "22/12/2026 12:25"
+      },
+      {
+        "pallet": "Bulto 21",
+        "ubicacion": "Rack 5B5",
+        "foto": "BULTO 21.jpeg",
+        "descripcion": "Soporte Metal Montaje Seccionador NH-00",
+        "guia": "28387",
+        "cantidad_pallet": 18.0,
+        "proveedor": "DEPTO. ELECTRICO",
+        "obra": "",
+        "fecha_registro": "22/12/2026 12:26"
       }
     ],
-    "pallet": "Bulto 8",
+    "pallet": "Bulto 21",
     "ubicacion": "Rack 5B5",
-    "foto": "BULTO 8.jpeg",
+    "foto": "BULTO 21.jpeg",
     "descripcion": "Soporte Metal Montaje Seccionador NH-00",
     "guia": "28387",
     "cantidad_pallet": 18.0,
     "proveedor": "DEPTO. ELECTRICO",
     "obra": "",
-    "fecha_registro": "22/12/2026 12:25"
+    "fecha_registro": "22/12/2026 12:26"
   }
 }
