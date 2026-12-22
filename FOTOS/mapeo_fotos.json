@@ -393,7 +393,7 @@
       {
         "pallet": "Bulto 3",
         "ubicacion": "Rack 5A6",
-        "foto": "BULTO 3.jpeg",
+        "foto": "FOTOS/BULTO 3.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM BLANCO",
         "guia": "75654",
         "cantidad_pallet": 8000.0,
@@ -403,7 +403,7 @@
       {
         "pallet": "Bulto 11",
         "ubicacion": "Rack 5B4",
-        "foto": "BULTO 11.jpeg",
+        "foto": "FOTOS/BULTO 11.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM BLANCO",
         "guia": "75351",
         "cantidad_pallet": 5000.0,
@@ -414,7 +414,7 @@
       {
         "pallet": "Bulto 16",
         "ubicacion": "Rack 5B3",
-        "foto": "BULTO 16.jpeg",
+        "foto": "FOTOS/BULTO 16.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM BLANCO",
         "guia": "76110",
         "cantidad_pallet": 8000.0,
@@ -425,7 +425,7 @@
       {
         "pallet": "Bulto 24",
         "ubicacion": "Rack 6A1",
-        "foto": "BULTO 24.jpeg",
+        "foto": "FOTOS/BULTO 24.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM BLANCO",
         "guia": "74700",
         "cantidad_pallet": 5000.0,
@@ -449,7 +449,7 @@
       {
         "pallet": "Bulto 3",
         "ubicacion": "Rack 5A6",
-        "foto": "BULTO 3.jpeg",
+        "foto": "FOTOS/BULTO 3.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM VERDE",
         "guia": "75654",
         "cantidad_pallet": 8000.0,
@@ -459,7 +459,7 @@
       {
         "pallet": "Bulto 11",
         "ubicacion": "Rack 5B4",
-        "foto": "BULTO 11.jpeg",
+        "foto": "FOTOS/BULTO 11.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM VERDE",
         "guia": "75351",
         "cantidad_pallet": 5000.0,
@@ -470,7 +470,7 @@
       {
         "pallet": "Bulto 16",
         "ubicacion": "Rack 5B3",
-        "foto": "BULTO 16.jpeg",
+        "foto": "FOTOS/BULTO 16.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM VERDE",
         "guia": "76110",
         "cantidad_pallet": 8000.0,
@@ -481,7 +481,7 @@
       {
         "pallet": "Bulto 24",
         "ubicacion": "Rack 6A1",
-        "foto": "BULTO 24.jpeg",
+        "foto": "FOTOS/BULTO 24.jpeg",
         "descripcion": "CABLE UNIPOLAR H07Z1-K EVA REVESTIMIENTO FREETOX -FLEX 1,5 MM VERDE",
         "guia": "74700",
         "cantidad_pallet": 5000.0,
@@ -768,5 +768,29 @@
     "proveedor": "DEPTO. ELECTRICO",
     "obra": "",
     "fecha_registro": "22/12/2026 12:30"
+  },
+  "1UB3301": {
+    "pallets": [
+      {
+        "pallet": "Bulto 25",
+        "ubicacion": "6A1",
+        "foto": "BULTO 25.jpeg",
+        "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
+        "guia": "2959991",
+        "cantidad_pallet": 1000.0,
+        "proveedor": "DARTEL",
+        "obra": "Por definir",
+        "fecha_registro": "22/12/2026 12:54"
+      }
+    ],
+    "pallet": "Bulto 25",
+    "ubicacion": "6A1",
+    "foto": "BULTO 25.jpeg",
+    "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
+    "guia": "2959991",
+    "cantidad_pallet": 1000.0,
+    "proveedor": "DARTEL",
+    "obra": "Por definir",
+    "fecha_registro": "22/12/2026 12:54"
   }
 }
