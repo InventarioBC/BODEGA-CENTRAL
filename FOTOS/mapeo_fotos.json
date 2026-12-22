@@ -886,7 +886,7 @@
       {
         "pallet": "Bulto 28",
         "ubicacion": "Rack 6C1",
-        "foto": "BULTO 28.jpeg",
+        "foto": "FOTOS/BULTO 28.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26860",
         "cantidad_pallet": 90.0,
@@ -897,7 +897,7 @@
       {
         "pallet": "Bulto 45",
         "ubicacion": "Rack 3A11",
-        "foto": "BULTO 45.jpeg",
+        "foto": "FOTOS/BULTO 45.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26863",
         "cantidad_pallet": 90.0,
@@ -1395,5 +1395,29 @@
     "obra": "Amapolas",
     "fecha_registro": "22/12/2026 15:34",
     "fecha_edicion": "22/12/2026 15:39"
+  },
+  "1UB3435": {
+    "pallets": [
+      {
+        "pallet": "Bulto 46",
+        "ubicacion": "Rack 3C9",
+        "foto": "BULTO 46.jpeg",
+        "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
+        "guia": "",
+        "cantidad_pallet": 73.0,
+        "proveedor": "SAIME",
+        "obra": "Amapola",
+        "fecha_registro": "22/12/2026 15:55"
+      }
+    ],
+    "pallet": "Bulto 46",
+    "ubicacion": "Rack 3C9",
+    "foto": "BULTO 46.jpeg",
+    "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
+    "guia": "",
+    "cantidad_pallet": 73.0,
+    "proveedor": "SAIME",
+    "obra": "Amapola",
+    "fecha_registro": "22/12/2026 15:55"
   }
 }
