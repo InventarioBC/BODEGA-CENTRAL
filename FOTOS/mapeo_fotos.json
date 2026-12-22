@@ -807,7 +807,7 @@
       {
         "pallet": "Bulto 25",
         "ubicacion": "6A1",
-        "foto": "BULTO 25.jpeg",
+        "foto": "FOTOS/BULTO 25.jpeg",
         "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
         "guia": "2959991",
         "cantidad_pallet": 1000.0,
@@ -818,7 +818,7 @@
       {
         "pallet": "Bulto 26",
         "ubicacion": "Rack 6A1",
-        "foto": "BULTO 26.jpeg",
+        "foto": "FOTOS/BULTO 26.jpeg",
         "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
         "guia": "2959984",
         "cantidad_pallet": 200.0,
@@ -829,7 +829,7 @@
       {
         "pallet": "Bulto 29",
         "ubicacion": "Rack 6A2",
-        "foto": "BULTO 29.jpeg",
+        "foto": "FOTOS/BULTO 29.jpeg",
         "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
         "guia": "2971893",
         "cantidad_pallet": 1000.0,
@@ -871,5 +871,29 @@
     "proveedor": "Depto Electrico",
     "obra": "Amapola",
     "fecha_registro": "22/12/2026 12:59"
+  },
+  "1UCD0001": {
+    "pallets": [
+      {
+        "pallet": "Bulto 30",
+        "ubicacion": "6A2",
+        "foto": "BULTO 30.jpeg",
+        "descripcion": "SOPORTE ESPECIAL GALVANIZADO EN CALIENTE CON BRAZO DE 500MM",
+        "guia": "11525",
+        "cantidad_pallet": 7.0,
+        "proveedor": "Summinco",
+        "obra": "Por definir",
+        "fecha_registro": "22/12/2026 13:03"
+      }
+    ],
+    "pallet": "Bulto 30",
+    "ubicacion": "6A2",
+    "foto": "BULTO 30.jpeg",
+    "descripcion": "SOPORTE ESPECIAL GALVANIZADO EN CALIENTE CON BRAZO DE 500MM",
+    "guia": "11525",
+    "cantidad_pallet": 7.0,
+    "proveedor": "Summinco",
+    "obra": "Por definir",
+    "fecha_registro": "22/12/2026 13:03"
   }
 }
