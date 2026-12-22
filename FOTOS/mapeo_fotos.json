@@ -807,7 +807,7 @@
       {
         "pallet": "Bulto 25",
         "ubicacion": "6A1",
-        "foto": "FOTOS/BULTO 25.jpeg",
+        "foto": "BULTO 25.jpeg",
         "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
         "guia": "2959991",
         "cantidad_pallet": 1000.0,
@@ -818,31 +818,42 @@
       {
         "pallet": "Bulto 26",
         "ubicacion": "Rack 6A1",
-        "foto": "FOTOS/BULTO 26.jpeg",
+        "foto": "BULTO 26.jpeg",
         "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
         "guia": "2959984",
         "cantidad_pallet": 200.0,
         "proveedor": "DARTEL",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 12:55"
+      },
+      {
+        "pallet": "Bulto 29",
+        "ubicacion": "Rack 6A2",
+        "foto": "BULTO 29.jpeg",
+        "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
+        "guia": "2971893",
+        "cantidad_pallet": 1000.0,
+        "proveedor": "DARTEL",
+        "obra": "Por definir",
+        "fecha_registro": "22/12/2026 13:01"
       }
     ],
-    "pallet": "Bulto 26",
-    "ubicacion": "Rack 6A1",
-    "foto": "BULTO 26.jpeg",
+    "pallet": "Bulto 29",
+    "ubicacion": "Rack 6A2",
+    "foto": "BULTO 29.jpeg",
     "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
-    "guia": "2959984",
-    "cantidad_pallet": 200.0,
+    "guia": "2971893",
+    "cantidad_pallet": 1000.0,
     "proveedor": "DARTEL",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 12:55"
+    "fecha_registro": "22/12/2026 13:01"
   },
   "1UB3310": {
     "pallets": [
       {
         "pallet": "Bulto 28",
         "ubicacion": "Rack 6C1",
-        "foto": "BULTO 28.jpeg",
+        "foto": "FOTOS/BULTO 28.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26860",
         "cantidad_pallet": 90.0,
