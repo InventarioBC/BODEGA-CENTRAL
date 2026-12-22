@@ -919,17 +919,28 @@
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 14:57"
+      },
+      {
+        "pallet": "Bulto 33",
+        "ubicacion": "Rack 33",
+        "foto": "BULTO 33.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2\"",
+        "guia": "26062",
+        "cantidad_pallet": 2000.0,
+        "proveedor": "Guzman y Larrain",
+        "obra": "",
+        "fecha_registro": "22/12/2026 15:02"
       }
     ],
-    "pallet": "Bulto 32",
-    "ubicacion": "Rack 6A3",
-    "foto": "BULTO 32.jpeg",
+    "pallet": "Bulto 33",
+    "ubicacion": "Rack 33",
+    "foto": "BULTO 33.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2\"",
-    "guia": "26065",
+    "guia": "26062",
     "cantidad_pallet": 2000.0,
-    "proveedor": "Depto Electrico",
-    "obra": "Por definir",
-    "fecha_registro": "22/12/2026 14:57"
+    "proveedor": "Guzman y Larrain",
+    "obra": "",
+    "fecha_registro": "22/12/2026 15:02"
   },
   "1XA0283": {
     "pallets": [
@@ -954,17 +965,28 @@
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 14:57"
+      },
+      {
+        "pallet": "Bulto 33",
+        "ubicacion": "Rack 33",
+        "foto": "BULTO 33.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 3\"",
+        "guia": "26062",
+        "cantidad_pallet": 1000.0,
+        "proveedor": "Guzman y Larrain",
+        "obra": "",
+        "fecha_registro": "22/12/2026 15:02"
       }
     ],
-    "pallet": "Bulto 32",
-    "ubicacion": "Rack 6A3",
-    "foto": "BULTO 32.jpeg",
+    "pallet": "Bulto 33",
+    "ubicacion": "Rack 33",
+    "foto": "BULTO 33.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 3\"",
-    "guia": "26065",
+    "guia": "26062",
     "cantidad_pallet": 1000.0,
-    "proveedor": "Depto Electrico",
-    "obra": "Por definir",
-    "fecha_registro": "22/12/2026 14:57"
+    "proveedor": "Guzman y Larrain",
+    "obra": "",
+    "fecha_registro": "22/12/2026 15:02"
   },
   "1XA0282": {
     "pallets": [
@@ -989,24 +1011,35 @@
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 14:57"
+      },
+      {
+        "pallet": "Bulto 33",
+        "ubicacion": "Rack 33",
+        "foto": "BULTO 33.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
+        "guia": "26062",
+        "cantidad_pallet": 2000.0,
+        "proveedor": "Guzman y Larrain",
+        "obra": "",
+        "fecha_registro": "22/12/2026 15:02"
       }
     ],
-    "pallet": "Bulto 32",
-    "ubicacion": "Rack 6A3",
-    "foto": "BULTO 32.jpeg",
+    "pallet": "Bulto 33",
+    "ubicacion": "Rack 33",
+    "foto": "BULTO 33.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
-    "guia": "26065",
-    "cantidad_pallet": 1000.0,
-    "proveedor": "Depto Electrico",
-    "obra": "Por definir",
-    "fecha_registro": "22/12/2026 14:57"
+    "guia": "26062",
+    "cantidad_pallet": 2000.0,
+    "proveedor": "Guzman y Larrain",
+    "obra": "",
+    "fecha_registro": "22/12/2026 15:02"
   },
   "1XA0292": {
     "pallets": [
       {
         "pallet": "Bulto 31",
         "ubicacion": "6A3",
-        "foto": "BULTO 31.jpeg",
+        "foto": "FOTOS/BULTO 31.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 1 1/2\"",
         "guia": "26088",
         "cantidad_pallet": 1000.0,
