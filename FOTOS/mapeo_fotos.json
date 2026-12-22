@@ -1443,16 +1443,27 @@
         "proveedor": "",
         "obra": "",
         "fecha_registro": "22/12/2026 15:59"
+      },
+      {
+        "pallet": "Bulto 56",
+        "ubicacion": "Rack 4A12",
+        "foto": "BULTO 56.jpeg",
+        "descripcion": "CINTA AISLADORA DE GOMA",
+        "guia": "247220",
+        "cantidad_pallet": 700.0,
+        "proveedor": "ELFLE",
+        "obra": "",
+        "fecha_registro": "22/12/2026 16:00"
       }
     ],
-    "pallet": "Bulto 55",
+    "pallet": "Bulto 56",
     "ubicacion": "Rack 4A12",
-    "foto": "BULTO 55.jpeg",
+    "foto": "BULTO 56.jpeg",
     "descripcion": "CINTA AISLADORA DE GOMA",
-    "guia": "",
-    "cantidad_pallet": 78.0,
-    "proveedor": "",
+    "guia": "247220",
+    "cantidad_pallet": 700.0,
+    "proveedor": "ELFLE",
     "obra": "",
-    "fecha_registro": "22/12/2026 15:59"
+    "fecha_registro": "22/12/2026 16:00"
   }
 }
