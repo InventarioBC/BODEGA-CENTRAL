@@ -1432,16 +1432,27 @@
         "proveedor": "N/A",
         "obra": "",
         "fecha_registro": "22/12/2026 15:58"
+      },
+      {
+        "pallet": "Bulto 55",
+        "ubicacion": "Rack 4A12",
+        "foto": "BULTO 55.jpeg",
+        "descripcion": "CINTA AISLADORA DE GOMA",
+        "guia": "",
+        "cantidad_pallet": 78.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "22/12/2026 15:59"
       }
     ],
-    "pallet": "Bulto 54",
+    "pallet": "Bulto 55",
     "ubicacion": "Rack 4A12",
-    "foto": "BULTO 54.jpeg",
+    "foto": "BULTO 55.jpeg",
     "descripcion": "CINTA AISLADORA DE GOMA",
-    "guia": "N/A",
-    "cantidad_pallet": 160.0,
-    "proveedor": "N/A",
+    "guia": "",
+    "cantidad_pallet": 78.0,
+    "proveedor": "",
     "obra": "",
-    "fecha_registro": "22/12/2026 15:58"
+    "fecha_registro": "22/12/2026 15:59"
   }
 }
