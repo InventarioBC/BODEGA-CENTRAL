@@ -1401,7 +1401,7 @@
       {
         "pallet": "Bulto 46",
         "ubicacion": "Rack 3C9",
-        "foto": "BULTO 46.jpeg",
+        "foto": "FOTOS/BULTO 46.jpeg",
         "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
         "guia": "",
         "cantidad_pallet": 73.0,
@@ -1419,5 +1419,29 @@
     "proveedor": "SAIME",
     "obra": "Amapola",
     "fecha_registro": "22/12/2026 15:55"
+  },
+  "1UB0033": {
+    "pallets": [
+      {
+        "pallet": "Bulto 54",
+        "ubicacion": "Rack 4A12",
+        "foto": "BULTO 54.jpeg",
+        "descripcion": "CINTA AISLADORA DE GOMA",
+        "guia": "N/A",
+        "cantidad_pallet": 160.0,
+        "proveedor": "N/A",
+        "obra": "",
+        "fecha_registro": "22/12/2026 15:58"
+      }
+    ],
+    "pallet": "Bulto 54",
+    "ubicacion": "Rack 4A12",
+    "foto": "BULTO 54.jpeg",
+    "descripcion": "CINTA AISLADORA DE GOMA",
+    "guia": "N/A",
+    "cantidad_pallet": 160.0,
+    "proveedor": "N/A",
+    "obra": "",
+    "fecha_registro": "22/12/2026 15:58"
   }
 }
