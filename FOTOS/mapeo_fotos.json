@@ -918,7 +918,7 @@
         "cantidad_pallet": 2000.0,
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
-        "fecha_registro": "22/12/2026 14:56"
+        "fecha_registro": "22/12/2026 14:57"
       }
     ],
     "pallet": "Bulto 32",
@@ -929,7 +929,7 @@
     "cantidad_pallet": 2000.0,
     "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 14:56"
+    "fecha_registro": "22/12/2026 14:57"
   },
   "1XA0283": {
     "pallets": [
@@ -953,7 +953,7 @@
         "cantidad_pallet": 1000.0,
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
-        "fecha_registro": "22/12/2026 14:56"
+        "fecha_registro": "22/12/2026 14:57"
       }
     ],
     "pallet": "Bulto 32",
@@ -964,7 +964,7 @@
     "cantidad_pallet": 1000.0,
     "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 14:56"
+    "fecha_registro": "22/12/2026 14:57"
   },
   "1XA0282": {
     "pallets": [
@@ -988,7 +988,7 @@
         "cantidad_pallet": 1000.0,
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
-        "fecha_registro": "22/12/2026 14:56"
+        "fecha_registro": "22/12/2026 14:57"
       }
     ],
     "pallet": "Bulto 32",
@@ -999,30 +999,41 @@
     "cantidad_pallet": 1000.0,
     "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 14:56"
+    "fecha_registro": "22/12/2026 14:57"
   },
   "1XA0292": {
     "pallets": [
       {
         "pallet": "Bulto 31",
         "ubicacion": "6A3",
-        "foto": "FOTOS/BULTO 31.jpeg",
+        "foto": "BULTO 31.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 1 1/2\"",
         "guia": "26088",
         "cantidad_pallet": 1000.0,
         "proveedor": "Depto eléctrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 13:10"
+      },
+      {
+        "pallet": "Bulto 32",
+        "ubicacion": "Rack 6A3",
+        "foto": "",
+        "descripcion": "Tornillo roscalata zincado 6 x 1 1/2\"",
+        "guia": "26065",
+        "cantidad_pallet": 1000.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "22/12/2026 14:57"
       }
     ],
-    "pallet": "Bulto 31",
-    "ubicacion": "6A3",
-    "foto": "BULTO 31.jpeg",
+    "pallet": "Bulto 32",
+    "ubicacion": "Rack 6A3",
+    "foto": "",
     "descripcion": "Tornillo roscalata zincado 6 x 1 1/2\"",
-    "guia": "26088",
+    "guia": "26065",
     "cantidad_pallet": 1000.0,
-    "proveedor": "Depto eléctrico",
+    "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 13:10"
+    "fecha_registro": "22/12/2026 14:57"
   }
 }
