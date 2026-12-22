@@ -2091,9 +2091,11 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             const m = line.match(/https:\\/\\/[^\\s]+/);
                             if (m) {{
                                 const newUrl = m[0].split('?')[0].trim();
-                                if (newUrl && newUrl !== localStorage.getItem('bodega_backend_url')) {{
-                                    localStorage.setItem('bodega_backend_url', newUrl);
-                                    console.log('[BACKEND] URL del servidor actualizada automticamente:', newUrl);
+                                if (newUrl) {{
+                                    if (newUrl !== localStorage.getItem('bodega_backend_url')) {{
+                                        localStorage.setItem('bodega_backend_url', newUrl);
+                                        console.log('[BACKEND] URL del servidor actualizada automticamente:', newUrl);
+                                    }}
                                     return newUrl;
                                 }}
                             }}
@@ -6274,19 +6276,44 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
             try {{
                 let syncUrl = getApiUrl('/api/sync_inventory?t=' + Date.now());
-                let resp;
+                let resp = null;
+                let firstErr = null;
                 try {{
                     resp = await fetch(syncUrl, {{ method: 'GET' }});
                 }} catch(netErr) {{
+                    firstErr = netErr;
+                }}
+
+                if (!resp || !resp.ok) {{
+                    const prevUrl = syncUrl;
                     const newServer = await fetchAutoBackendUrl();
-                    if (newServer) {{
-                        syncUrl = getApiUrl('/api/sync_inventory?t=' + Date.now());
-                        resp = await fetch(syncUrl, {{ method: 'GET' }});
-                    }} else {{
-                        throw netErr;
+                    let retryUrl = getApiUrl('/api/sync_inventory?t=' + Date.now());
+                    if (newServer && retryUrl !== prevUrl) {{
+                        try {{
+                            resp = await fetch(retryUrl, {{ method: 'GET' }});
+                            firstErr = null;
+                        }} catch(e2) {{
+                            firstErr = e2;
+                        }}
+                    }}
+                    if ((!resp || !resp.ok) && BACKEND_TUNNEL_URL && (window.location.hostname.includes('github.io') || window.location.protocol === 'file:')) {{
+                        const cleanFallback = BACKEND_TUNNEL_URL.replace(/\/+$/, '') + '/api/sync_inventory?t=' + Date.now();
+                        if (cleanFallback !== prevUrl && cleanFallback !== retryUrl) {{
+                            try {{
+                                const rFallback = await fetch(cleanFallback, {{ method: 'GET' }});
+                                if (rFallback && rFallback.ok) {{
+                                    localStorage.setItem('bodega_backend_url', BACKEND_TUNNEL_URL.replace(/\/+$/, ''));
+                                    resp = rFallback;
+                                    firstErr = null;
+                                }}
+                            }} catch(e3) {{}}
+                        }}
                     }}
                 }}
 
+                if (firstErr && !resp) {{
+                    throw firstErr;
+                }}
                 if (!resp.ok) {{
                     throw new Error('Servidor respondió con código ' + resp.status);
                 }}

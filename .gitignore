@@ -15,7 +15,6 @@ servidor_stderr.log
 # Archivos de túneles locales temporales y accesos directos
 cloudflared.exe
 QR_Acceso_Celular.png
-url_celular.txt
 Abrir_en_Celular.html
 *.lnk
 
