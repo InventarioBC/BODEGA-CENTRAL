@@ -930,24 +930,35 @@
         "proveedor": "Guzman y Larrain",
         "obra": "",
         "fecha_registro": "22/12/2026 15:02"
+      },
+      {
+        "pallet": "Bulto 34",
+        "ubicacion": "Rack 6A3",
+        "foto": "BULTO 34.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2\"",
+        "guia": "28859",
+        "cantidad_pallet": 2300.0,
+        "proveedor": "Desconocido",
+        "obra": "",
+        "fecha_registro": "22/12/2026 15:06"
       }
     ],
-    "pallet": "Bulto 33",
-    "ubicacion": "Rack 33",
-    "foto": "BULTO 33.jpeg",
+    "pallet": "Bulto 34",
+    "ubicacion": "Rack 6A3",
+    "foto": "BULTO 34.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2\"",
-    "guia": "26062",
-    "cantidad_pallet": 2000.0,
-    "proveedor": "Guzman y Larrain",
+    "guia": "28859",
+    "cantidad_pallet": 2300.0,
+    "proveedor": "Desconocido",
     "obra": "",
-    "fecha_registro": "22/12/2026 15:02"
+    "fecha_registro": "22/12/2026 15:06"
   },
   "1XA0283": {
     "pallets": [
       {
         "pallet": "Bulto 31",
         "ubicacion": "6A3",
-        "foto": "BULTO 31.jpeg",
+        "foto": "FOTOS/BULTO 31.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26088",
         "cantidad_pallet": 1000.0,
@@ -958,7 +969,7 @@
       {
         "pallet": "Bulto 32",
         "ubicacion": "Rack 6A3",
-        "foto": "BULTO 32.jpeg",
+        "foto": "FOTOS/BULTO 32.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26065",
         "cantidad_pallet": 1000.0,
@@ -969,7 +980,7 @@
       {
         "pallet": "Bulto 33",
         "ubicacion": "Rack 33",
-        "foto": "BULTO 33.jpeg",
+        "foto": "FOTOS/BULTO 33.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 3\"",
         "guia": "26062",
         "cantidad_pallet": 1000.0,
@@ -1022,17 +1033,28 @@
         "proveedor": "Guzman y Larrain",
         "obra": "",
         "fecha_registro": "22/12/2026 15:02"
+      },
+      {
+        "pallet": "Bulto 34",
+        "ubicacion": "Rack 6A3",
+        "foto": "BULTO 34.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
+        "guia": "28859",
+        "cantidad_pallet": 3200.0,
+        "proveedor": "Desconocido",
+        "obra": "",
+        "fecha_registro": "22/12/2026 15:06"
       }
     ],
-    "pallet": "Bulto 33",
-    "ubicacion": "Rack 33",
-    "foto": "BULTO 33.jpeg",
+    "pallet": "Bulto 34",
+    "ubicacion": "Rack 6A3",
+    "foto": "BULTO 34.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
-    "guia": "26062",
-    "cantidad_pallet": 2000.0,
-    "proveedor": "Guzman y Larrain",
+    "guia": "28859",
+    "cantidad_pallet": 3200.0,
+    "proveedor": "Desconocido",
     "obra": "",
-    "fecha_registro": "22/12/2026 15:02"
+    "fecha_registro": "22/12/2026 15:06"
   },
   "1XA0292": {
     "pallets": [
