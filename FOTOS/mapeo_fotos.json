@@ -49,7 +49,7 @@
       {
         "pallet": "Bulto 1",
         "ubicacion": "5A9",
-        "foto": "FOTOS/BULTO 1.jpeg",
+        "foto": "BULTO 1.jpeg",
         "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 2,5 MM BLANCO",
         "guia": "9836",
         "cantidad_pallet": 7500.0,
@@ -59,7 +59,7 @@
       {
         "pallet": "Bulto 2",
         "ubicacion": "Rack 5A7",
-        "foto": "FOTOS/BULTO 2.jpeg",
+        "foto": "BULTO 2.jpeg",
         "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 2,5 MM BLANCO",
         "guia": "62442",
         "cantidad_pallet": 7500.0,
@@ -69,24 +69,35 @@
       {
         "pallet": "Bulto5",
         "ubicacion": "Rack 5B7",
-        "foto": "FOTOS/BULTO5.jpeg",
+        "foto": "BULTO5.jpeg",
         "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 2,5 MM BLANCO",
         "guia": "62442",
         "cantidad_pallet": 7500.0,
         "proveedor": "CBM",
         "obra": "Mz9",
         "fecha_registro": "22/12/2026 11:23"
+      },
+      {
+        "pallet": "Bulto 10",
+        "ubicacion": "Rack 5B4",
+        "foto": "BULTO 10.jpeg",
+        "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 2,5 MM BLANCO",
+        "guia": "2694053",
+        "cantidad_pallet": 13000.0,
+        "proveedor": "DARTEL",
+        "obra": "Sin obra",
+        "fecha_registro": "22/12/2026 11:42"
       }
     ],
-    "pallet": "Bulto5",
-    "ubicacion": "Rack 5B7",
-    "foto": "BULTO5.jpeg",
+    "pallet": "Bulto 10",
+    "ubicacion": "Rack 5B4",
+    "foto": "BULTO 10.jpeg",
     "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 2,5 MM BLANCO",
-    "guia": "62442",
-    "cantidad_pallet": 7500.0,
-    "proveedor": "CBM",
-    "obra": "Mz9",
-    "fecha_registro": "22/12/2026 11:23"
+    "guia": "2694053",
+    "cantidad_pallet": 13000.0,
+    "proveedor": "DARTEL",
+    "obra": "Sin obra",
+    "fecha_registro": "22/12/2026 11:42"
   },
   "1UA0172": {
     "pallets": [
@@ -324,7 +335,7 @@
       {
         "pallet": "Bulto 9",
         "ubicacion": "Rack 5A4",
-        "foto": "BULTO 9.jpeg",
+        "foto": "FOTOS/BULTO 9.jpeg",
         "descripcion": "GABINETE DE POLIESTER 500 x 400 x 200 mm",
         "guia": "1808577",
         "cantidad_pallet": 4.0,
@@ -348,7 +359,7 @@
       {
         "pallet": "Bulto 9",
         "ubicacion": "Rack 5A4",
-        "foto": "BULTO 9.jpeg",
+        "foto": "FOTOS/BULTO 9.jpeg",
         "descripcion": "CAJA ESTANCA 150 x 150 x 70 mm IP55 S/ENT COD. 11233434",
         "guia": "1808577",
         "cantidad_pallet": 12.0,
