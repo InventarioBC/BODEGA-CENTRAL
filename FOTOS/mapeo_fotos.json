@@ -781,16 +781,27 @@
         "proveedor": "DARTEL",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 12:54"
+      },
+      {
+        "pallet": "Bulto 26",
+        "ubicacion": "Rack 6A1",
+        "foto": "BULTO 26.jpeg",
+        "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
+        "guia": "2959984",
+        "cantidad_pallet": 200.0,
+        "proveedor": "DARTEL",
+        "obra": "Por definir",
+        "fecha_registro": "22/12/2026 12:55"
       }
     ],
-    "pallet": "Bulto 25",
-    "ubicacion": "6A1",
-    "foto": "BULTO 25.jpeg",
+    "pallet": "Bulto 26",
+    "ubicacion": "Rack 6A1",
+    "foto": "BULTO 26.jpeg",
     "descripcion": "CINTA TEMFLEX 165 19 MM X 18 MTS NEGRA",
-    "guia": "2959991",
-    "cantidad_pallet": 1000.0,
+    "guia": "2959984",
+    "cantidad_pallet": 200.0,
     "proveedor": "DARTEL",
     "obra": "Por definir",
-    "fecha_registro": "22/12/2026 12:54"
+    "fecha_registro": "22/12/2026 12:55"
   }
 }
