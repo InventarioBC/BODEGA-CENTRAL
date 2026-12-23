@@ -3269,7 +3269,7 @@
       {
         "pallet": "Bulto 129",
         "ubicacion": "Bod. Grande",
-        "foto": "FOTOS/BULTO 129.jpeg",
+        "foto": "BULTO 129.jpeg",
         "descripcion": "CABLE SUPERFLEX 4 AWG",
         "guia": "293605",
         "cantidad_pallet": 125.0,
@@ -3280,7 +3280,7 @@
       {
         "pallet": "Bulto 133",
         "ubicacion": "Bod. Grande",
-        "foto": "FOTOS/BULTO 133.jpeg",
+        "foto": "BULTO 133.jpeg",
         "descripcion": "CABLE SUPERFLEX 4 AWG",
         "guia": "293604",
         "cantidad_pallet": 175.0,
@@ -3288,18 +3288,28 @@
         "obra": "Mz-9",
         "fecha_registro": "23/12/2026 16:26",
         "fecha_edicion": "23/12/2026 16:29"
+      },
+      {
+        "pallet": "Bulto 137",
+        "ubicacion": "Bod. Grande",
+        "foto": "BULTO 137.jpeg",
+        "descripcion": "CABLE SUPERFLEX 4 AWG",
+        "guia": "293604",
+        "cantidad_pallet": 475.0,
+        "proveedor": "Elfle",
+        "obra": "Mz-9",
+        "fecha_registro": "23/12/2026 16:36"
       }
     ],
-    "pallet": "Bulto 133",
+    "pallet": "Bulto 137",
     "ubicacion": "Bod. Grande",
-    "foto": "BULTO 133.jpeg",
+    "foto": "BULTO 137.jpeg",
     "descripcion": "CABLE SUPERFLEX 4 AWG",
     "guia": "293604",
-    "cantidad_pallet": 175.0,
+    "cantidad_pallet": 475.0,
     "proveedor": "Elfle",
     "obra": "Mz-9",
-    "fecha_registro": "23/12/2026 16:26",
-    "fecha_edicion": "23/12/2026 16:29"
+    "fecha_registro": "23/12/2026 16:36"
   },
   "1UA0297": {
     "pallets": [
@@ -3470,7 +3480,7 @@
       {
         "pallet": "Bulto 155",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 155.jpeg",
+        "foto": "FOTOS/BULTO 155.jpeg",
         "descripcion": "Kit Soplete profesional con manguera ignifuga y valvula de seguridad",
         "guia": "28639",
         "cantidad_pallet": 50.0,
