@@ -1377,7 +1377,7 @@
       {
         "pallet": "Bulto 12",
         "ubicacion": "Rack 5A3",
-        "foto": "BULTO 12.jpeg",
+        "foto": "FOTOS/BULTO 12.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28381",
         "cantidad_pallet": 28.0,
@@ -1388,7 +1388,7 @@
       {
         "pallet": "Bulto 14",
         "ubicacion": "Rack 5A3",
-        "foto": "BULTO 14.jpeg",
+        "foto": "FOTOS/BULTO 14.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28381",
         "cantidad_pallet": 28.0,
@@ -1399,7 +1399,7 @@
       {
         "pallet": "Bulto 17",
         "ubicacion": "Rack 5B2",
-        "foto": "BULTO 17.jpeg",
+        "foto": "FOTOS/BULTO 17.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28385",
         "cantidad_pallet": 28.0,
@@ -1410,7 +1410,7 @@
       {
         "pallet": "Bulto 85",
         "ubicacion": "Rack 4B3",
-        "foto": "BULTO 85.jpeg",
+        "foto": "FOTOS/BULTO 85.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28383",
         "cantidad_pallet": 28.0,
@@ -1421,7 +1421,7 @@
       {
         "pallet": "Bulto 80",
         "ubicacion": "Rack 4B3",
-        "foto": "BULTO 80.jpeg",
+        "foto": "FOTOS/BULTO 80.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28383",
         "cantidad_pallet": 28.0,
@@ -1432,7 +1432,7 @@
       {
         "pallet": "Bulto 86",
         "ubicacion": "Piso",
-        "foto": "BULTO 86.jpeg",
+        "foto": "FOTOS/BULTO 86.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28821",
         "cantidad_pallet": 25.0,
@@ -2216,23 +2216,34 @@
       {
         "pallet": "Bulto 82",
         "ubicacion": "Rack 3C5",
-        "foto": "FOTOS/BULTO 82.jpeg",
+        "foto": "BULTO 82.jpeg",
         "descripcion": "6095D-FC FONDO CAJA 6095D",
         "guia": "197415",
         "cantidad_pallet": 120.0,
         "proveedor": "SAIME",
         "obra": "Abichita",
         "fecha_registro": "23/12/2026 12:48"
+      },
+      {
+        "pallet": "Bulto 87",
+        "ubicacion": "N/A",
+        "foto": "BULTO 87.jpeg",
+        "descripcion": "6095D-FC FONDO CAJA 6095D",
+        "guia": "199978",
+        "cantidad_pallet": 20.0,
+        "proveedor": "SAIME",
+        "obra": "Tamarugal",
+        "fecha_registro": "23/12/2026 12:59"
       }
     ],
-    "pallet": "Bulto 82",
-    "ubicacion": "Rack 3C5",
-    "foto": "BULTO 82.jpeg",
+    "pallet": "Bulto 87",
+    "ubicacion": "N/A",
+    "foto": "BULTO 87.jpeg",
     "descripcion": "6095D-FC FONDO CAJA 6095D",
-    "guia": "197415",
-    "cantidad_pallet": 120.0,
+    "guia": "199978",
+    "cantidad_pallet": 20.0,
     "proveedor": "SAIME",
-    "obra": "Abichita",
-    "fecha_registro": "23/12/2026 12:48"
+    "obra": "Tamarugal",
+    "fecha_registro": "23/12/2026 12:59"
   }
 }
