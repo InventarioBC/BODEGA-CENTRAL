@@ -3539,7 +3539,7 @@
       {
         "pallet": "Bulto 157",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 157.jpeg",
+        "foto": "FOTOS/BULTO 157.jpeg",
         "descripcion": "Tablero Armado 1052-TGB-100",
         "guia": "999",
         "cantidad_pallet": 1.0,
@@ -3555,6 +3555,30 @@
     "guia": "999",
     "cantidad_pallet": 1.0,
     "proveedor": "Ing y Montajes Electricos",
+    "obra": "Tamarugal",
+    "fecha_registro": "23/12/2026 16:39"
+  },
+  "1UCA0053": {
+    "pallets": [
+      {
+        "pallet": "Bulto 159",
+        "ubicacion": "Piso",
+        "foto": "BULTO 159.jpeg",
+        "descripcion": "Tablero Armado 1052-TDA-100",
+        "guia": "998",
+        "cantidad_pallet": 1.0,
+        "proveedor": "KAPE",
+        "obra": "Tamarugal",
+        "fecha_registro": "23/12/2026 16:39"
+      }
+    ],
+    "pallet": "Bulto 159",
+    "ubicacion": "Piso",
+    "foto": "BULTO 159.jpeg",
+    "descripcion": "Tablero Armado 1052-TDA-100",
+    "guia": "998",
+    "cantidad_pallet": 1.0,
+    "proveedor": "KAPE",
     "obra": "Tamarugal",
     "fecha_registro": "23/12/2026 16:39"
   }
