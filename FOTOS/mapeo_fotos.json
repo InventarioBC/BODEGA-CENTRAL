@@ -1366,7 +1366,7 @@
       {
         "pallet": "Bulto 12",
         "ubicacion": "Rack 5A3",
-        "foto": "BULTO 12.jpeg",
+        "foto": "FOTOS/BULTO 12.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28381",
         "cantidad_pallet": 28.0,
@@ -1377,7 +1377,7 @@
       {
         "pallet": "Bulto 14",
         "ubicacion": "Rack 5A3",
-        "foto": "BULTO 14.jpeg",
+        "foto": "FOTOS/BULTO 14.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28381",
         "cantidad_pallet": 28.0,
@@ -1388,7 +1388,7 @@
       {
         "pallet": "Bulto 17",
         "ubicacion": "Rack 5B2",
-        "foto": "BULTO 17.jpeg",
+        "foto": "FOTOS/BULTO 17.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28385",
         "cantidad_pallet": 28.0,
@@ -1399,7 +1399,7 @@
       {
         "pallet": "Bulto 85",
         "ubicacion": "Rack 4B3",
-        "foto": "BULTO 85.jpeg",
+        "foto": "FOTOS/BULTO 85.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28383",
         "cantidad_pallet": 28.0,
@@ -1504,7 +1504,7 @@
       {
         "pallet": "Bulto 28",
         "ubicacion": "Rack 6C1",
-        "foto": "FOTOS/BULTO 28.jpeg",
+        "foto": "BULTO 28.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26860",
         "cantidad_pallet": 90.0,
@@ -1515,24 +1515,35 @@
       {
         "pallet": "Bulto 45",
         "ubicacion": "Rack 3A11",
-        "foto": "FOTOS/BULTO 45.jpeg",
+        "foto": "BULTO 45.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26863",
         "cantidad_pallet": 90.0,
         "proveedor": "Depto. Eléctrico",
         "obra": "Amapola",
         "fecha_registro": "22/12/2026 15:45"
+      },
+      {
+        "pallet": "Bulto 81",
+        "ubicacion": "Rack 4B3",
+        "foto": "BULTO 81.jpeg",
+        "descripcion": "KIT Artefactos interior N°288 Amapolas",
+        "guia": "26864",
+        "cantidad_pallet": 28.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Amapola",
+        "fecha_registro": "23/12/2026 12:33"
       }
     ],
-    "pallet": "Bulto 45",
-    "ubicacion": "Rack 3A11",
-    "foto": "BULTO 45.jpeg",
+    "pallet": "Bulto 81",
+    "ubicacion": "Rack 4B3",
+    "foto": "BULTO 81.jpeg",
     "descripcion": "KIT Artefactos interior N°288 Amapolas",
-    "guia": "26863",
-    "cantidad_pallet": 90.0,
-    "proveedor": "Depto. Eléctrico",
+    "guia": "26864",
+    "cantidad_pallet": 28.0,
+    "proveedor": "Depto Electrico",
     "obra": "Amapola",
-    "fecha_registro": "22/12/2026 15:45"
+    "fecha_registro": "23/12/2026 12:33"
   },
   "1UCD0001": {
     "pallets": [
