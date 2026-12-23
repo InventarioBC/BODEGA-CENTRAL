@@ -2455,7 +2455,7 @@
       {
         "pallet": "Bulto 100",
         "ubicacion": "Rack 1A10",
-        "foto": "BULTO 100.jpeg",
+        "foto": "FOTOS/BULTO 100.jpeg",
         "descripcion": "Cubo de aislapol 100 mm X 50 mm X 50 mm",
         "guia": "25860",
         "cantidad_pallet": 5000.0,
@@ -2473,5 +2473,29 @@
     "proveedor": "Depto. Eléctrico",
     "obra": "Por definir",
     "fecha_registro": "23/12/2026 13:42"
+  },
+  "1UCA0015": {
+    "pallets": [
+      {
+        "pallet": "Bulto 101",
+        "ubicacion": "Rack 1A2",
+        "foto": "BULTO 101.jpeg",
+        "descripcion": "Gabinete Metalico Monoblock 500 x 400 x 200 Ref. 7535",
+        "guia": "202004",
+        "cantidad_pallet": 30.0,
+        "proveedor": "SAIME",
+        "obra": "Amapola",
+        "fecha_registro": "23/12/2026 13:44"
+      }
+    ],
+    "pallet": "Bulto 101",
+    "ubicacion": "Rack 1A2",
+    "foto": "BULTO 101.jpeg",
+    "descripcion": "Gabinete Metalico Monoblock 500 x 400 x 200 Ref. 7535",
+    "guia": "202004",
+    "cantidad_pallet": 30.0,
+    "proveedor": "SAIME",
+    "obra": "Amapola",
+    "fecha_registro": "23/12/2026 13:44"
   }
 }
