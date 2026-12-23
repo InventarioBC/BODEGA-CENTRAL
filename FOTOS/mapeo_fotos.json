@@ -2977,7 +2977,7 @@
       {
         "pallet": "Bulto 128",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 128.jpeg",
+        "foto": "FOTOS/BULTO 128.jpeg",
         "descripcion": "CORDON SUPERFLEX XLPE 2 AWG",
         "guia": "293605",
         "cantidad_pallet": 100.0,
@@ -2994,6 +2994,30 @@
     "cantidad_pallet": 100.0,
     "proveedor": "Elfle",
     "obra": "Mz-8",
+    "fecha_registro": "23/12/2026 16:15"
+  },
+  "1UA0434": {
+    "pallets": [
+      {
+        "pallet": "Bulto 105",
+        "ubicacion": "Bod grande",
+        "foto": "BULTO 105.jpeg",
+        "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
+        "guia": "293604",
+        "cantidad_pallet": 466.0,
+        "proveedor": "Elfle",
+        "obra": "MZ 9",
+        "fecha_registro": "23/12/2026 16:15"
+      }
+    ],
+    "pallet": "Bulto 105",
+    "ubicacion": "Bod grande",
+    "foto": "BULTO 105.jpeg",
+    "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
+    "guia": "293604",
+    "cantidad_pallet": 466.0,
+    "proveedor": "Elfle",
+    "obra": "MZ 9",
     "fecha_registro": "23/12/2026 16:15"
   }
 }
