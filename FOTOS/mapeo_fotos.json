@@ -1366,7 +1366,7 @@
       {
         "pallet": "Bulto 12",
         "ubicacion": "Rack 5A3",
-        "foto": "FOTOS/BULTO 12.jpeg",
+        "foto": "BULTO 12.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28381",
         "cantidad_pallet": 28.0,
@@ -1377,7 +1377,7 @@
       {
         "pallet": "Bulto 14",
         "ubicacion": "Rack 5A3",
-        "foto": "FOTOS/BULTO 14.jpeg",
+        "foto": "BULTO 14.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28381",
         "cantidad_pallet": 28.0,
@@ -1388,24 +1388,35 @@
       {
         "pallet": "Bulto 17",
         "ubicacion": "Rack 5B2",
-        "foto": "FOTOS/BULTO 17.jpeg",
+        "foto": "BULTO 17.jpeg",
         "descripcion": "KIT Cajas CTR N°288 Amapolas",
         "guia": "28385",
         "cantidad_pallet": 28.0,
         "proveedor": "Depto. Eléctrico",
         "obra": "Amapola",
         "fecha_registro": "22/12/2026 12:20"
+      },
+      {
+        "pallet": "Bulto 85",
+        "ubicacion": "Rack 4B3",
+        "foto": "BULTO 85.jpeg",
+        "descripcion": "KIT Cajas CTR N°288 Amapolas",
+        "guia": "28383",
+        "cantidad_pallet": 28.0,
+        "proveedor": "DEPTO. ELÉCTRICO",
+        "obra": "Amapola",
+        "fecha_registro": "23/12/2026 12:30"
       }
     ],
-    "pallet": "Bulto 17",
-    "ubicacion": "Rack 5B2",
-    "foto": "BULTO 17.jpeg",
+    "pallet": "Bulto 85",
+    "ubicacion": "Rack 4B3",
+    "foto": "BULTO 85.jpeg",
     "descripcion": "KIT Cajas CTR N°288 Amapolas",
-    "guia": "28385",
+    "guia": "28383",
     "cantidad_pallet": 28.0,
-    "proveedor": "Depto. Eléctrico",
+    "proveedor": "DEPTO. ELÉCTRICO",
     "obra": "Amapola",
-    "fecha_registro": "22/12/2026 12:20"
+    "fecha_registro": "23/12/2026 12:30"
   },
   "1UB3339": {
     "pallets": [
@@ -2126,7 +2137,7 @@
       {
         "pallet": "Bulto 84",
         "ubicacion": "Rack 4B2",
-        "foto": "BULTO 84.jpeg",
+        "foto": "FOTOS/BULTO 84.jpeg",
         "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
         "guia": "922690",
         "cantidad_pallet": 1620.0,
