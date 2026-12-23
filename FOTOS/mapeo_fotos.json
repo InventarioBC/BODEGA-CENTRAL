@@ -2223,7 +2223,7 @@
       {
         "pallet": "Bulto76",
         "ubicacion": "Rack 4B1",
-        "foto": "BULTO76.jpeg",
+        "foto": "FOTOS/BULTO76.jpeg",
         "descripcion": "Curva 90º PVC 25 mm de 15 cm x 45 cm",
         "guia": "26871",
         "cantidad_pallet": 375.0,
@@ -2234,7 +2234,7 @@
       {
         "pallet": "Bulto 93",
         "ubicacion": "Rack 2A2",
-        "foto": "BULTO 93.jpeg",
+        "foto": "FOTOS/BULTO 93.jpeg",
         "descripcion": "Curva 90º PVC 25 mm de 15 cm x 45 cm",
         "guia": "25865",
         "cantidad_pallet": 900.0,
@@ -2370,5 +2370,29 @@
     "proveedor": "SAIME",
     "obra": "Amapola",
     "fecha_registro": "23/12/2026 13:10"
+  },
+  "1UB2610": {
+    "pallets": [
+      {
+        "pallet": "Bulto 94",
+        "ubicacion": "Rack 2C10",
+        "foto": "BULTO 94.jpeg",
+        "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
+        "guia": "196032",
+        "cantidad_pallet": 39.0,
+        "proveedor": "SAIME",
+        "obra": "Mz8",
+        "fecha_registro": "23/12/2026 13:18"
+      }
+    ],
+    "pallet": "Bulto 94",
+    "ubicacion": "Rack 2C10",
+    "foto": "BULTO 94.jpeg",
+    "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
+    "guia": "196032",
+    "cantidad_pallet": 39.0,
+    "proveedor": "SAIME",
+    "obra": "Mz8",
+    "fecha_registro": "23/12/2026 13:18"
   }
 }
