@@ -1318,24 +1318,35 @@
       {
         "pallet": "Bulto 9",
         "ubicacion": "Rack 5A4",
-        "foto": "FOTOS/BULTO 9.jpeg",
+        "foto": "BULTO 9.jpeg",
         "descripcion": "GABINETE DE POLIESTER 500 x 400 x 200 mm",
         "guia": "1808577",
         "cantidad_pallet": 4.0,
         "proveedor": "Sonepar",
         "obra": "Sin obra",
         "fecha_registro": "22/12/2026 11:38"
+      },
+      {
+        "pallet": "Bulto 84",
+        "ubicacion": "Rack 3C6",
+        "foto": "BULTO 84.jpeg",
+        "descripcion": "GABINETE DE POLIESTER 500 x 400 x 200 mm",
+        "guia": "1814235",
+        "cantidad_pallet": 20.0,
+        "proveedor": "SONEPAR",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 12:53"
       }
     ],
-    "pallet": "Bulto 9",
-    "ubicacion": "Rack 5A4",
-    "foto": "BULTO 9.jpeg",
+    "pallet": "Bulto 84",
+    "ubicacion": "Rack 3C6",
+    "foto": "BULTO 84.jpeg",
     "descripcion": "GABINETE DE POLIESTER 500 x 400 x 200 mm",
-    "guia": "1808577",
-    "cantidad_pallet": 4.0,
-    "proveedor": "Sonepar",
-    "obra": "Sin obra",
-    "fecha_registro": "22/12/2026 11:38"
+    "guia": "1814235",
+    "cantidad_pallet": 20.0,
+    "proveedor": "SONEPAR",
+    "obra": "Por definir",
+    "fecha_registro": "23/12/2026 12:53"
   },
   "1UB1971": {
     "pallets": [
@@ -2159,7 +2170,7 @@
       {
         "pallet": "Bulto 84",
         "ubicacion": "Rack 4B2",
-        "foto": "BULTO 84.jpeg",
+        "foto": "FOTOS/BULTO 84.jpeg",
         "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
         "guia": "922690",
         "cantidad_pallet": 1620.0,
@@ -2170,7 +2181,7 @@
       {
         "pallet": "Bulto79",
         "ubicacion": "Rack 4B2",
-        "foto": "BULTO79.jpeg",
+        "foto": "FOTOS/BULTO79.jpeg",
         "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
         "guia": "2205120",
         "cantidad_pallet": 1620.0,
