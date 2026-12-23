@@ -1369,7 +1369,7 @@
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "FOTOS/BULTO 7.jpeg",
+        "foto": "BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
@@ -1380,7 +1380,7 @@
       {
         "pallet": "Bulto 21",
         "ubicacion": "Rack 5B1",
-        "foto": "FOTOS/BULTO 21.jpeg",
+        "foto": "BULTO 21.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2701615 / 2701617",
         "cantidad_pallet": 60.0,
@@ -1391,7 +1391,7 @@
       {
         "pallet": "Bulto 78",
         "ubicacion": "Por definir",
-        "foto": "FOTOS/BULTO 78.jpeg",
+        "foto": "BULTO 78.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "78",
         "cantidad_pallet": 62.0,
@@ -1402,7 +1402,7 @@
       {
         "pallet": "Bulto 78",
         "ubicacion": "Rack 8B2",
-        "foto": "FOTOS/BULTO 68.jpeg",
+        "foto": "BULTO 68.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "N/A",
         "cantidad_pallet": 62.0,
@@ -1410,18 +1410,28 @@
         "obra": "",
         "fecha_registro": "22/12/2026 16:48",
         "fecha_edicion": "23/12/2026 10:20"
+      },
+      {
+        "pallet": "Bulto 113",
+        "ubicacion": "Rack 8A3",
+        "foto": "BULTO 113.jpeg",
+        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
+        "guia": "2694053",
+        "cantidad_pallet": 130.0,
+        "proveedor": "DARTEL",
+        "obra": "",
+        "fecha_registro": "23/12/2026 15:46"
       }
     ],
-    "pallet": "Bulto 78",
-    "ubicacion": "Rack 8B2",
-    "foto": "BULTO 68.jpeg",
+    "pallet": "Bulto 113",
+    "ubicacion": "Rack 8A3",
+    "foto": "BULTO 113.jpeg",
     "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
-    "guia": "N/A",
-    "cantidad_pallet": 62.0,
-    "proveedor": "Dpto eléctrico",
+    "guia": "2694053",
+    "cantidad_pallet": 130.0,
+    "proveedor": "DARTEL",
     "obra": "",
-    "fecha_registro": "22/12/2026 16:48",
-    "fecha_edicion": "23/12/2026 10:20"
+    "fecha_registro": "23/12/2026 15:46"
   },
   "1UB1385": {
     "pallets": [
@@ -2663,7 +2673,7 @@
       {
         "pallet": "Bulto 112",
         "ubicacion": "Rack 8A3",
-        "foto": "BULTO 112.jpeg",
+        "foto": "FOTOS/BULTO 112.jpeg",
         "descripcion": "Luminaria Moon LD Aladdin 220V / 90W T° Color: 2200K DS1",
         "guia": "5468",
         "cantidad_pallet": 7.0,
