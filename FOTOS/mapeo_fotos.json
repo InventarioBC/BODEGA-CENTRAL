@@ -2159,31 +2159,42 @@
       {
         "pallet": "Bulto 84",
         "ubicacion": "Rack 4B2",
-        "foto": "FOTOS/BULTO 84.jpeg",
+        "foto": "BULTO 84.jpeg",
         "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
         "guia": "922690",
         "cantidad_pallet": 1620.0,
         "proveedor": "TECNORED",
         "obra": "Por definir",
         "fecha_registro": "23/12/2026 12:27"
+      },
+      {
+        "pallet": "Bulto79",
+        "ubicacion": "Rack 4B2",
+        "foto": "BULTO79.jpeg",
+        "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
+        "guia": "2205120",
+        "cantidad_pallet": 1620.0,
+        "proveedor": "TECNORED",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 12:50"
       }
     ],
-    "pallet": "Bulto 84",
+    "pallet": "Bulto79",
     "ubicacion": "Rack 4B2",
-    "foto": "BULTO 84.jpeg",
+    "foto": "BULTO79.jpeg",
     "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
-    "guia": "922690",
+    "guia": "2205120",
     "cantidad_pallet": 1620.0,
     "proveedor": "TECNORED",
     "obra": "Por definir",
-    "fecha_registro": "23/12/2026 12:27"
+    "fecha_registro": "23/12/2026 12:50"
   },
   "1UB2736": {
     "pallets": [
       {
         "pallet": "Bulto 82",
         "ubicacion": "Rack 3C5",
-        "foto": "BULTO 82.jpeg",
+        "foto": "FOTOS/BULTO 82.jpeg",
         "descripcion": "6095D-FC FONDO CAJA 6095D",
         "guia": "197415",
         "cantidad_pallet": 120.0,
