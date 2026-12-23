@@ -2216,7 +2216,7 @@
       {
         "pallet": "Bulto 82",
         "ubicacion": "Rack 3C5",
-        "foto": "BULTO 82.jpeg",
+        "foto": "FOTOS/BULTO 82.jpeg",
         "descripcion": "6095D-FC FONDO CAJA 6095D",
         "guia": "197415",
         "cantidad_pallet": 120.0,
@@ -2227,7 +2227,7 @@
       {
         "pallet": "Bulto 87",
         "ubicacion": "Piso",
-        "foto": "BULTO 87.jpeg",
+        "foto": "FOTOS/BULTO 87.jpeg",
         "descripcion": "6095D-FC FONDO CAJA 6095D",
         "guia": "199978",
         "cantidad_pallet": 20.0,
@@ -2245,5 +2245,29 @@
     "proveedor": "SAIME",
     "obra": "Tamarugal",
     "fecha_registro": "23/12/2026 12:59"
+  },
+  "1UB0932": {
+    "pallets": [
+      {
+        "pallet": "Bulto 88",
+        "ubicacion": "Rack 2A12",
+        "foto": "BULTO 88.jpeg",
+        "descripcion": "PLAFON OVAL BLANCO 150W E27 ( P21B )",
+        "guia": "76591",
+        "cantidad_pallet": 1800.0,
+        "proveedor": "CBM",
+        "obra": "Amapola",
+        "fecha_registro": "23/12/2026 13:01"
+      }
+    ],
+    "pallet": "Bulto 88",
+    "ubicacion": "Rack 2A12",
+    "foto": "BULTO 88.jpeg",
+    "descripcion": "PLAFON OVAL BLANCO 150W E27 ( P21B )",
+    "guia": "76591",
+    "cantidad_pallet": 1800.0,
+    "proveedor": "CBM",
+    "obra": "Amapola",
+    "fecha_registro": "23/12/2026 13:01"
   }
 }
