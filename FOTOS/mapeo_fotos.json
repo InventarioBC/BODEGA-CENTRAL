@@ -3076,7 +3076,7 @@
       {
         "pallet": "Bulto 128",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 128.jpeg",
+        "foto": "FOTOS/BULTO 128.jpeg",
         "descripcion": "CORDON SUPERFLEX XLPE 2 AWG",
         "guia": "293605",
         "cantidad_pallet": 100.0,
@@ -3087,7 +3087,7 @@
       {
         "pallet": "Bulto 124",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 124.jpeg",
+        "foto": "FOTOS/BULTO 124.jpeg",
         "descripcion": "CORDON SUPERFLEX XLPE 2 AWG",
         "guia": "293604",
         "cantidad_pallet": 210.0,
@@ -3098,7 +3098,7 @@
       {
         "pallet": "Bulto 131",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 131.jpeg",
+        "foto": "FOTOS/BULTO 131.jpeg",
         "descripcion": "CORDON SUPERFLEX XLPE 2 AWG",
         "guia": "293604",
         "cantidad_pallet": 140.0,
@@ -3122,24 +3122,35 @@
       {
         "pallet": "Bulto 105",
         "ubicacion": "Bod grande",
-        "foto": "FOTOS/BULTO 105.jpeg",
+        "foto": "BULTO 105.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
         "guia": "293604",
         "cantidad_pallet": 466.0,
         "proveedor": "Elfle",
         "obra": "MZ 9",
         "fecha_registro": "23/12/2026 16:15"
+      },
+      {
+        "pallet": "Bulto 125",
+        "ubicacion": "Bod grande",
+        "foto": "BULTO 125.jpeg",
+        "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
+        "guia": "293605",
+        "cantidad_pallet": 325.0,
+        "proveedor": "ELFLE",
+        "obra": "MZ 8",
+        "fecha_registro": "23/12/2026 16:23"
       }
     ],
-    "pallet": "Bulto 105",
+    "pallet": "Bulto 125",
     "ubicacion": "Bod grande",
-    "foto": "BULTO 105.jpeg",
+    "foto": "BULTO 125.jpeg",
     "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
-    "guia": "293604",
-    "cantidad_pallet": 466.0,
-    "proveedor": "Elfle",
-    "obra": "MZ 9",
-    "fecha_registro": "23/12/2026 16:15"
+    "guia": "293605",
+    "cantidad_pallet": 325.0,
+    "proveedor": "ELFLE",
+    "obra": "MZ 8",
+    "fecha_registro": "23/12/2026 16:23"
   },
   "1UA0437": {
     "pallets": [
