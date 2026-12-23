@@ -2774,7 +2774,7 @@
       {
         "pallet": "Bulto 114",
         "ubicacion": "Rack 8B3",
-        "foto": "BULTO 114.jpeg",
+        "foto": "FOTOS/BULTO 114.jpeg",
         "descripcion": "TLV ROSETA (PAU) FO 2F 25 MT PRECABLEADO CON 2 SC/APC 231521",
         "guia": "1020994",
         "cantidad_pallet": 20.0,
@@ -2798,7 +2798,7 @@
       {
         "pallet": "Bulto 114",
         "ubicacion": "Rack 8B3",
-        "foto": "BULTO 114.jpeg",
+        "foto": "FOTOS/BULTO 114.jpeg",
         "descripcion": "TLV ROSETA (PAU) FO 2F 30 MTS PRECABLEADO CON 2 SC/APC",
         "guia": "1020994",
         "cantidad_pallet": 20.0,
@@ -2822,7 +2822,7 @@
       {
         "pallet": "Bulto 114",
         "ubicacion": "Rack 8B3",
-        "foto": "BULTO 114.jpeg",
+        "foto": "FOTOS/BULTO 114.jpeg",
         "descripcion": "TLV ROSETA (PAU) FO 2F 40 MTS PRECABLEADO CON 2 SC/APC 231522",
         "guia": "1020994",
         "cantidad_pallet": 20.0,
@@ -2846,7 +2846,7 @@
       {
         "pallet": "Bulto 114",
         "ubicacion": "Rack 8B3",
-        "foto": "BULTO 114.jpeg",
+        "foto": "FOTOS/BULTO 114.jpeg",
         "descripcion": "TLV ROSETA (PAU) FO 2F 50 MTS PRECABLEADO CON 2 SC/APC",
         "guia": "1020994",
         "cantidad_pallet": 20.0,
@@ -2864,5 +2864,29 @@
     "proveedor": "ESTEC",
     "obra": "Mz9",
     "fecha_registro": "23/12/2026 16:02"
+  },
+  "1UB1106": {
+    "pallets": [
+      {
+        "pallet": "Bulto 117",
+        "ubicacion": "Rack 9A2",
+        "foto": "BULTO 117.jpeg",
+        "descripcion": "ABRAZADERA RUC 1 PULG. CON PERNO Y TUERCA",
+        "guia": "2873234",
+        "cantidad_pallet": 600.0,
+        "proveedor": "Dartel",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 16:06"
+      }
+    ],
+    "pallet": "Bulto 117",
+    "ubicacion": "Rack 9A2",
+    "foto": "BULTO 117.jpeg",
+    "descripcion": "ABRAZADERA RUC 1 PULG. CON PERNO Y TUERCA",
+    "guia": "2873234",
+    "cantidad_pallet": 600.0,
+    "proveedor": "Dartel",
+    "obra": "Por definir",
+    "fecha_registro": "23/12/2026 16:06"
   }
 }
