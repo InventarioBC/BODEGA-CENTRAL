@@ -2102,7 +2102,7 @@
       {
         "pallet": "Bulto76",
         "ubicacion": "Rack 4B1",
-        "foto": "BULTO76.jpeg",
+        "foto": "FOTOS/BULTO76.jpeg",
         "descripcion": "Curva 90º PVC 25 mm de 15 cm x 45 cm",
         "guia": "26871",
         "cantidad_pallet": 375.0,
@@ -2120,5 +2120,29 @@
     "proveedor": "Depto. Eléctrico",
     "obra": "Por definir",
     "fecha_registro": "23/12/2026 12:18"
+  },
+  "1UA0270": {
+    "pallets": [
+      {
+        "pallet": "Bulto 84",
+        "ubicacion": "Rack 4B2",
+        "foto": "BULTO 84.jpeg",
+        "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
+        "guia": "922690",
+        "cantidad_pallet": 1620.0,
+        "proveedor": "TECNORED",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 12:27"
+      }
+    ],
+    "pallet": "Bulto 84",
+    "ubicacion": "Rack 4B2",
+    "foto": "BULTO 84.jpeg",
+    "descripcion": "CABLE REVIFLEX MONOPOLAR RV-K METRO-10 MM2",
+    "guia": "922690",
+    "cantidad_pallet": 1620.0,
+    "proveedor": "TECNORED",
+    "obra": "Por definir",
+    "fecha_registro": "23/12/2026 12:27"
   }
 }
