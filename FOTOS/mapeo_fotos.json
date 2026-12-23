@@ -1435,7 +1435,7 @@
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "BULTO 7.jpeg",
+        "foto": "FOTOS/BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
@@ -1446,7 +1446,7 @@
       {
         "pallet": "Bulto 21",
         "ubicacion": "Rack 5B1",
-        "foto": "BULTO 21.jpeg",
+        "foto": "FOTOS/BULTO 21.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2701615 / 2701617",
         "cantidad_pallet": 60.0,
@@ -1457,7 +1457,7 @@
       {
         "pallet": "Bulto 78",
         "ubicacion": "Por definir",
-        "foto": "BULTO 78.jpeg",
+        "foto": "FOTOS/BULTO 78.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "78",
         "cantidad_pallet": 62.0,
@@ -1468,7 +1468,7 @@
       {
         "pallet": "Bulto 78",
         "ubicacion": "Rack 8B2",
-        "foto": "BULTO 68.jpeg",
+        "foto": "FOTOS/BULTO 68.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "N/A",
         "cantidad_pallet": 62.0,
@@ -1480,7 +1480,7 @@
       {
         "pallet": "Bulto 113",
         "ubicacion": "Rack 8A3",
-        "foto": "BULTO 113.jpeg",
+        "foto": "FOTOS/BULTO 113.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2694053",
         "cantidad_pallet": 130.0,
@@ -1491,7 +1491,7 @@
       {
         "pallet": "Bulto 115",
         "ubicacion": "Rack 8A3",
-        "foto": "BULTO 115.jpeg",
+        "foto": "FOTOS/BULTO 115.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2694053",
         "cantidad_pallet": 130.0,
@@ -2768,5 +2768,101 @@
     "proveedor": "ACTING",
     "obra": "Lincoyan",
     "fecha_registro": "23/12/2026 15:43"
+  },
+  "1UB1073": {
+    "pallets": [
+      {
+        "pallet": "Bulto 114",
+        "ubicacion": "Rack 8B3",
+        "foto": "BULTO 114.jpeg",
+        "descripcion": "TLV ROSETA (PAU) FO 2F 25 MT PRECABLEADO CON 2 SC/APC 231521",
+        "guia": "1020994",
+        "cantidad_pallet": 20.0,
+        "proveedor": "ESTEC",
+        "obra": "Mz9",
+        "fecha_registro": "23/12/2026 16:02"
+      }
+    ],
+    "pallet": "Bulto 114",
+    "ubicacion": "Rack 8B3",
+    "foto": "BULTO 114.jpeg",
+    "descripcion": "TLV ROSETA (PAU) FO 2F 25 MT PRECABLEADO CON 2 SC/APC 231521",
+    "guia": "1020994",
+    "cantidad_pallet": 20.0,
+    "proveedor": "ESTEC",
+    "obra": "Mz9",
+    "fecha_registro": "23/12/2026 16:02"
+  },
+  "1UB3157": {
+    "pallets": [
+      {
+        "pallet": "Bulto 114",
+        "ubicacion": "Rack 8B3",
+        "foto": "BULTO 114.jpeg",
+        "descripcion": "TLV ROSETA (PAU) FO 2F 30 MTS PRECABLEADO CON 2 SC/APC",
+        "guia": "1020994",
+        "cantidad_pallet": 20.0,
+        "proveedor": "ESTEC",
+        "obra": "Mz9",
+        "fecha_registro": "23/12/2026 16:02"
+      }
+    ],
+    "pallet": "Bulto 114",
+    "ubicacion": "Rack 8B3",
+    "foto": "BULTO 114.jpeg",
+    "descripcion": "TLV ROSETA (PAU) FO 2F 30 MTS PRECABLEADO CON 2 SC/APC",
+    "guia": "1020994",
+    "cantidad_pallet": 20.0,
+    "proveedor": "ESTEC",
+    "obra": "Mz9",
+    "fecha_registro": "23/12/2026 16:02"
+  },
+  "1UB1935": {
+    "pallets": [
+      {
+        "pallet": "Bulto 114",
+        "ubicacion": "Rack 8B3",
+        "foto": "BULTO 114.jpeg",
+        "descripcion": "TLV ROSETA (PAU) FO 2F 40 MTS PRECABLEADO CON 2 SC/APC 231522",
+        "guia": "1020994",
+        "cantidad_pallet": 20.0,
+        "proveedor": "ESTEC",
+        "obra": "Mz9",
+        "fecha_registro": "23/12/2026 16:02"
+      }
+    ],
+    "pallet": "Bulto 114",
+    "ubicacion": "Rack 8B3",
+    "foto": "BULTO 114.jpeg",
+    "descripcion": "TLV ROSETA (PAU) FO 2F 40 MTS PRECABLEADO CON 2 SC/APC 231522",
+    "guia": "1020994",
+    "cantidad_pallet": 20.0,
+    "proveedor": "ESTEC",
+    "obra": "Mz9",
+    "fecha_registro": "23/12/2026 16:02"
+  },
+  "1UB2236": {
+    "pallets": [
+      {
+        "pallet": "Bulto 114",
+        "ubicacion": "Rack 8B3",
+        "foto": "BULTO 114.jpeg",
+        "descripcion": "TLV ROSETA (PAU) FO 2F 50 MTS PRECABLEADO CON 2 SC/APC",
+        "guia": "1020994",
+        "cantidad_pallet": 20.0,
+        "proveedor": "ESTEC",
+        "obra": "Mz9",
+        "fecha_registro": "23/12/2026 16:02"
+      }
+    ],
+    "pallet": "Bulto 114",
+    "ubicacion": "Rack 8B3",
+    "foto": "BULTO 114.jpeg",
+    "descripcion": "TLV ROSETA (PAU) FO 2F 50 MTS PRECABLEADO CON 2 SC/APC",
+    "guia": "1020994",
+    "cantidad_pallet": 20.0,
+    "proveedor": "ESTEC",
+    "obra": "Mz9",
+    "fecha_registro": "23/12/2026 16:02"
   }
 }
