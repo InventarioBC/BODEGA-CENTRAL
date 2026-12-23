@@ -2894,7 +2894,7 @@
       {
         "pallet": "Bulto 118",
         "ubicacion": "9A1",
-        "foto": "BULTO 118.jpeg",
+        "foto": "FOTOS/BULTO 118.jpeg",
         "descripcion": "Señalética de salida Daumer EMER-1000",
         "guia": "1499881",
         "cantidad_pallet": 24.0,
@@ -2918,13 +2918,13 @@
       {
         "pallet": "Bulto 127",
         "ubicacion": "Bod. Grande",
-        "foto": "FOTOS/BULTO 127.jpeg",
+        "foto": "BULTO 127.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
         "guia": "293605",
         "cantidad_pallet": 30.0,
         "proveedor": "Elfle",
-        "obra": "",
-        "fecha_registro": "23/12/2026 16:11"
+        "obra": "Mz-8",
+        "fecha_registro": "23/12/2026 16:12"
       }
     ],
     "pallet": "Bulto 127",
@@ -2934,7 +2934,7 @@
     "guia": "293605",
     "cantidad_pallet": 30.0,
     "proveedor": "Elfle",
-    "obra": "",
-    "fecha_registro": "23/12/2026 16:11"
+    "obra": "Mz-8",
+    "fecha_registro": "23/12/2026 16:12"
   }
 }
