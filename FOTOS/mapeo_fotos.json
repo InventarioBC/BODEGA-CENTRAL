@@ -2405,16 +2405,27 @@
         "proveedor": "SAIME",
         "obra": "Mz7",
         "fecha_registro": "23/12/2026 13:25"
+      },
+      {
+        "pallet": "Bulto 97",
+        "ubicacion": "Rack 2C6",
+        "foto": "BULTO 97.jpeg",
+        "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
+        "guia": "Desconocido",
+        "cantidad_pallet": 40.0,
+        "proveedor": "SAIME",
+        "obra": "",
+        "fecha_registro": "23/12/2026 13:29"
       }
     ],
-    "pallet": "Bulto 96",
-    "ubicacion": "Rack 2C7",
-    "foto": "BULTO 96.jpeg",
+    "pallet": "Bulto 97",
+    "ubicacion": "Rack 2C6",
+    "foto": "BULTO 97.jpeg",
     "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
-    "guia": "7535",
-    "cantidad_pallet": 36.0,
+    "guia": "Desconocido",
+    "cantidad_pallet": 40.0,
     "proveedor": "SAIME",
-    "obra": "Mz7",
-    "fecha_registro": "23/12/2026 13:25"
+    "obra": "",
+    "fecha_registro": "23/12/2026 13:29"
   }
 }
