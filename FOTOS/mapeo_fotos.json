@@ -3043,24 +3043,35 @@
       {
         "pallet": "Bulto 128",
         "ubicacion": "Bod. Grande",
-        "foto": "FOTOS/BULTO 128.jpeg",
+        "foto": "BULTO 128.jpeg",
         "descripcion": "CORDON SUPERFLEX XLPE 2 AWG",
         "guia": "293605",
         "cantidad_pallet": 100.0,
         "proveedor": "Elfle",
         "obra": "Mz-8",
         "fecha_registro": "23/12/2026 16:15"
+      },
+      {
+        "pallet": "Bulto 124",
+        "ubicacion": "Bod grande",
+        "foto": "BULTO 124.jpeg",
+        "descripcion": "CORDON SUPERFLEX XLPE 2 AWG",
+        "guia": "293604",
+        "cantidad_pallet": 210.0,
+        "proveedor": "ELFLE",
+        "obra": "MZ 9",
+        "fecha_registro": "23/12/2026 16:20"
       }
     ],
-    "pallet": "Bulto 128",
-    "ubicacion": "Bod. Grande",
-    "foto": "BULTO 128.jpeg",
+    "pallet": "Bulto 124",
+    "ubicacion": "Bod grande",
+    "foto": "BULTO 124.jpeg",
     "descripcion": "CORDON SUPERFLEX XLPE 2 AWG",
-    "guia": "293605",
-    "cantidad_pallet": 100.0,
-    "proveedor": "Elfle",
-    "obra": "Mz-8",
-    "fecha_registro": "23/12/2026 16:15"
+    "guia": "293604",
+    "cantidad_pallet": 210.0,
+    "proveedor": "ELFLE",
+    "obra": "MZ 9",
+    "fecha_registro": "23/12/2026 16:20"
   },
   "1UA0434": {
     "pallets": [
@@ -3174,7 +3185,7 @@
       {
         "pallet": "Bulto 130",
         "ubicacion": "Bod.grande",
-        "foto": "BULTO 130.jpeg",
+        "foto": "FOTOS/BULTO 130.jpeg",
         "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
         "guia": "293605",
         "cantidad_pallet": 50.0,
