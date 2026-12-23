@@ -3083,7 +3083,7 @@
       {
         "pallet": "Bulto 127",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 127.jpeg",
+        "foto": "FOTOS/BULTO 127.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
         "guia": "293605",
         "cantidad_pallet": 30.0,
@@ -3094,7 +3094,7 @@
       {
         "pallet": "Bulto 135",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 135.jpeg",
+        "foto": "FOTOS/BULTO 135.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
         "guia": "293604",
         "cantidad_pallet": 30.0,
@@ -3105,7 +3105,7 @@
       {
         "pallet": "Bulto 136",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 136.jpeg",
+        "foto": "FOTOS/BULTO 136.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
         "guia": "293604",
         "cantidad_pallet": 30.0,
@@ -3464,5 +3464,29 @@
     "proveedor": "Depto Electrixo",
     "obra": "Amapola",
     "fecha_registro": "23/12/2026 16:33"
+  },
+  "1UCE0116": {
+    "pallets": [
+      {
+        "pallet": "Bulto 155",
+        "ubicacion": "Bod grande",
+        "foto": "BULTO 155.jpeg",
+        "descripcion": "Kit Soplete profesional con manguera ignifuga y valvula de seguridad",
+        "guia": "28639",
+        "cantidad_pallet": 50.0,
+        "proveedor": "DEPTO. ELECTRICO",
+        "obra": "Stock",
+        "fecha_registro": "23/12/2026 16:35"
+      }
+    ],
+    "pallet": "Bulto 155",
+    "ubicacion": "Bod grande",
+    "foto": "BULTO 155.jpeg",
+    "descripcion": "Kit Soplete profesional con manguera ignifuga y valvula de seguridad",
+    "guia": "28639",
+    "cantidad_pallet": 50.0,
+    "proveedor": "DEPTO. ELECTRICO",
+    "obra": "Stock",
+    "fecha_registro": "23/12/2026 16:35"
   }
 }
