@@ -55,6 +55,11 @@ LAUNCHER_HTML_FILE = BASE_DIR / "Abrir_en_Celular.html"
 QR_CARD_FILE = BASE_DIR / "QR_Acceso_Celular.png"
 URL_TXT_FILE = BASE_DIR / "url_celular.txt"
 READY_TO_SHIP_FILE = FOTOS_DIR / "listos_para_enviar.json"
+ACCESS_CONFIG_FILE = SCRIPTS_DIR / "config_acceso.json"
+DEFAULT_EDITOR_PIN = "2026"
+
+UPLOAD_LOCK = threading.Lock()
+DISPATCH_LOCK = threading.Lock()
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -472,9 +477,60 @@ def cleanup():
 atexit.register(cleanup)
 
 
-def get_next_pallet_info() -> dict:
-    """Inspect mapeo_fotos.json and calculate next available pallet number."""
-    mapping = gen.load_photo_mapping()
+def load_access_config() -> dict:
+    """Load or initialize role access PIN configuration."""
+    if ACCESS_CONFIG_FILE.exists():
+        try:
+            cfg = json.loads(ACCESS_CONFIG_FILE.read_text(encoding="utf-8"))
+            if isinstance(cfg, dict) and str(cfg.get("editor_pin", "")).strip():
+                return cfg
+        except Exception:
+            pass
+    cfg = {
+        "editor_pin": DEFAULT_EDITOR_PIN,
+        "updated_at": datetime.now().isoformat(),
+    }
+    try:
+        ACCESS_CONFIG_FILE.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    return cfg
+
+
+def save_access_config(cfg: dict) -> None:
+    ACCESS_CONFIG_FILE.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def verify_editor_pin(pin: str) -> bool:
+    expected = str(load_access_config().get("editor_pin", DEFAULT_EDITOR_PIN)).strip()
+    return bool(expected) and str(pin or "").strip() == expected
+
+
+def is_provisional_pallet_name(pallet_name: str, explicit_flag: bool = False) -> bool:
+    if explicit_flag:
+        return True
+    s = str(pallet_name or "").strip().lower()
+    if not s:
+        return True
+    return s.startswith("prov") or s.startswith("auto") or s.startswith("nuevo")
+
+
+def pallet_exists_in_mapping(mapping: dict, pallet_name: str) -> bool:
+    target = str(pallet_name or "").strip().lower()
+    if not target:
+        return False
+    for info in mapping.values():
+        p_list = info.get("pallets") if isinstance(info.get("pallets"), list) else [info]
+        for p_item in p_list:
+            if str(p_item.get("pallet", "")).strip().lower() == target:
+                return True
+    return False
+
+
+def get_next_pallet_info(mapping: dict | None = None) -> dict:
+    """Inspect mapeo_fotos.json and calculate next available collision-free pallet number."""
+    if mapping is None:
+        mapping = gen.load_photo_mapping()
     max_num = 0
     total_pallets = 0
     seen_pallets = set()
@@ -482,13 +538,22 @@ def get_next_pallet_info() -> dict:
         p_list = info.get("pallets") if isinstance(info.get("pallets"), list) else [info]
         for p_item in p_list:
             p_name = str(p_item.get("pallet", "")).strip()
-            if p_name and p_name.lower() not in seen_pallets:
+            if not p_name or is_provisional_pallet_name(p_name):
+                continue
+            if p_name.lower() not in seen_pallets:
                 seen_pallets.add(p_name.lower())
                 total_pallets += 1
             m = re.search(r"(?:bulto|pallet)\s*(\d+)", p_name.lower())
             if m:
                 max_num = max(max_num, int(m.group(1)))
     next_num = max_num + 1 if max_num > 0 else 1
+    while (
+        f"bulto {next_num}" in seen_pallets
+        or f"pallet {next_num}" in seen_pallets
+        or (FOTOS_DIR / f"BULTO {next_num}.jpeg").exists()
+        or (FOTOS_DIR / f"PALLET {next_num}.jpeg").exists()
+    ):
+        next_num += 1
     return {
         "next_pallet_num": next_num,
         "next_pallet_name": f"Bulto {next_num}",
@@ -505,9 +570,20 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, X-Bodega-Pin, X-Bodega-Role")
         self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
         super().end_headers()
+
+    def _require_editor_auth(self) -> bool:
+        pin = self.headers.get("X-Bodega-Pin", "")
+        if verify_editor_pin(pin):
+            return True
+        self.send_json({
+            "success": False,
+            "auth_required": True,
+            "error": "Acceso denegado: Modo Solo Lectura. Ingresa el PIN de Bodega/Edición para realizar cambios."
+        }, status=403)
+        return False
 
     def do_OPTIONS(self):
         self.send_response(HTTPStatus.NO_CONTENT)
@@ -571,6 +647,8 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 "server_time": datetime.now().isoformat(),
                 "server_name": "Servidor Bodega Central - Depto. Eléctrico",
                 "last_updated": LAST_SERVER_UPDATE,
+                "auth_enabled": True,
+                "provisional_supported": True,
             })
             return
 
@@ -647,29 +725,86 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             self.path = parsed.path
             self.do_GET()
             return
+        elif parsed.path == "/api/verify_pin":
+            self.handle_verify_pin()
+            return
+        elif parsed.path == "/api/change_pin":
+            if not self._require_editor_auth():
+                return
+            self.handle_change_pin()
+            return
         elif parsed.path == "/api/ready_to_ship":
+            if not self._require_editor_auth():
+                return
             self.handle_save_ready_to_ship()
             return
         elif parsed.path == "/api/upload_pallet":
+            if not self._require_editor_auth():
+                return
             self.handle_upload_pallet()
             return
         elif parsed.path == "/api/link_pallet_photo":
+            if not self._require_editor_auth():
+                return
             self.handle_link_pallet_photo()
             return
         elif parsed.path == "/api/scan_pallet":
+            if not self._require_editor_auth():
+                return
             self.handle_scan_pallet()
             return
         elif parsed.path == "/api/set_gemini_key":
+            if not self._require_editor_auth():
+                return
             self.handle_set_gemini_key()
             return
         elif parsed.path == "/api/edit_pallet":
+            if not self._require_editor_auth():
+                return
             self.handle_edit_pallet()
             return
         elif parsed.path == "/api/delete_pallet":
+            if not self._require_editor_auth():
+                return
             self.handle_delete_pallet()
             return
 
         self.send_error(HTTPStatus.NOT_FOUND, "Endpoint desconocido")
+
+    def handle_verify_pin(self):
+        try:
+            content_length = int(self.headers.get("Content-Length", 0))
+            if content_length <= 0:
+                self.send_json({"success": False, "error": "Cuerpo vacío"}, status=400)
+                return
+            data = json.loads(self.rfile.read(content_length).decode("utf-8"))
+            pin = str(data.get("pin", "")).strip()
+            if verify_editor_pin(pin):
+                self.send_json({"success": True, "role": "editor", "message": "Modo Bodega / Edición activado"})
+            else:
+                self.send_json({"success": False, "error": "PIN incorrecto. Verifica e intenta nuevamente."}, status=403)
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, status=500)
+
+    def handle_change_pin(self):
+        try:
+            content_length = int(self.headers.get("Content-Length", 0))
+            if content_length <= 0:
+                self.send_json({"success": False, "error": "Cuerpo vacío"}, status=400)
+                return
+            data = json.loads(self.rfile.read(content_length).decode("utf-8"))
+            new_pin = str(data.get("new_pin", "")).strip()
+            if len(new_pin) < 4 or len(new_pin) > 12:
+                self.send_json({"success": False, "error": "El nuevo PIN debe tener entre 4 y 12 caracteres."}, status=400)
+                return
+            cfg = load_access_config()
+            cfg["editor_pin"] = new_pin
+            cfg["updated_at"] = datetime.now().isoformat()
+            save_access_config(cfg)
+            print("[AUTH] PIN de edición actualizado correctamente.")
+            self.send_json({"success": True, "message": "PIN de edición actualizado correctamente"})
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, status=500)
 
     def handle_get_ready_to_ship(self):
         try:
@@ -693,89 +828,90 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             body_bytes = self.rfile.read(content_length)
             data = json.loads(body_bytes.decode("utf-8"))
 
-            current = {"codes": [], "pallets": [], "pallet_notes": {}}
-            if READY_TO_SHIP_FILE.exists():
-                try:
-                    current = json.loads(READY_TO_SHIP_FILE.read_text(encoding="utf-8"))
-                except Exception:
-                    pass
+            with DISPATCH_LOCK:
+                current = {"codes": [], "pallets": [], "pallet_notes": {}}
+                if READY_TO_SHIP_FILE.exists():
+                    try:
+                        current = json.loads(READY_TO_SHIP_FILE.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
 
-            codes_set = set(current.get("codes", []))
-            pallets_set = set(current.get("pallets", []))
-            pallet_notes = dict(current.get("pallet_notes", {})) if isinstance(current.get("pallet_notes"), dict) else {}
+                codes_set = set(current.get("codes", []))
+                pallets_set = set(current.get("pallets", []))
+                pallet_notes = dict(current.get("pallet_notes", {})) if isinstance(current.get("pallet_notes"), dict) else {}
 
-            # Reemplazo de lista completa si se envía lista
-            has_pallets_list = "pallets" in data and isinstance(data["pallets"], list)
-            if has_pallets_list:
-                pallets_set = set(data["pallets"])
-            if "pallet_notes" in data and isinstance(data["pallet_notes"], dict):
-                pallet_notes = dict(data["pallet_notes"])
+                # Reemplazo de lista completa si se envía lista
+                has_pallets_list = "pallets" in data and isinstance(data["pallets"], list)
+                if has_pallets_list:
+                    pallets_set = set(data["pallets"])
+                if "pallet_notes" in data and isinstance(data["pallet_notes"], dict):
+                    pallet_notes = dict(data["pallet_notes"])
 
-            has_codes_list = "codes" in data and isinstance(data["codes"], list)
-            if has_codes_list:
-                codes_set = set(data["codes"])
-            else:
-                # Alternar código individual solo si no se envió lista explícita
-                toggle_code = data.get("toggle_code") or (data.get("code") if data.get("action") == "toggle_code" else None)
-                if toggle_code:
-                    toggle_code = str(toggle_code).strip().upper()
-                    if toggle_code in codes_set:
-                        codes_set.remove(toggle_code)
-                    else:
-                        codes_set.add(toggle_code)
+                has_codes_list = "codes" in data and isinstance(data["codes"], list)
+                if has_codes_list:
+                    codes_set = set(data["codes"])
+                else:
+                    # Alternar código individual solo si no se envió lista explícita
+                    toggle_code = data.get("toggle_code") or (data.get("code") if data.get("action") == "toggle_code" else None)
+                    if toggle_code:
+                        toggle_code = str(toggle_code).strip().upper()
+                        if toggle_code in codes_set:
+                            codes_set.remove(toggle_code)
+                        else:
+                            codes_set.add(toggle_code)
 
-            # Alternar pallet individual SOLO si no se envió lista explícita
-            if not has_pallets_list:
-                toggle_pallet = data.get("toggle_pallet") or (data.get("pallet") if data.get("action") == "toggle_pallet" else None)
-                if toggle_pallet:
-                    toggle_pallet = str(toggle_pallet).strip()
-                    # Búsqueda insensible a mayúsculas/minúsculas
-                    existing = None
-                    for p in pallets_set:
-                        if p.strip().lower() == toggle_pallet.lower():
-                            existing = p
-                            break
-                    if existing:
-                        pallets_set.remove(existing)
-                    else:
-                        pallets_set.add(toggle_pallet)
+                # Alternar pallet individual SOLO si no se envió lista explícita
+                if not has_pallets_list:
+                    toggle_pallet = data.get("toggle_pallet") or (data.get("pallet") if data.get("action") == "toggle_pallet" else None)
+                    if toggle_pallet:
+                        toggle_pallet = str(toggle_pallet).strip()
+                        # Búsqueda insensible a mayúsculas/minúsculas
+                        existing = None
+                        for p in pallets_set:
+                            if p.strip().lower() == toggle_pallet.lower():
+                                existing = p
+                                break
+                        if existing:
+                            pallets_set.remove(existing)
+                        else:
+                            pallets_set.add(toggle_pallet)
 
-            # Guardar o actualizar nota de un pallet individual
-            p_note = data.get("pallet_note")
-            if p_note and isinstance(p_note, dict):
-                p_name = str(p_note.get("pallet", "")).strip()
-                p_txt = str(p_note.get("note", "")).strip()
-                if p_name:
-                    if p_txt:
-                        pallet_notes[p_name] = p_txt
-                    else:
-                        pallet_notes.pop(p_name, None)
+                # Guardar o actualizar nota de un pallet individual
+                p_note = data.get("pallet_note")
+                if p_note and isinstance(p_note, dict):
+                    p_name = str(p_note.get("pallet", "")).strip()
+                    p_txt = str(p_note.get("note", "")).strip()
+                    if p_name:
+                        if p_txt:
+                            pallet_notes[p_name] = p_txt
+                        else:
+                            pallet_notes.pop(p_name, None)
 
-            if data.get("action") == "save_note" or ("pallet" in data and "note" in data):
-                p_name = str(data.get("pallet", "")).strip()
-                p_txt = str(data.get("note", "")).strip()
-                if p_name:
-                    if p_txt:
-                        pallet_notes[p_name] = p_txt
-                    else:
-                        pallet_notes.pop(p_name, None)
+                if data.get("action") == "save_note" or ("pallet" in data and "note" in data):
+                    p_name = str(data.get("pallet", "")).strip()
+                    p_txt = str(data.get("note", "")).strip()
+                    if p_name:
+                        if p_txt:
+                            pallet_notes[p_name] = p_txt
+                        else:
+                            pallet_notes.pop(p_name, None)
 
-            # Limpiar todo si se solicita
-            if data.get("clear_all") or data.get("action") == "clear_all":
-                codes_set.clear()
-                pallets_set.clear()
-                pallet_notes.clear()
+                # Limpiar todo si se solicita
+                if data.get("clear_all") or data.get("action") == "clear_all":
+                    codes_set.clear()
+                    pallets_set.clear()
+                    pallet_notes.clear()
 
-            out_data = {
-                "codes": sorted(list(codes_set)),
-                "pallets": sorted(list(pallets_set)),
-                "pallet_notes": pallet_notes,
-                "updated_at": datetime.now().isoformat()
-            }
-            READY_TO_SHIP_FILE.parent.mkdir(parents=True, exist_ok=True)
-            READY_TO_SHIP_FILE.write_text(json.dumps(out_data, ensure_ascii=False, indent=2), encoding="utf-8")
-            global LAST_SERVER_UPDATE
-            LAST_SERVER_UPDATE = time.time()
+                out_data = {
+                    "codes": sorted(list(codes_set)),
+                    "pallets": sorted(list(pallets_set)),
+                    "pallet_notes": pallet_notes,
+                    "updated_at": datetime.now().isoformat()
+                }
+                READY_TO_SHIP_FILE.parent.mkdir(parents=True, exist_ok=True)
+                READY_TO_SHIP_FILE.write_text(json.dumps(out_data, ensure_ascii=False, indent=2), encoding="utf-8")
+                global LAST_SERVER_UPDATE
+                LAST_SERVER_UPDATE = time.time()
             print(f"[DISPATCH] Listos para enviar guardado: {len(pallets_set)} bultos: {list(pallets_set)}, {len(pallet_notes)} notas")
             self.send_json({"success": True, **out_data})
         except Exception as e:
@@ -854,7 +990,9 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             if not codigo and materiales_list:
                 codigo = str(materiales_list[0].get("codigo", "")).strip().upper()
 
-            pallet = str(data.get("pallet", "")).strip()
+            raw_pallet = str(data.get("pallet", "")).strip()
+            is_provisional = is_provisional_pallet_name(raw_pallet, bool(data.get("is_provisional")))
+            require_new = bool(data.get("require_new"))
             ubicacion = str(data.get("ubicacion", "")).strip()
             cantidad = data.get("cantidad_pallet", data.get("cantidad", 0))
             guia = str(data.get("guia", "")).strip()
@@ -866,34 +1004,22 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             if not codigo and not materiales_list:
                 self.send_json({"success": False, "error": "El código del material es obligatorio"}, status=400)
                 return
-            if not pallet:
+            if not raw_pallet and not is_provisional:
                 self.send_json({"success": False, "error": "El nombre o número del pallet es obligatorio"}, status=400)
                 return
-            clean_name = re.sub(r"[^a-zA-Z0-9_\- ]", "", pallet).strip().upper()
-            if not clean_name:
-                clean_name = f"PALLET_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
-            filename = ""
-            if foto_base64:
+            # Pre-decodificar imagen fuera del lock
+            img_bytes = None
+            if foto_base64 and not str(foto_base64).startswith("FOTOS/"):
                 try:
                     if "," in foto_base64:
                         _, b64_clean = foto_base64.split(",", 1)
                     else:
                         b64_clean = foto_base64
                     img_bytes = base64.b64decode(b64_clean)
-                    filename = f"{clean_name}.jpeg"
-
-                    FOTOS_DIR.mkdir(parents=True, exist_ok=True)
-                    photo_dest = FOTOS_DIR / filename
-                    photo_dest.write_bytes(img_bytes)
                 except Exception as img_err:
-                    print(f"[WARN] Error procesando imagen base64 para {pallet}: {img_err}")
-                    filename = ""
-
-            mapping = gen.load_photo_mapping()
-            for k, v in mapping.items():
-                if v.get("foto", "").startswith("FOTOS/"):
-                    v["foto"] = v["foto"][6:]
+                    print(f"[WARN] Error decodificando imagen base64: {img_err}")
+                    img_bytes = None
 
             items_to_save = []
             if materiales_list and isinstance(materiales_list, list):
@@ -905,85 +1031,115 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                     "descripcion": descripcion,
                 }]
 
-            saved_codes = []
-            for itm in items_to_save:
-                c_code = str(itm.get("codigo", "")).strip().upper()
-                if not c_code:
-                    continue
-                c_qty = itm.get("cantidad_pallet", itm.get("cantidad", cantidad))
-                c_desc = itm.get("descripcion", descripcion)
+            with UPLOAD_LOCK:
+                mapping = gen.load_photo_mapping()
+                for k, v in mapping.items():
+                    if v.get("foto", "").startswith("FOTOS/"):
+                        v["foto"] = v["foto"][6:]
 
-                existing_entry = mapping.get(c_code, {})
-                existing_pallets = existing_entry.get("pallets")
-                if not isinstance(existing_pallets, list):
-                    if existing_entry.get("foto") or existing_entry.get("pallet"):
-                        existing_pallets = [{
-                            "pallet": existing_entry.get("pallet", ""),
-                            "ubicacion": existing_entry.get("ubicacion", ""),
-                            "foto": existing_entry.get("foto", ""),
-                            "descripcion": existing_entry.get("descripcion", ""),
-                            "guia": existing_entry.get("guia", ""),
-                            "cantidad_pallet": existing_entry.get("cantidad_pallet", 0),
-                            "proveedor": existing_entry.get("proveedor", ""),
-                            "fecha_registro": existing_entry.get("fecha_registro", ""),
-                        }]
-                    else:
-                        existing_pallets = []
+                pallet = raw_pallet
+                reassigned = False
+                if is_provisional:
+                    pallet = get_next_pallet_info(mapping)["next_pallet_name"]
+                    reassigned = True
+                elif require_new and pallet_exists_in_mapping(mapping, pallet):
+                    pallet = get_next_pallet_info(mapping)["next_pallet_name"]
+                    reassigned = True
 
-                for p in existing_pallets:
-                    if p.get("foto", "").startswith("FOTOS/"):
-                        p["foto"] = p["foto"][6:]
+                clean_name = re.sub(r"[^a-zA-Z0-9_\- ]", "", pallet).strip().upper()
+                if not clean_name:
+                    clean_name = f"PALLET_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
 
-                # Si no se subió foto en esta petición, conservar foto existente si ya tenía
-                item_photo = filename
-                if not item_photo:
-                    for ep in existing_pallets:
-                        if ep.get("pallet", "").strip().lower() == pallet.strip().lower() and ep.get("foto"):
-                            item_photo = ep.get("foto")
+                filename = ""
+                if img_bytes is not None:
+                    try:
+                        filename = f"{clean_name}.jpeg"
+                        FOTOS_DIR.mkdir(parents=True, exist_ok=True)
+                        photo_dest = FOTOS_DIR / filename
+                        photo_dest.write_bytes(img_bytes)
+                    except Exception as img_err:
+                        print(f"[WARN] Error guardando imagen para {pallet}: {img_err}")
+                        filename = ""
+
+                saved_codes = []
+                for itm in items_to_save:
+                    c_code = str(itm.get("codigo", "")).strip().upper()
+                    if not c_code:
+                        continue
+                    c_qty = itm.get("cantidad_pallet", itm.get("cantidad", cantidad))
+                    c_desc = itm.get("descripcion", descripcion)
+
+                    existing_entry = mapping.get(c_code, {})
+                    existing_pallets = existing_entry.get("pallets")
+                    if not isinstance(existing_pallets, list):
+                        if existing_entry.get("foto") or existing_entry.get("pallet"):
+                            existing_pallets = [{
+                                "pallet": existing_entry.get("pallet", ""),
+                                "ubicacion": existing_entry.get("ubicacion", ""),
+                                "foto": existing_entry.get("foto", ""),
+                                "descripcion": existing_entry.get("descripcion", ""),
+                                "guia": existing_entry.get("guia", ""),
+                                "cantidad_pallet": existing_entry.get("cantidad_pallet", 0),
+                                "proveedor": existing_entry.get("proveedor", ""),
+                                "fecha_registro": existing_entry.get("fecha_registro", ""),
+                            }]
+                        else:
+                            existing_pallets = []
+
+                    for p in existing_pallets:
+                        if p.get("foto", "").startswith("FOTOS/"):
+                            p["foto"] = p["foto"][6:]
+
+                    # Si no se subió foto en esta petición, conservar foto existente si ya tenía
+                    item_photo = filename
+                    if not item_photo:
+                        for ep in existing_pallets:
+                            if ep.get("pallet", "").strip().lower() == pallet.strip().lower() and ep.get("foto"):
+                                item_photo = ep.get("foto")
+                                break
+                        if not item_photo and existing_entry.get("foto") and existing_entry.get("pallet", "").strip().lower() == pallet.strip().lower():
+                            item_photo = existing_entry.get("foto")
+
+                    new_p = {
+                        "pallet": pallet,
+                        "ubicacion": ubicacion,
+                        "foto": item_photo or "",
+                        "descripcion": c_desc,
+                        "guia": guia,
+                        "cantidad_pallet": float(c_qty) if c_qty else 0,
+                        "proveedor": proveedor,
+                        "obra": obra,
+                        "fecha_registro": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                    }
+
+                    # Actualizar si ya existía este pallet en el material, o agregar
+                    found = False
+                    for idx_p, ep in enumerate(existing_pallets):
+                        if ep.get("pallet", "").strip().lower() == pallet.strip().lower():
+                            existing_pallets[idx_p] = new_p
+                            found = True
                             break
-                    if not item_photo and existing_entry.get("foto") and existing_entry.get("pallet", "").strip().lower() == pallet.strip().lower():
-                        item_photo = existing_entry.get("foto")
+                    if not found:
+                        existing_pallets.append(new_p)
 
-                new_p = {
-                    "pallet": pallet,
-                    "ubicacion": ubicacion,
-                    "foto": item_photo or "",
-                    "descripcion": c_desc,
-                    "guia": guia,
-                    "cantidad_pallet": float(c_qty) if c_qty else 0,
-                    "proveedor": proveedor,
-                    "obra": obra,
-                    "fecha_registro": datetime.now().strftime("%d/%m/%Y %H:%M"),
-                }
+                    mapping[c_code] = {
+                        "pallets": existing_pallets,
+                        "pallet": pallet,
+                        "ubicacion": ubicacion,
+                        "foto": item_photo or "",
+                        "descripcion": c_desc,
+                        "guia": guia,
+                        "cantidad_pallet": float(c_qty) if c_qty else 0,
+                        "proveedor": proveedor,
+                        "obra": obra,
+                        "fecha_registro": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                    }
+                    saved_codes.append(c_code)
 
-                # Actualizar si ya existía este pallet en el material, o agregar
-                found = False
-                for idx_p, ep in enumerate(existing_pallets):
-                    if ep.get("pallet", "").strip().lower() == pallet.strip().lower():
-                        existing_pallets[idx_p] = new_p
-                        found = True
-                        break
-                if not found:
-                    existing_pallets.append(new_p)
-
-                mapping[c_code] = {
-                    "pallets": existing_pallets,
-                    "pallet": pallet,
-                    "ubicacion": ubicacion,
-                    "foto": item_photo or "",
-                    "descripcion": c_desc,
-                    "guia": guia,
-                    "cantidad_pallet": float(c_qty) if c_qty else 0,
-                    "proveedor": proveedor,
-                    "obra": obra,
-                    "fecha_registro": datetime.now().strftime("%d/%m/%Y %H:%M"),
-                }
-                saved_codes.append(c_code)
-
-            MAPEO_FOTOS_FILE.write_text(
-                json.dumps(mapping, indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
+                MAPEO_FOTOS_FILE.write_text(
+                    json.dumps(mapping, indent=2, ensure_ascii=False),
+                    encoding="utf-8",
+                )
 
             rebuild_inventory_async()
 
@@ -1001,12 +1157,14 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 "codigo": codigo,
                 "codigos": saved_codes,
                 "pallet": pallet,
+                "was_provisional": reassigned,
+                "provisional_id": raw_pallet if reassigned else "",
                 "ubicacion": ubicacion,
                 "obra": obra,
                 "filename": filename,
                 "foto_url": f"FOTOS/{filename}" if filename else "",
             })
-            print(f"[OK] {pallet} ({msg_cods}) registrado exitosamente (Foto: {'Sí' if has_photo else 'No/Pendiente'}).")
+            print(f"[OK] {pallet} (orig={raw_pallet}, prov={reassigned}) ({msg_cods}) registrado exitosamente (Foto: {'Sí' if has_photo else 'No/Pendiente'}).")
 
         except Exception as e:
             print(f"[ERROR] Error procesando upload de pallet: {e}")
@@ -1043,42 +1201,43 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 clean_name = f"PALLET_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
             filename = f"{clean_name}.jpeg"
 
-            FOTOS_DIR.mkdir(parents=True, exist_ok=True)
-            photo_dest = FOTOS_DIR / filename
-            photo_dest.write_bytes(img_bytes)
+            with UPLOAD_LOCK:
+                FOTOS_DIR.mkdir(parents=True, exist_ok=True)
+                photo_dest = FOTOS_DIR / filename
+                photo_dest.write_bytes(img_bytes)
 
-            mapping = gen.load_photo_mapping()
-            updated_codes = []
-            pallet_norm = pallet.strip().lower()
+                mapping = gen.load_photo_mapping()
+                updated_codes = []
+                pallet_norm = pallet.strip().lower()
 
-            for code, entry in mapping.items():
-                pallets_list = entry.get("pallets", [])
-                if not isinstance(pallets_list, list):
-                    pallets_list = [entry] if entry.get("pallet") else []
-                changed = False
-                for p in pallets_list:
-                    if p.get("pallet", "").strip().lower() == pallet_norm:
-                        p["foto"] = filename
+                for code, entry in mapping.items():
+                    pallets_list = entry.get("pallets", [])
+                    if not isinstance(pallets_list, list):
+                        pallets_list = [entry] if entry.get("pallet") else []
+                    changed = False
+                    for p in pallets_list:
+                        if p.get("pallet", "").strip().lower() == pallet_norm:
+                            p["foto"] = filename
+                            changed = True
+                    if entry.get("pallet", "").strip().lower() == pallet_norm:
+                        entry["foto"] = filename
                         changed = True
-                if entry.get("pallet", "").strip().lower() == pallet_norm:
-                    entry["foto"] = filename
-                    changed = True
-                if changed:
-                    entry["pallets"] = pallets_list
-                    updated_codes.append(code)
+                    if changed:
+                        entry["pallets"] = pallets_list
+                        updated_codes.append(code)
 
-            for k, v in mapping.items():
-                if v.get("foto", "").startswith("FOTOS/"):
-                    v["foto"] = v["foto"][6:]
-                if isinstance(v.get("pallets"), list):
-                    for p in v["pallets"]:
-                        if p.get("foto", "").startswith("FOTOS/"):
-                            p["foto"] = p["foto"][6:]
+                for k, v in mapping.items():
+                    if v.get("foto", "").startswith("FOTOS/"):
+                        v["foto"] = v["foto"][6:]
+                    if isinstance(v.get("pallets"), list):
+                        for p in v["pallets"]:
+                            if p.get("foto", "").startswith("FOTOS/"):
+                                p["foto"] = p["foto"][6:]
 
-            MAPEO_FOTOS_FILE.write_text(
-                json.dumps(mapping, indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
+                MAPEO_FOTOS_FILE.write_text(
+                    json.dumps(mapping, indent=2, ensure_ascii=False),
+                    encoding="utf-8",
+                )
 
             rebuild_inventory_async()
 
@@ -1181,100 +1340,102 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 self.send_json({"success": False, "error": "El código del material es obligatorio"}, status=400)
                 return
 
-            mapping = gen.load_photo_mapping()
-            existing = {}
-            if old_codigo and old_codigo in mapping and old_codigo != codigo:
-                existing = mapping.pop(old_codigo)
-            elif codigo in mapping:
-                existing = mapping.get(codigo, {})
+            with UPLOAD_LOCK:
+                mapping = gen.load_photo_mapping()
+                existing = {}
+                if old_codigo and old_codigo in mapping and old_codigo != codigo:
+                    existing = mapping.pop(old_codigo)
+                elif codigo in mapping:
+                    existing = mapping.get(codigo, {})
 
-            foto = data.get("foto") or existing.get("foto", "")
-            if foto.startswith("FOTOS/"):
-                foto = foto[6:]
+                foto = data.get("foto") or existing.get("foto", "")
+                if foto.startswith("FOTOS/"):
+                    foto = foto[6:]
 
-            try:
-                qty_num = float(cantidad) if (cantidad is not None and str(cantidad).strip() != "") else existing.get("cantidad_pallet", 0)
-            except Exception:
-                qty_num = 0
+                try:
+                    qty_num = float(cantidad) if (cantidad is not None and str(cantidad).strip() != "") else existing.get("cantidad_pallet", 0)
+                except Exception:
+                    qty_num = 0
 
-            target_pallet_name = str(data.get("old_pallet") or pallet).strip().lower()
-            existing_pallets = existing.get("pallets")
-            if not isinstance(existing_pallets, list):
-                if existing.get("foto") or existing.get("pallet"):
-                    existing_pallets = [{
-                        "pallet": existing.get("pallet", ""),
-                        "ubicacion": existing.get("ubicacion", ""),
-                        "foto": existing.get("foto", ""),
-                        "descripcion": existing.get("descripcion", ""),
-                        "guia": existing.get("guia", ""),
-                        "cantidad_pallet": existing.get("cantidad_pallet", 0),
-                        "proveedor": existing.get("proveedor", ""),
-                        "obra": existing.get("obra", ""),
-                        "fecha_registro": existing.get("fecha_registro", ""),
-                    }]
-                else:
-                    existing_pallets = []
+                target_pallet_name = str(data.get("old_pallet") or pallet).strip().lower()
+                existing_pallets = existing.get("pallets")
+                if not isinstance(existing_pallets, list):
+                    if existing.get("foto") or existing.get("pallet"):
+                        existing_pallets = [{
+                            "pallet": existing.get("pallet", ""),
+                            "ubicacion": existing.get("ubicacion", ""),
+                            "foto": existing.get("foto", ""),
+                            "descripcion": existing.get("descripcion", ""),
+                            "guia": existing.get("guia", ""),
+                            "cantidad_pallet": existing.get("cantidad_pallet", 0),
+                            "proveedor": existing.get("proveedor", ""),
+                            "obra": existing.get("obra", ""),
+                            "fecha_registro": existing.get("fecha_registro", ""),
+                        }]
+                    else:
+                        existing_pallets = []
 
-            for p in existing_pallets:
-                if p.get("foto", "").startswith("FOTOS/"):
-                    p["foto"] = p["foto"][6:]
+                for p in existing_pallets:
+                    if p.get("foto", "").startswith("FOTOS/"):
+                        p["foto"] = p["foto"][6:]
 
-            updated_in_list = False
-            for idx_p, ep in enumerate(existing_pallets):
-                if ep.get("pallet", "").strip().lower() == target_pallet_name:
-                    ep_obra = obra if "obra" in data else ep.get("obra", "")
-                    ep.update({
-                        "pallet": pallet or ep.get("pallet", "Pallet"),
-                        "ubicacion": ubicacion or ep.get("ubicacion", ""),
-                        "foto": foto or ep.get("foto", ""),
-                        "descripcion": descripcion or ep.get("descripcion", ""),
-                        "guia": guia or ep.get("guia", ""),
+                updated_in_list = False
+                for idx_p, ep in enumerate(existing_pallets):
+                    if ep.get("pallet", "").strip().lower() == target_pallet_name:
+                        ep_obra = obra if "obra" in data else ep.get("obra", "")
+                        ep.update({
+                            "pallet": pallet or ep.get("pallet", "Pallet"),
+                            "ubicacion": ubicacion or ep.get("ubicacion", ""),
+                            "foto": foto or ep.get("foto", ""),
+                            "descripcion": descripcion or ep.get("descripcion", ""),
+                            "guia": guia or ep.get("guia", ""),
+                            "cantidad_pallet": qty_num,
+                            "proveedor": proveedor or ep.get("proveedor", ""),
+                            "obra": ep_obra,
+                            "fecha_edicion": datetime.now().strftime("%d/%m/%Y %H:%M"),
+                        })
+                        updated_in_list = True
+                        break
+
+                if not updated_in_list:
+                    existing_pallets.append({
+                        "pallet": pallet or "Pallet",
+                        "ubicacion": ubicacion or "",
+                        "foto": foto or "",
+                        "descripcion": descripcion or "",
+                        "guia": guia or "",
                         "cantidad_pallet": qty_num,
-                        "proveedor": proveedor or ep.get("proveedor", ""),
-                        "obra": ep_obra,
+                        "proveedor": proveedor or "",
+                        "obra": obra,
                         "fecha_edicion": datetime.now().strftime("%d/%m/%Y %H:%M"),
                     })
-                    updated_in_list = True
-                    break
 
-            if not updated_in_list:
-                existing_pallets.append({
-                    "pallet": pallet or "Pallet",
-                    "ubicacion": ubicacion or "",
-                    "foto": foto or "",
-                    "descripcion": descripcion or "",
-                    "guia": guia or "",
+                mapping[codigo] = {
+                    "pallets": existing_pallets,
+                    "pallet": pallet or existing.get("pallet", "Pallet"),
+                    "ubicacion": ubicacion or existing.get("ubicacion", ""),
+                    "foto": foto,
+                    "descripcion": descripcion or existing.get("descripcion", ""),
+                    "guia": guia or existing.get("guia", ""),
                     "cantidad_pallet": qty_num,
-                    "proveedor": proveedor or "",
-                    "obra": obra,
+                    "proveedor": proveedor or existing.get("proveedor", ""),
+                    "obra": obra if "obra" in data else existing.get("obra", ""),
+                    "fecha_registro": existing.get("fecha_registro", datetime.now().strftime("%d/%m/%Y %H:%M")),
                     "fecha_edicion": datetime.now().strftime("%d/%m/%Y %H:%M"),
-                })
+                }
 
-            mapping[codigo] = {
-                "pallets": existing_pallets,
-                "pallet": pallet or existing.get("pallet", "Pallet"),
-                "ubicacion": ubicacion or existing.get("ubicacion", ""),
-                "foto": foto,
-                "descripcion": descripcion or existing.get("descripcion", ""),
-                "guia": guia or existing.get("guia", ""),
-                "cantidad_pallet": qty_num,
-                "proveedor": proveedor or existing.get("proveedor", ""),
-                "obra": obra if "obra" in data else existing.get("obra", ""),
-                "fecha_registro": existing.get("fecha_registro", datetime.now().strftime("%d/%m/%Y %H:%M")),
-                "fecha_edicion": datetime.now().strftime("%d/%m/%Y %H:%M"),
-            }
-
-            MAPEO_FOTOS_FILE.write_text(
-                json.dumps(mapping, indent=2, ensure_ascii=False),
-                encoding="utf-8",
-            )
+                MAPEO_FOTOS_FILE.write_text(
+                    json.dumps(mapping, indent=2, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                edited_pallet_data = mapping[codigo]
 
             rebuild_inventory_async()
 
             self.send_json({
                 "success": True,
                 "message": f"¡Pallet {pallet} ({codigo}) actualizado exitosamente!",
-                "pallet_data": mapping[codigo]
+                "pallet_data": edited_pallet_data
             })
             print(f"[OK] Pallet {pallet} ({codigo}) editado y guardado exitosamente.")
 
@@ -1298,61 +1459,49 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 self.send_json({"success": False, "error": "El código es obligatorio"}, status=400)
                 return
 
-            mapping = gen.load_photo_mapping()
-            target_key = None
-            if codigo and codigo in mapping:
-                target_key = codigo
-            elif pallet:
-                for k, v in mapping.items():
-                    if str(v.get("pallet", "")).strip().lower() == pallet.strip().lower():
-                        target_key = k
-                        break
+            with UPLOAD_LOCK:
+                mapping = gen.load_photo_mapping()
+                target_key = None
+                if codigo and codigo in mapping:
+                    target_key = codigo
+                elif pallet:
+                    for k, v in mapping.items():
+                        if str(v.get("pallet", "")).strip().lower() == pallet.strip().lower():
+                            target_key = k
+                            break
 
-            # Limpiar archivo físico si existe
-            deleted_file = False
-            for cand_name in [f"{pallet}.jpeg", f"{pallet}.jpg", f"{pallet.upper()}.jpeg", f"{pallet.lower()}.jpeg"]:
-                p_cand = FOTOS_DIR / cand_name
-                if p_cand.exists():
-                    try:
-                        p_cand.unlink()
-                        deleted_file = True
-                        print(f"[OK] Archivo de foto eliminado directamente: {p_cand}")
-                    except Exception as e_del:
-                        print(f"[WARN] Error eliminando {p_cand}: {e_del}")
-
-            if target_key and target_key in mapping:
-                info = mapping.get(target_key, {})
-                existing_pallets = info.get("pallets")
-                if isinstance(existing_pallets, list) and pallet:
-                    # Remove only the specified pallet from list
-                    remaining = [p for p in existing_pallets if p.get("pallet", "").strip().lower() != pallet.strip().lower()]
-                    if remaining:
-                        mapping[target_key]["pallets"] = remaining
-                        mapping[target_key]["pallet"] = remaining[-1].get("pallet", "")
-                        mapping[target_key]["ubicacion"] = remaining[-1].get("ubicacion", "")
-                        mapping[target_key]["foto"] = remaining[-1].get("foto", "")
-                        mapping[target_key]["cantidad_pallet"] = remaining[-1].get("cantidad_pallet", 0)
+                if target_key and target_key in mapping:
+                    info = mapping.get(target_key, {})
+                    existing_pallets = info.get("pallets")
+                    if isinstance(existing_pallets, list) and pallet:
+                        remaining = [p for p in existing_pallets if p.get("pallet", "").strip().lower() != pallet.strip().lower()]
+                        if remaining:
+                            mapping[target_key]["pallets"] = remaining
+                            mapping[target_key]["pallet"] = remaining[-1].get("pallet", "")
+                            mapping[target_key]["ubicacion"] = remaining[-1].get("ubicacion", "")
+                            mapping[target_key]["foto"] = remaining[-1].get("foto", "")
+                            mapping[target_key]["cantidad_pallet"] = remaining[-1].get("cantidad_pallet", 0)
+                        else:
+                            mapping.pop(target_key, None)
                     else:
                         mapping.pop(target_key, None)
-                else:
-                    mapping.pop(target_key, None)
 
-                foto_filename = info.get("foto", "")
-                if foto_filename and not mapping.get(target_key):
-                    clean_fname = Path(foto_filename).name
-                    foto_path = FOTOS_DIR / clean_fname
-                    try:
-                        if foto_path.exists():
-                            foto_path.unlink()
-                            deleted_file = True
-                            print(f"[OK] Archivo de foto eliminado: {foto_path}")
-                    except Exception as e_f:
-                        print(f"[WARN] Error eliminando archivo de foto {foto_path}: {e_f}")
+                    MAPEO_FOTOS_FILE.write_text(
+                        json.dumps(mapping, indent=2, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
 
-                MAPEO_FOTOS_FILE.write_text(
-                    json.dumps(mapping, indent=2, ensure_ascii=False),
-                    encoding="utf-8",
-                )
+                # Solo eliminar archivo físico si ningún otro código sigue usando ese pallet/foto
+                still_used = pallet_exists_in_mapping(mapping, pallet) if pallet else False
+                if not still_used:
+                    for cand_name in [f"{pallet}.jpeg", f"{pallet}.jpg", f"{pallet.upper()}.jpeg", f"{pallet.lower()}.jpeg"]:
+                        p_cand = FOTOS_DIR / cand_name
+                        if p_cand.exists():
+                            try:
+                                p_cand.unlink()
+                                print(f"[OK] Archivo de foto eliminado directamente: {p_cand}")
+                            except Exception as e_del:
+                                print(f"[WARN] Error eliminando {p_cand}: {e_del}")
 
             rebuild_inventory_async()
 

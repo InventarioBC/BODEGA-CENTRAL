@@ -1202,9 +1202,24 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             font-size: 0.88rem;
             max-width: 95vw;
         }}
+        body.role-readonly .editor-only {{
+            display: none !important;
+        }}
+        body:not(.role-readonly) .readonly-only {{
+            display: none !important;
+        }}
+        .role-card-choice {{
+            transition: all 0.18s ease;
+            cursor: pointer;
+            border: 2px solid #E2E8F0;
+        }}
+        .role-card-choice:hover {{
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(74, 101, 126, 0.15);
+        }}
     </style>
 </head>
-<body class="p-2 p-md-4">
+<body class="p-2 p-md-4 role-readonly">
     <!-- Aviso flotante de actualización eliminado -->
     <div class="container-fluid" style="max-width: 1520px;">
         <!-- Header -->
@@ -1216,6 +1231,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 </p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" id="btnRoleIndicator" class="btn btn-light btn-sm fw-bold rounded-pill px-3 shadow-sm" onclick="openRoleAccessModal()" title="Cambiar perfil de acceso (Solo Lectura / Bodega Edición)">
+                    <i class="bi bi-eye-fill text-primary me-1"></i><span id="roleIndicatorText">Solo Lectura</span>
+                </button>
                 <span class="badge bg-light text-dark px-3 py-2" id="syncBadge">
                     <i class="bi bi-clock-history me-1"></i>Sincronizado: {sync_ts}
                 </span>
@@ -1271,10 +1289,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             </p>
                         </div>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <button type="button" class="btn btn-warning fw-bold px-3 py-2 shadow-sm d-flex align-items-center gap-1" data-bs-toggle="collapse" data-bs-target="#formNuevoBultoCollapse" aria-expanded="false" aria-controls="formNuevoBultoCollapse" id="btnToggleNuevoBulto" title="Abrir formulario para registrar nuevo bulto">
+                            <button type="button" class="btn btn-warning fw-bold px-3 py-2 shadow-sm d-flex align-items-center gap-1 editor-only" data-bs-toggle="collapse" data-bs-target="#formNuevoBultoCollapse" aria-expanded="false" aria-controls="formNuevoBultoCollapse" id="btnToggleNuevoBulto" title="Abrir formulario para registrar nuevo bulto">
                                 <i class="bi bi-plus-circle-fill fs-5"></i>
                                 <span>➕ Registrar Nuevo Bulto</span>
                             </button>
+                            <span class="badge bg-light text-dark px-3 py-2 readonly-only cursor-pointer" onclick="openRoleAccessModal()" title="Haz clic para cambiar a modo Bodega/Edición con PIN">
+                                <i class="bi bi-lock-fill text-secondary me-1"></i>Solo Lectura (Click para Editar)
+                            </span>
                             <span id="cameraServerStatus" class="badge bg-success px-3 py-2">
                                 <i class="bi bi-broadcast me-1"></i>Servidor Activo
                             </span>
@@ -1284,7 +1305,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             </div>
 
             <!-- Formulario Secuencial de Registro de Bulto (Colapsable) -->
-            <div class="collapse mb-4" id="formNuevoBultoCollapse">
+            <div class="collapse mb-4 editor-only" id="formNuevoBultoCollapse">
                 <div class="card border-primary border-2 shadow-sm">
                     <div class="card-header bg-primary text-white py-2 d-flex justify-content-between align-items-center">
                         <strong class="fs-6"><i class="bi bi-pencil-square me-2"></i>Registrar Nuevo Bulto / Asociar Códigos y Foto</strong>
@@ -1794,10 +1815,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                         <a id="photoModalLink" href="" target="_blank" class="btn btn-outline-primary btn-sm w-100 mb-2">
                                             <i class="bi bi-box-arrow-up-right me-1"></i>Abrir Archivo Original
                                         </a>
-                                        <button type="button" class="btn btn-warning btn-sm w-100 fw-bold shadow-sm mb-2" id="btnEditFromPhotoModal" onclick="openEditPalletModalFromPhoto()">
+                                        <button type="button" class="btn btn-warning btn-sm w-100 fw-bold shadow-sm mb-2 editor-only" id="btnEditFromPhotoModal" onclick="openEditPalletModalFromPhoto()">
                                             <i class="bi bi-pencil-square me-1"></i>✏️ Editar Datos de este Pallet
                                         </button>
-                                        <button type="button" class="btn btn-danger btn-sm w-100 fw-bold shadow-sm" id="btnDeleteFromPhotoModal" onclick="deleteFromPhotoModal()">
+                                        <button type="button" class="btn btn-danger btn-sm w-100 fw-bold shadow-sm editor-only" id="btnDeleteFromPhotoModal" onclick="deleteFromPhotoModal()">
                                             <i class="bi bi-trash3-fill me-1"></i>🗑️ Eliminar Foto y Pallet
                                         </button>
                                     </div>
@@ -2050,10 +2071,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <div id="dispatchSummaryBody"></div>
                 </div>
                 <div class="modal-footer bg-white d-flex justify-content-between">
-                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearAllReadyToShip()">
+                    <button type="button" class="btn btn-outline-danger btn-sm editor-only" onclick="clearAllReadyToShip()">
                         <i class="bi bi-trash me-1"></i>Desmarcar Todos
                     </button>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 ms-auto">
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
                         <button type="button" class="btn btn-success fw-bold btn-sm" onclick="copyDispatchList()">
                             <i class="bi bi-clipboard-check me-1"></i>Copiar Lista de Envío
@@ -2064,7 +2085,85 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         </div>
     </div>
 
+    <!-- Modal Selección de Perfil de Usuario (Solo Lectura / Bodega Edición) -->
+    <div class="modal fade" id="roleAccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0 rounded-4">
+                <div class="modal-header modal-header-pastel text-white py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-person-badge-fill text-warning fs-4"></i>
+                        <div>
+                            <h5 class="modal-title mb-0 fw-bold">Tipo de Usuario / Perfil de Acceso</h5>
+                            <small class="text-light opacity-75">Elige cómo usarás la aplicación en este dispositivo</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <!-- Opción 1: Solo Lectura -->
+                    <div class="card role-card-choice rounded-3 mb-3 p-3 bg-white" onclick="selectReadonlyRole()">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="rounded-circle p-2 bg-primary-subtle text-primary flex-shrink-0">
+                                <i class="bi bi-eye-fill fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="fw-bold text-dark mb-1">Solo Lectura / Consulta</h6>
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Sin clave</span>
+                                </div>
+                                <p class="text-muted small mb-2">
+                                    Permite revisar inventario, fotos, bultos, guías, comparar stock y exportar Excel/CSV. No permite agregar, editar ni eliminar registros.
+                                </p>
+                                <span class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i>Entrar en Solo Lectura
+                                </span>
+                            </div>
+                        </div>
+                    </div>
 
+                    <!-- Opción 2: Bodega / Edición -->
+                    <div class="card role-card-choice rounded-3 p-3 bg-white border-success-subtle">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="rounded-circle p-2 bg-success-subtle text-success flex-shrink-0">
+                                <i class="bi bi-unlock-fill fs-4"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="fw-bold text-dark mb-1">Bodega / Edición</h6>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Con PIN</span>
+                                </div>
+                                <p class="text-muted small mb-2">
+                                    Para personal autorizado que sube bultos, toma fotos, edita ubicaciones y marca envíos.
+                                </p>
+                                <div class="input-group input-group-sm mb-2">
+                                    <span class="input-group-text bg-light"><i class="bi bi-key-fill text-success"></i></span>
+                                    <input type="password" id="roleEditorPinInput" class="form-control fw-bold" inputmode="numeric" maxlength="12" placeholder="Ingresa el PIN de Bodega (ej: 4 dígitos)" onkeydown="if(event.key==='Enter') submitEditorPinLogin()">
+                                    <button type="button" class="btn btn-success fw-bold px-3" id="btnVerifyEditorPin" onclick="submitEditorPinLogin()">
+                                        Activar
+                                    </button>
+                                </div>
+                                <div id="rolePinError" class="small text-danger fw-semibold" style="display:none;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Link directo Solo Lectura y Cambio de PIN -->
+                    <div class="mt-3 pt-3 border-top d-flex flex-column gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" onclick="copyReadonlyShareLink()">
+                            <i class="bi bi-link-45deg me-1"></i>Copiar Enlace Directo "Solo Lectura" (para compartir)
+                        </button>
+                        <div id="changePinBox" class="editor-only bg-white p-2 rounded border">
+                            <small class="fw-bold text-muted d-block mb-1"><i class="bi bi-shield-lock me-1"></i>Cambiar PIN de Edición (actualmente activo):</small>
+                            <div class="input-group input-group-sm">
+                                <input type="password" id="newEditorPinInput" class="form-control" inputmode="numeric" maxlength="12" placeholder="Nuevo PIN (4 a 12 dígitos)">
+                                <button type="button" class="btn btn-outline-primary fw-semibold" onclick="submitChangeEditorPin()">Guardar PIN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div id="toastCopy" class="toast-copy">
         <i class="bi bi-check-circle-fill text-success me-2"></i><span id="toastText">¡Copiado!</span>
@@ -2083,6 +2182,217 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 return customServer.replace(/\/+$/, '') + endpoint;
             }}
             return endpoint;
+        }}
+
+        // === CONTROL DE PERFILES: SOLO LECTURA vs BODEGA EDICIÓN ===
+        const ROLE_STORAGE_KEY = 'bodega_user_role';
+        const PIN_STORAGE_KEY = 'bodega_editor_pin';
+        let CURRENT_USER_ROLE = 'readonly'; // 'readonly' | 'editor'
+
+        function isEditorRole() {{
+            return CURRENT_USER_ROLE === 'editor';
+        }}
+
+        function getStoredEditorPin() {{
+            try {{
+                return localStorage.getItem(PIN_STORAGE_KEY) || '';
+            }} catch (e) {{
+                return '';
+            }}
+        }}
+
+        function getAuthHeaders(extraHeaders = {{}}) {{
+            return {{
+                'Content-Type': 'application/json',
+                'X-Bodega-Pin': getStoredEditorPin(),
+                'X-Bodega-Role': CURRENT_USER_ROLE,
+                ...extraHeaders
+            }};
+        }}
+
+        function applyRoleToUI(role) {{
+            CURRENT_USER_ROLE = (role === 'editor') ? 'editor' : 'readonly';
+            const body = document.body;
+            if (body) {{
+                if (CURRENT_USER_ROLE === 'editor') {{
+                    body.classList.remove('role-readonly');
+                    body.classList.add('role-editor');
+                }} else {{
+                    body.classList.remove('role-editor');
+                    body.classList.add('role-readonly');
+                }}
+            }}
+            const btn = document.getElementById('btnRoleIndicator');
+            const txt = document.getElementById('roleIndicatorText');
+            if (btn && txt) {{
+                if (CURRENT_USER_ROLE === 'editor') {{
+                    btn.className = 'btn btn-warning btn-sm fw-bold rounded-pill px-3 shadow-sm';
+                    btn.innerHTML = '<i class="bi bi-unlock-fill me-1"></i><span id="roleIndicatorText">Bodega (Edición)</span>';
+                }} else {{
+                    btn.className = 'btn btn-light btn-sm fw-bold rounded-pill px-3 shadow-sm';
+                    btn.innerHTML = '<i class="bi bi-eye-fill text-primary me-1"></i><span id="roleIndicatorText">Solo Lectura</span>';
+                }}
+            }}
+        }}
+
+        function openRoleAccessModal(msg = '') {{
+            const errEl = document.getElementById('rolePinError');
+            if (errEl) {{
+                if (msg) {{
+                    errEl.textContent = msg;
+                    errEl.style.display = 'block';
+                }} else {{
+                    errEl.style.display = 'none';
+                    errEl.textContent = '';
+                }}
+            }}
+            const pinInp = document.getElementById('roleEditorPinInput');
+            if (pinInp) pinInp.value = '';
+            const modalEl = document.getElementById('roleAccessModal');
+            if (modalEl) {{
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modal.show();
+            }}
+        }}
+
+        function requireEditorAccess() {{
+            if (isEditorRole() && getStoredEditorPin()) return true;
+            openRoleAccessModal('Estás en modo Solo Lectura. Ingresa el PIN de Bodega para modificar.');
+            return false;
+        }}
+
+        function selectReadonlyRole() {{
+            try {{
+                localStorage.setItem(ROLE_STORAGE_KEY, 'readonly');
+                localStorage.removeItem(PIN_STORAGE_KEY);
+            }} catch (e) {{}}
+            applyRoleToUI('readonly');
+            const bultoCol = document.getElementById('formNuevoBultoCollapse');
+            if (bultoCol && bultoCol.classList.contains('show')) {{
+                try {{ bootstrap.Collapse.getOrCreateInstance(bultoCol).hide(); }} catch (e) {{}}
+            }}
+            const modalEl = document.getElementById('roleAccessModal');
+            if (modalEl) {{
+                const inst = bootstrap.Modal.getInstance(modalEl);
+                if (inst) inst.hide();
+            }}
+            try {{ applyFilters(); renderRegisteredPalletsGrid(); }} catch (e) {{}}
+            showToast('👁️ Modo Solo Lectura activado');
+        }}
+
+        async function submitEditorPinLogin() {{
+            const pinInp = document.getElementById('roleEditorPinInput');
+            const errEl = document.getElementById('rolePinError');
+            const btn = document.getElementById('btnVerifyEditorPin');
+            const pin = pinInp ? pinInp.value.trim() : '';
+            if (!pin) {{
+                if (errEl) {{ errEl.textContent = 'Ingresa el PIN de Bodega.'; errEl.style.display = 'block'; }}
+                return;
+            }}
+            if (errEl) errEl.style.display = 'none';
+            if (btn) {{ btn.disabled = true; btn.textContent = 'Verificando...'; }}
+            try {{
+                const resp = await fetch(getApiUrl('/api/verify_pin'), {{
+                    method: 'POST',
+                    headers: {{ 'Content-Type': 'application/json' }},
+                    body: JSON.stringify({{ pin }})
+                }});
+                const data = await resp.json();
+                if (!resp.ok || !data.success) {{
+                    throw new Error(data.error || 'PIN incorrecto');
+                }}
+                try {{
+                    localStorage.setItem(ROLE_STORAGE_KEY, 'editor');
+                    localStorage.setItem(PIN_STORAGE_KEY, pin);
+                }} catch (e) {{}}
+                applyRoleToUI('editor');
+                const modalEl = document.getElementById('roleAccessModal');
+                if (modalEl) {{
+                    const inst = bootstrap.Modal.getInstance(modalEl);
+                    if (inst) inst.hide();
+                }}
+                try {{ applyFilters(); renderRegisteredPalletsGrid(); }} catch (e) {{}}
+                showToast('🔓 Modo Bodega / Edición activado');
+            }} catch (err) {{
+                if (errEl) {{
+                    errEl.textContent = err.message || 'PIN incorrecto o sin conexión al servidor.';
+                    errEl.style.display = 'block';
+                }}
+            }} finally {{
+                if (btn) {{ btn.disabled = false; btn.textContent = 'Activar'; }}
+            }}
+        }}
+
+        async function submitChangeEditorPin() {{
+            const inp = document.getElementById('newEditorPinInput');
+            const newPin = inp ? inp.value.trim() : '';
+            if (newPin.length < 4) {{
+                alert('El nuevo PIN debe tener al menos 4 dígitos o caracteres.');
+                return;
+            }}
+            try {{
+                const resp = await fetch(getApiUrl('/api/change_pin'), {{
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({{ new_pin: newPin }})
+                }});
+                const data = await resp.json();
+                if (!resp.ok || !data.success) {{
+                    throw new Error(data.error || 'No se pudo cambiar el PIN');
+                }}
+                try {{ localStorage.setItem(PIN_STORAGE_KEY, newPin); }} catch (e) {{}}
+                if (inp) inp.value = '';
+                showToast('🔑 Nuevo PIN guardado correctamente');
+            }} catch (err) {{
+                alert('Error al cambiar PIN: ' + err.message);
+            }}
+        }}
+
+        function copyReadonlyShareLink() {{
+            const url = window.location.origin + window.location.pathname + '?modo=consulta';
+            copyText(url, '📋 Enlace Solo Lectura copiado para compartir');
+        }}
+
+        async function initRoleAccess() {{
+            const params = new URLSearchParams(window.location.search);
+            const modo = (params.get('modo') || params.get('rol') || '').toLowerCase();
+            if (modo === 'consulta' || modo === 'lectura' || modo === 'readonly') {{
+                try {{
+                    localStorage.setItem(ROLE_STORAGE_KEY, 'readonly');
+                    localStorage.removeItem(PIN_STORAGE_KEY);
+                }} catch (e) {{}}
+                applyRoleToUI('readonly');
+                return;
+            }}
+            let savedRole = '';
+            let savedPin = '';
+            try {{
+                savedRole = localStorage.getItem(ROLE_STORAGE_KEY) || '';
+                savedPin = localStorage.getItem(PIN_STORAGE_KEY) || '';
+            }} catch (e) {{}}
+
+            if (savedRole === 'editor' && savedPin) {{
+                applyRoleToUI('editor');
+                // Validar silenciosamente con el servidor en background por si cambió el PIN
+                try {{
+                    const resp = await fetch(getApiUrl('/api/verify_pin'), {{
+                        method: 'POST',
+                        headers: {{ 'Content-Type': 'application/json' }},
+                        body: JSON.stringify({{ pin: savedPin }})
+                    }});
+                    if (resp.status === 403) {{
+                        localStorage.setItem(ROLE_STORAGE_KEY, 'readonly');
+                        localStorage.removeItem(PIN_STORAGE_KEY);
+                        applyRoleToUI('readonly');
+                    }}
+                }} catch (e) {{}}
+                return;
+            }}
+
+            applyRoleToUI('readonly');
+            if (!savedRole) {{
+                setTimeout(() => openRoleAccessModal(), 350);
+            }}
         }}
 
         async function fetchAutoBackendUrl() {{
@@ -2319,10 +2629,11 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         async function syncReadyToShipServer(action, payload) {{
+            if (!isEditorRole() || !getStoredEditorPin()) return;
             try {{
                 const res = await fetch(getApiUrl('/api/ready_to_ship'), {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify({{
                         action,
                         ...payload,
@@ -2330,6 +2641,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         pallet_notes: READY_TO_SHIP_NOTES
                     }})
                 }});
+                if (res.status === 403) {{
+                    requireEditorAccess();
+                    return;
+                }}
                 if (res.ok) {{
                     const data = await res.json();
                     if (Array.isArray(data.pallets)) {{
@@ -2379,6 +2694,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
         function togglePalletReadyToShip(palletName, event) {{
             if (event) event.stopPropagation();
+            if (!requireEditorAccess()) return;
             if (!palletName) return;
             const pName = String(palletName).trim();
             
@@ -2405,6 +2721,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function savePalletNote(palletName, noteText) {{
+            if (!requireEditorAccess()) return;
             if (!palletName) return;
             const pName = String(palletName).trim();
             const note = String(noteText || '').trim();
@@ -2434,6 +2751,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function clearAllReadyToShip() {{
+            if (!requireEditorAccess()) return;
             if (!confirm('¿Deseas desmarcar todos los pallets y bultos listos para enviar?')) return;
             READY_TO_SHIP_PALLETS.clear();
             READY_TO_SHIP_NOTES = {{}};
@@ -2529,14 +2847,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                         ${{matCount}} material${{matCount === 1 ? '' : 'es'}}
                                     </span>
                                 </div>
-                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" style="font-size:0.75rem;"
+                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 editor-only" style="font-size:0.75rem;"
                                     onclick="togglePalletReadyToShip('${{pName}}', event); openDispatchSummaryModal();" title="Quitar de despacho">
                                     <i class="bi bi-x-lg me-1"></i>Quitar
                                 </button>
                             </div>
                             <div class="card-body p-2 bg-light">
                                 <!-- Espacio Nota para el Pallet -->
-                                <div class="p-2 mb-2 rounded border bg-white">
+                                <div class="p-2 mb-2 rounded border bg-white editor-only">
                                     <label class="form-label small fw-bold mb-1 text-dark d-flex align-items-center justify-content-between">
                                         <span><i class="bi bi-pencil-square text-primary me-1"></i>Nota (ej. si no va el pallet completo):</span>
                                         ${{note ? '<span class="badge bg-warning text-dark border">Con Nota</span>' : '<span class="badge bg-light text-muted border">Sin Nota</span>'}}
@@ -2553,6 +2871,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                         </button>
                                     </div>
                                 </div>
+                                ${{note ? `<div class="p-2 mb-2 rounded border bg-warning-subtle border-warning readonly-only small"><strong>📝 Nota:</strong> ${{escapeHtml(note)}}</div>` : ''}}
 
                                 <!-- Detalle de materiales en el pallet -->
                                 <div class="small fw-semibold text-muted mb-1 px-1">Contenido registrado:</div>
@@ -3024,7 +3343,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         ${{moreBadge}}
                     </div>
                 </div>
-                <div class="text-center mt-1">
+                <div class="text-center mt-1 editor-only">
                     <button type="button" class="btn btn-outline-warning btn-sm py-0 px-2 fw-semibold" style="font-size: 0.68rem;"
                             onclick="event.stopPropagation(); openEditPalletModal('${{it.c}}', ${{primaryIdx}})" title="Editar datos del pallet">
                         <i class="bi bi-pencil-fill me-1"></i>Editar
@@ -3407,7 +3726,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         <div class="border-top pt-2 mt-2">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <small class="text-muted fw-bold"><i class="bi bi-box-seam me-1"></i>Ubicación y Bultos: ${{multiTag}}</small>
-                                <button type="button" class="btn btn-warning btn-sm py-0 px-2 fw-semibold" style="font-size:0.75rem;" onclick="openEditPalletModal('${{it.c}}', ${{primaryIdx}})">
+                                <button type="button" class="btn btn-warning btn-sm py-0 px-2 fw-semibold editor-only" style="font-size:0.75rem;" onclick="openEditPalletModal('${{it.c}}', ${{primaryIdx}})">
                                     <i class="bi bi-pencil-square me-1"></i>Editar
                                 </button>
                             </div>
@@ -3751,23 +4070,57 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             return `Bulto ${{maxN + 1}}`;
         }}
 
+        let isProvisionalPallet = false;
+        let currentProvisionalCode = '';
+
+        function generateProvisionalCode() {{
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = 'PROV-';
+            for (let i = 0; i < 4; i++) {{
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }}
+            return code;
+        }}
+
+        function isProvisionalPalletValue(val) {{
+            const s = String(val || '').trim().toLowerCase();
+            return !s || s.startsWith('prov') || s.startsWith('auto') || s.startsWith('nuevo');
+        }}
+
+        function activateProvisionalPalletMode(approxName = '') {{
+            isProvisionalPallet = true;
+            currentProvisionalCode = currentProvisionalCode && isProvisionalPalletValue(currentProvisionalCode)
+                ? currentProvisionalCode
+                : generateProvisionalCode();
+            const inp = document.getElementById('camPallet');
+            if (inp) inp.value = currentProvisionalCode;
+            const bEl = document.getElementById('selectedPalletBadge');
+            if (bEl) bEl.textContent = '⏳ Provisorio';
+            const sbEl = document.getElementById('palletStatusBanner');
+            if (sbEl) {{
+                const approxTxt = approxName ? ` (referencia aprox.: <strong>~${{approxName}}</strong>)` : '';
+                sbEl.className = 'alert alert-warning border-warning p-2 small mb-2';
+                sbEl.innerHTML = `<i class="bi bi-hourglass-split me-1 text-warning-emphasis"></i><strong>N° Provisorio (${{currentProvisionalCode}}):</strong> El N° definitivo de bulto se asignará automáticamente al Guardar${{approxTxt}} para evitar duplicados si varias personas suben al mismo tiempo.`;
+                sbEl.style.display = 'block';
+            }}
+        }}
+
         async function initCameraTab() {{
             checkServerStatus();
             renderPalletMaterialsList();
-            if (!document.getElementById('camPallet').value) {{
-                const nextLocal = getNextPalletNameClient();
-                document.getElementById('camPallet').value = nextLocal;
-                const bEl = document.getElementById('selectedPalletBadge');
-                if (bEl) bEl.textContent = nextLocal;
+            const curInp = document.getElementById('camPallet') ? document.getElementById('camPallet').value.trim() : '';
+            if (!curInp || isProvisionalPalletValue(curInp)) {{
+                activateProvisionalPalletMode(getNextPalletNameClient());
             }}
             try {{
                 const res = await fetch(getApiUrl('/api/next_pallet'));
                 if (res.ok) {{
                     const data = await res.json();
                     if (data.next_pallet_name) {{
-                        document.getElementById('camPallet').value = data.next_pallet_name;
-                        const bEl = document.getElementById('selectedPalletBadge');
-                        if (bEl) bEl.textContent = data.next_pallet_name;
+                        const nowVal = document.getElementById('camPallet') ? document.getElementById('camPallet').value.trim() : '';
+                        if (isProvisionalPallet || isProvisionalPalletValue(nowVal)) {{
+                            activateProvisionalPalletMode(data.next_pallet_name);
+                        }}
                     }}
                 }}
             }} catch (e) {{}}
@@ -3919,6 +4272,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         async function confirmDeletePallet(cod, palletName) {{
+            if (!requireEditorAccess()) return;
             if (!confirm(`¿Estás seguro de eliminar el ${{palletName}} (${{cod}})?\\n\\nSe borrará la foto y toda su información del inventario.`)) {{
                 return;
             }}
@@ -3957,7 +4311,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                 const res = await fetch(uploadUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify({{ codigo: cod, pallet: palletName }})
                 }});
                 const data = await res.json();
@@ -3987,7 +4341,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                 const response = await fetch(scanUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify({{
                         foto_base64: dataUrl,
                         next_pallet_name: (document.getElementById('camPallet') ? document.getElementById('camPallet').value : '') || 'Bulto'
@@ -4435,11 +4789,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         async function saveAllMultiMaterials() {{
+            if (!requireEditorAccess()) return;
             if (!window.currentDetectedMultiMaterials || !window.currentDetectedMultiMaterials.length) {{
                 showToast('No hay múltiples materiales para registrar.');
                 return;
             }}
-            const palletVal = document.getElementById('camPallet').value.trim() || getNextPalletNameClient();
+            const rawPalletVal = document.getElementById('camPallet').value.trim();
+            const isProv = isProvisionalPallet || isProvisionalPalletValue(rawPalletVal);
+            const palletVal = rawPalletVal || currentProvisionalCode || 'PROVISORIO';
             const rackVal = document.getElementById('camRack').value.trim();
             const guiaVal = document.getElementById('camGuia').value.trim();
             const provVal = document.getElementById('camProv').value.trim();
@@ -4449,6 +4806,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             const payload = {{
                 materiales: window.currentDetectedMultiMaterials,
                 pallet: palletVal,
+                is_provisional: isProv,
+                require_new: !window._lastLoadedExistingPallet,
                 ubicacion: rackVal,
                 guia: guiaVal,
                 proveedor: provVal,
@@ -4458,33 +4817,43 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
             const uploadUrl = getApiUrl('/api/upload_pallet');
 
-            showToast('Subiendo ambos códigos al pallet...');
+            showToast('Subiendo códigos al bulto...');
 
             try {{
                 const response = await fetch(uploadUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify(payload)
                 }});
                 const resData = await response.json();
+                if (response.status === 403 || (resData && resData.auth_required)) {{
+                    requireEditorAccess();
+                    return;
+                }}
                 if (!response.ok || !resData.success) {{
                     throw new Error(resData.error || 'Error al guardar en servidor');
                 }}
 
+                const finalPallet = resData.pallet || palletVal;
+                const finalPhotoUrl = resData.foto_url || (resData.filename ? `FOTOS/${{resData.filename}}` : '');
+
                 for (const itm of window.currentDetectedMultiMaterials) {{
                     const matObj = INVENTORY_DATA.find(x => x.c === itm.codigo);
                     if (matObj) {{
-                        matObj.photo = {{
-                            pallet: palletVal,
+                        if (!matObj.photos) matObj.photos = [];
+                        matObj.photos.push({{
+                            pallet: finalPallet,
                             ubic: rackVal,
-                            file: resData.foto_url || `FOTOS/${{resData.filename}}`,
+                            file: finalPhotoUrl,
                             cant: itm.cantidad,
                             guia: guiaVal,
                             prov: provVal,
+                            obra: obraVal,
                             desc: matObj.d
-                        }};
-                        matObj.pallet_lbl = `${{palletVal}} (${{rackVal}})`.trim();
-                        matObj.g_str = (matObj.g_str || '') + ` ${{palletVal}} ${{rackVal}}`;
+                        }});
+                        matObj.photo = matObj.photos[0];
+                        matObj.pallet_lbl = `${{finalPallet}} (${{rackVal}})`.trim();
+                        matObj.g_str = (matObj.g_str || '') + ` ${{finalPallet}} ${{rackVal}}`;
                     }}
                 }}
 
@@ -4492,8 +4861,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 alertBox.innerHTML = `
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <div>
-                            <h6 class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>¡Ambos Códigos Registrados con Éxito!</h6>
-                            <p class="mb-0 small">Guardado en <strong>${{palletVal}} (${{rackVal}})</strong> para <strong>${{resData.codigos ? resData.codigos.join(' y ') : 'ambos materiales'}}</strong>. Excel e inventario actualizados.</p>
+                            <h6 class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>¡Códigos Registrados con Éxito en ${{finalPallet}}!</h6>
+                            <p class="mb-0 small">Guardado en <strong>${{finalPallet}} (${{rackVal}})</strong> para <strong>${{resData.codigos ? resData.codigos.join(' y ') : 'los materiales'}}</strong>. Excel e inventario actualizados.</p>
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="selectMaterial('${{window.currentDetectedMultiMaterials[0].codigo}}'); showTab('inventoryTab')">
@@ -4505,7 +4874,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         </div>
                     </div>`;
                 alertBox.style.display = 'block';
-                showToast(`¡${{palletVal}} registrado con ambos códigos!`);
+                showToast(`✅ ¡Guardado definitivo como ${{finalPallet}}!`);
                 refreshKpis();
                 applyFilters();
 
@@ -5158,12 +5527,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function onPalletInputTyped(val) {{
+            const trimmed = (val || '').trim();
+            isProvisionalPallet = isProvisionalPalletValue(trimmed);
             const badge = document.getElementById('selectedPalletBadge');
-            if (badge) badge.textContent = val.trim() || 'Bulto';
+            if (badge) badge.textContent = isProvisionalPallet ? '⏳ Provisorio' : (trimmed || 'Bulto');
             clearTimeout(palletTypingTimeout);
             palletTypingTimeout = setTimeout(() => {{
-                if (val && val.trim().length >= 2) {{
-                    selectOrLoadPallet(val.trim());
+                if (trimmed.length >= 2 && !isProvisionalPalletValue(trimmed)) {{
+                    selectOrLoadPallet(trimmed);
                 }}
             }}, 600);
         }}
@@ -5173,14 +5544,15 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function suggestNextPallet() {{
+            if (!requireEditorAccess()) return;
             clearCameraFormInputsOnly();
             const upAlert = document.getElementById('cameraUploadAlert');
             if (upAlert) {{
                 upAlert.style.display = 'none';
                 upAlert.innerHTML = '';
             }}
-            const nextName = getNextPalletNameClient();
-            selectOrLoadPallet(nextName);
+            const approxName = getNextPalletNameClient();
+            activateProvisionalPalletMode(approxName);
         }}
 
         function renderPalletQuickChips() {{
@@ -5225,6 +5597,12 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         async function selectOrLoadPallet(palletName) {{
             if (!palletName) return;
             const cleanName = palletName.trim();
+            if (isProvisionalPalletValue(cleanName)) {{
+                activateProvisionalPalletMode(getNextPalletNameClient());
+                return;
+            }}
+            isProvisionalPallet = false;
+            currentProvisionalCode = '';
             const palletInput = document.getElementById('camPallet');
             if (palletInput) palletInput.value = cleanName;
             const badge = document.getElementById('selectedPalletBadge');
@@ -5375,11 +5753,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
         // Guardar Contenido del Pallet (Sin Foto Obligatoria)
         async function savePalletMaterialsOnly() {{
+            if (!requireEditorAccess()) return;
             markLocalChangeMade();
             const alertBox = document.getElementById('cameraUploadAlert');
             alertBox.style.display = 'none';
 
-            const palletVal = document.getElementById('camPallet').value.trim();
+            const rawPalletVal = document.getElementById('camPallet').value.trim();
+            const isProv = isProvisionalPallet || isProvisionalPalletValue(rawPalletVal);
+            const palletVal = rawPalletVal || currentProvisionalCode || 'PROVISORIO';
             if (!palletVal) {{
                 alert('Por favor ingresa o selecciona un Pallet / Código QR.');
                 document.getElementById('camPallet').focus();
@@ -5406,6 +5787,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             const payload = {{
                 codigo: window.palletMaterialsList[0].codigo,
                 pallet: palletVal,
+                is_provisional: isProv,
+                require_new: !window._lastLoadedExistingPallet,
                 ubicacion: rackVal,
                 cantidad_pallet: window.palletMaterialsList[0].cantidad,
                 guia: guiaVal,
@@ -5421,32 +5804,39 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             try {{
                 const response = await fetch(uploadUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify(payload)
                 }});
                 const resData = await response.json();
+                if (response.status === 403 || (resData && resData.auth_required)) {{
+                    requireEditorAccess();
+                    return;
+                }}
                 if (!response.ok || !resData.success) {{
                     throw new Error(resData.error || 'Error al guardar');
                 }}
 
-                // Actualizar en memoria INVENTORY_DATA
+                const finalPallet = resData.pallet || palletVal;
+                const finalPhotoUrl = resData.foto_url || (resData.filename ? `FOTOS/${{resData.filename}}` : '');
+
+                // Actualizar en memoria INVENTORY_DATA con el N° definitivo
                 for (const itm of window.palletMaterialsList) {{
                     const matObj = INVENTORY_DATA.find(x => x.c === itm.codigo);
                     if (matObj) {{
                         if (!matObj.photos) matObj.photos = [];
-                        let existingP = matObj.photos.find(p => p.pallet.toLowerCase() === palletVal.toLowerCase());
+                        let existingP = matObj.photos.find(p => p.pallet.toLowerCase() === finalPallet.toLowerCase());
                         if (existingP) {{
                             existingP.ubic = rackVal;
                             existingP.cant = itm.cantidad;
                             existingP.guia = guiaVal;
                             existingP.prov = provVal;
                             existingP.obra = obraVal;
-                            if (resData.foto_url) existingP.file = resData.foto_url;
+                            if (finalPhotoUrl) existingP.file = finalPhotoUrl;
                         }} else {{
                             existingP = {{
-                                pallet: palletVal,
+                                pallet: finalPallet,
                                 ubic: rackVal,
-                                file: resData.foto_url || "",
+                                file: finalPhotoUrl,
                                 cant: itm.cantidad,
                                 guia: guiaVal,
                                 prov: provVal,
@@ -5457,17 +5847,21 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         }}
                         matObj.photo = matObj.photos[0];
                         matObj.pallet_lbl = matObj.photos.map(p => p.obra ? `${{p.pallet}} (${{p.ubic ? p.ubic + ', ' : ''}}${{p.obra}})` : `${{p.pallet}} (${{p.ubic}})`).join(' | ');
-                        matObj.g_str = (matObj.g_str || '') + ` ${{palletVal}} ${{rackVal}} ${{obraVal}}`;
+                        matObj.g_str = (matObj.g_str || '') + ` ${{finalPallet}} ${{rackVal}} ${{obraVal}}`;
                     }}
                 }}
 
                 const savedCountOnly = window.palletMaterialsList.length;
+                const provBadgeHtml = resData.was_provisional
+                    ? `<div class="mt-2 p-2 rounded bg-white border border-success d-inline-block"><span class="small text-muted me-1">N° Definitivo asignado:</span><span class="badge bg-success fs-6">${{finalPallet}}</span> <small class="text-dark fw-semibold ms-1">(Anota este número en el bulto)</small></div>`
+                    : '';
                 alertBox.className = 'alert alert-success shadow-sm border-success';
                 alertBox.innerHTML = `
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <div>
-                            <h6 class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>¡Contenido de ${{palletVal}} guardado con éxito!</h6>
-                            <p class="mb-0 small">Registrado con <strong>${{savedCountOnly}} materiales</strong> en <strong>${{palletVal}} (${{rackVal || 'Sin Rack'}})</strong>. Planilla Excel e inventario actualizados.</p>
+                            <h6 class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>¡Contenido de ${{finalPallet}} guardado con éxito!</h6>
+                            <p class="mb-0 small">Registrado con <strong>${{savedCountOnly}} materiales</strong> en <strong>${{finalPallet}} (${{rackVal || 'Sin Rack'}})</strong>. Planilla Excel e inventario actualizados.</p>
+                            ${{provBadgeHtml}}
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="triggerNativeCamera()">
@@ -5479,7 +5873,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         </div>
                     </div>`;
                 alertBox.style.display = 'block';
-                showToast(`¡${{palletVal}} guardado con ${{savedCountOnly}} materiales!`);
+                showToast(`✅ ¡Guardado definitivo como ${{finalPallet}} (${{savedCountOnly}} mat.)!`);
                 resetCameraForm(true);
                 refreshKpis();
                 applyFilters();
@@ -5491,6 +5885,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     const locPayload = {{
                         codigo: itm.codigo,
                         pallet: palletVal,
+                        is_provisional: isProv,
                         ubicacion: rackVal,
                         cantidad_pallet: itm.cantidad,
                         guia: guiaVal,
@@ -5534,8 +5929,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 alertBox.innerHTML = `
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <div>
-                            <h6 class="fw-bold mb-1"><i class="bi bi-clock-history text-warning me-2"></i>¡Bulto guardado en tu celular!</h6>
-                            <p class="mb-0 small">Guardado seguro en este dispositivo (${{savedOfflineOnly}} materiales). Se sincronizará con el computador cuando esté conectado.</p>
+                            <h6 class="fw-bold mb-1"><i class="bi bi-clock-history text-warning me-2"></i>¡Bulto guardado en tu celular (${{palletVal}})!</h6>
+                            <p class="mb-0 small">Guardado seguro en este dispositivo (${{savedOfflineOnly}} materiales). Recibirá su N° definitivo al sincronizar con el servidor.</p>
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-outline-warning btn-sm fw-bold" onclick="resetCameraForm()">
@@ -5559,6 +5954,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
         // Vincular Foto Capturada Directamente a este Pallet
         async function linkCapturedPhotoToPallet() {{
+            if (!requireEditorAccess()) return;
             if (!currentCapturedBase64) {{
                 alert('Por favor toma o selecciona una fotografía primero.');
                 return;
@@ -5582,13 +5978,17 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             try {{
                 const resp = await fetch(linkUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify({{
                         pallet: palletVal,
                         foto_base64: currentCapturedBase64
                     }})
                 }});
                 const resData = await resp.json();
+                if (resp.status === 403 || (resData && resData.auth_required)) {{
+                    requireEditorAccess();
+                    return;
+                }}
                 if (!resp.ok || !resData.success) {{
                     throw new Error(resData.error || 'Error al vincular foto');
                 }}
@@ -5634,6 +6034,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
         // Envío y Subida de Pallets con Fotografía
         async function submitPalletData() {{
+            if (!requireEditorAccess()) return;
             const alertBox = document.getElementById('cameraUploadAlert');
             alertBox.style.display = 'none';
 
@@ -5649,7 +6050,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 return savePalletMaterialsOnly();
             }}
 
-            const palletVal = document.getElementById('camPallet').value.trim() || 'Pallet';
+            const rawPalletVal = document.getElementById('camPallet').value.trim();
+            const isProv = isProvisionalPallet || isProvisionalPalletValue(rawPalletVal);
+            const palletVal = rawPalletVal || currentProvisionalCode || 'PROVISORIO';
             const rackVal = document.getElementById('camRack').value.trim();
             const guiaVal = document.getElementById('camGuia').value.trim();
             const provVal = document.getElementById('camProv').value.trim();
@@ -5658,11 +6061,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             const btn = document.getElementById('btnSubmitPallet');
             const btnText = document.getElementById('submitBtnText');
             btn.disabled = true;
-            btnText.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Subiendo y actualizando inventario...';
+            btnText.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Subiendo y asignando N° definitivo...';
 
             const payload = {{
                 codigo: window.palletMaterialsList[0].codigo,
                 pallet: palletVal,
+                is_provisional: isProv,
+                require_new: !window._lastLoadedExistingPallet,
                 ubicacion: rackVal,
                 cantidad_pallet: window.palletMaterialsList[0].cantidad,
                 guia: guiaVal,
@@ -5678,33 +6083,40 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             try {{
                 const response = await fetch(uploadUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify(payload)
                 }});
 
                 const resData = await response.json();
+                if (response.status === 403 || (resData && resData.auth_required)) {{
+                    requireEditorAccess();
+                    return;
+                }}
                 if (!response.ok || !resData.success) {{
                     throw new Error(resData.error || 'Servidor no disponible');
                 }}
 
-                // Actualizar item(s) en memoria en tiempo real
+                const finalPallet = resData.pallet || palletVal;
+                const finalPhotoUrl = resData.foto_url || (resData.filename ? `FOTOS/${{resData.filename}}` : '');
+
+                // Actualizar item(s) en memoria en tiempo real con el N° definitivo
                 for (const itm of window.palletMaterialsList) {{
                     const matObj = INVENTORY_DATA.find(x => x.c === itm.codigo);
                     if (matObj) {{
                         if (!matObj.photos) matObj.photos = [];
-                        let existingP = matObj.photos.find(p => p.pallet.toLowerCase() === palletVal.toLowerCase());
+                        let existingP = matObj.photos.find(p => p.pallet.toLowerCase() === finalPallet.toLowerCase());
                         if (existingP) {{
                             existingP.ubic = rackVal;
                             existingP.cant = itm.cantidad;
                             existingP.guia = guiaVal;
                             existingP.prov = provVal;
                             existingP.obra = obraVal;
-                            existingP.file = resData.foto_url || `FOTOS/${{resData.filename}}`;
+                            existingP.file = finalPhotoUrl;
                         }} else {{
                             matObj.photos.push({{
-                                pallet: palletVal,
+                                pallet: finalPallet,
                                 ubic: rackVal,
-                                file: resData.foto_url || `FOTOS/${{resData.filename}}`,
+                                file: finalPhotoUrl,
                                 cant: itm.cantidad,
                                 guia: guiaVal,
                                 prov: provVal,
@@ -5714,19 +6126,23 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         }}
                         matObj.photo = matObj.photos[0];
                         matObj.pallet_lbl = matObj.photos.map(p => p.obra ? `${{p.pallet}} (${{p.ubic ? p.ubic + ', ' : ''}}${{p.obra}})` : `${{p.pallet}} (${{p.ubic}})`).join(' | ');
-                        matObj.g_str = (matObj.g_str || '') + ` ${{palletVal}} ${{rackVal}} ${{obraVal}}`;
+                        matObj.g_str = (matObj.g_str || '') + ` ${{finalPallet}} ${{rackVal}} ${{obraVal}}`;
                     }}
                 }}
 
                 const savedFirstCode = window.palletMaterialsList[0].codigo;
                 const savedCount = window.palletMaterialsList.length;
                 const savedCodesStr = window.palletMaterialsList.map(m => `[${{m.codigo}}]`).join(' + ');
+                const provDefHtml = resData.was_provisional
+                    ? `<div class="mt-2 p-2 rounded bg-white border border-success d-inline-block shadow-xs"><span class="small text-muted me-1">N° Definitivo Asignado:</span><span class="badge bg-success fs-6">${{finalPallet}}</span> <small class="text-dark fw-bold ms-1">← Anota este número en el bulto</small></div>`
+                    : '';
                 alertBox.className = 'alert alert-success shadow-sm border-success';
                 alertBox.innerHTML = `
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                         <div>
-                            <h6 class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>¡Fotografía y Pallet Registrados Exitosamente!</h6>
-                            <p class="mb-0 small">Guardado como <strong>${{resData.filename}}</strong> para <strong>${{savedCodesStr}}</strong> en <strong>${{palletVal}} (${{rackVal}})</strong>. Inventario y Excel actualizados.</p>
+                            <h6 class="fw-bold mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>¡Fotografía y ${{finalPallet}} Registrados Exitosamente!</h6>
+                            <p class="mb-0 small">Guardado como <strong>${{resData.filename || finalPallet}}</strong> para <strong>${{savedCodesStr}}</strong> en <strong>${{finalPallet}} (${{rackVal || 'Sin rack'}})</strong>. Inventario y Excel actualizados.</p>
+                            ${{provDefHtml}}
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="viewInInventory('${{savedFirstCode}}')">
@@ -5738,7 +6154,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         </div>
                     </div>`;
                 alertBox.style.display = 'block';
-                showToast(`¡${{palletVal}} subido exitosamente con ${{savedCount}} código(s)!`);
+                showToast(`✅ ¡Guardado definitivo como ${{finalPallet}} (${{savedCount}} código(s))!`);
 
                 resetCameraForm(true);
                 refreshKpis();
@@ -5752,6 +6168,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     const locPayload = {{
                         codigo: itm.codigo,
                         pallet: palletVal,
+                        is_provisional: isProv,
                         ubicacion: rackVal,
                         cantidad_pallet: itm.cantidad,
                         guia: guiaVal,
@@ -5763,7 +6180,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     savePalletLocally(itm.codigo, locPayload);
                     const matObj = INVENTORY_DATA.find(x => x.c === itm.codigo);
                     if (matObj) {{
-                        matObj.photo = {{
+                        if (!matObj.photos) matObj.photos = [];
+                        matObj.photos.push({{
                             pallet: palletVal,
                             ubic: rackVal,
                             file: currentCapturedBase64,
@@ -5772,7 +6190,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             prov: provVal,
                             obra: obraVal,
                             desc: matObj.d
-                        }};
+                        }});
+                        matObj.photo = matObj.photos[0];
                         matObj.pallet_lbl = (obraVal ? `${{palletVal}} (${{rackVal ? rackVal + ', ' : ''}}${{obraVal}})` : `${{palletVal}} (${{rackVal}})`).trim();
                         matObj.g_str = (matObj.g_str || '') + ` ${{palletVal}} ${{rackVal}} ${{obraVal}}`;
                     }}
@@ -5780,15 +6199,16 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                 alertBox.className = 'alert alert-info shadow-sm border-info';
                 alertBox.innerHTML = `
-                    <h6 class="fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-2"></i>Guardado en este dispositivo (${{savedOfflineCount}} códigos)</h6>
-                    <p class="mb-0 small">Se sincronizarán automáticamente con el servidor y Excel cuando haya conexión.</p>`;
+                    <h6 class="fw-bold mb-1"><i class="bi bi-phone-fill text-primary me-2"></i>Guardado en este dispositivo como ${{palletVal}} (${{savedOfflineCount}} códigos)</h6>
+                    <p class="mb-0 small">Se sincronizarán automáticamente con el servidor y recibirán su N° definitivo cuando haya conexión.</p>`;
                 alertBox.style.display = 'block';
-                showToast(`Guardado en el dispositivo con ${{savedOfflineCount}} código(s)`);
+                showToast(`Guardado en el dispositivo (${{palletVal}})`);
                 resetCameraForm(true);
                 refreshKpis();
                 applyFilters();
             }} finally {{
                 btn.disabled = false;
+                if (btnText) btnText.textContent = '💾 Guardar Bulto (Materiales + Foto)';
                 renderPalletMaterialsList();
             }}
         }}
@@ -5808,6 +6228,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             store[code] = {{
                 codigo: code,
                 pallet: payload.pallet,
+                is_provisional: Boolean(payload.is_provisional),
                 ubicacion: payload.ubicacion,
                 cantidad_pallet: payload.cantidad_pallet,
                 guia: payload.guia,
@@ -5829,6 +6250,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function openEditPalletModal(code, palletIdx = 0) {{
+            if (!requireEditorAccess()) return;
             const it = INVENTORY_DATA.find(x => x.c === code);
             if (!it) return;
             const photos = (it.photos && it.photos.length) ? it.photos : (it.photo && it.photo.file ? [it.photo] : []);
@@ -5876,12 +6298,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function openEditPalletModalFromPhoto() {{
+            if (!requireEditorAccess()) return;
             if (currentViewingCode) {{
                 openEditPalletModal(currentViewingCode, currentViewingPalletIdx || 0);
             }}
         }}
 
         function deleteFromPhotoModal() {{
+            if (!requireEditorAccess()) return;
             if (!currentViewingCode) return;
             const it = INVENTORY_DATA.find(x => x.c === currentViewingCode);
             if (!it) return;
@@ -5891,6 +6315,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function deleteFromEditModal() {{
+            if (!requireEditorAccess()) return;
             const code = document.getElementById('editOldCode').value.trim();
             const pallet = document.getElementById('editOriginalPalletName')
                 ? document.getElementById('editOriginalPalletName').value.trim()
@@ -5899,6 +6324,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         async function confirmDeletePallet(code, palletName) {{
+            if (!requireEditorAccess()) return;
             const it = INVENTORY_DATA.find(x => x.c === code);
             const pLbl = palletName ? `el ${{palletName}}` : 'el pallet y foto';
             if (!confirm(`¿Estás seguro de que deseas eliminar ${{pLbl}} asociado al material [${{code}}]?`)) {{
@@ -5909,11 +6335,15 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 markLocalChangeMade();
                 const delUrl = getApiUrl('/api/delete_pallet');
 
-                await fetch(delUrl, {{
+                const resp = await fetch(delUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify({{ codigo: code, pallet: palletName }})
                 }});
+                if (resp.status === 403) {{
+                    requireEditorAccess();
+                    return;
+                }}
 
                 ['photoModal', 'palletEditModal'].forEach(id => {{
                     const el = document.getElementById(id);
@@ -5951,6 +6381,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         async function savePalletEdits() {{
+            if (!requireEditorAccess()) return;
             const code = document.getElementById('editOldCode').value.trim();
             const it = INVENTORY_DATA.find(x => x.c === code);
             if (!it) return;
@@ -6013,9 +6444,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             try {{
                 const resp = await fetch(editUrl, {{
                     method: 'POST',
-                    headers: {{ 'Content-Type': 'application/json' }},
+                    headers: getAuthHeaders(),
                     body: JSON.stringify(payload)
                 }});
+                if (resp.status === 403) {{
+                    requireEditorAccess();
+                    return;
+                }}
                 if (resp.ok) {{
                     console.log(`[EDIT] Pallet ${{palletVal}} sincronizado en servidor.`);
                 }}
@@ -6082,6 +6517,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function prepareLinkPhotoToPallet(palletName) {{
+            if (!requireEditorAccess()) return;
             window._openingForExistingPallet = true;
             ensureBultoFormOpen();
             setTimeout(() => {{ window._openingForExistingPallet = false; }}, 400);
@@ -6098,6 +6534,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function addMoreMaterialsToPallet(palletName) {{
+            if (!requireEditorAccess()) return;
             window._openingForExistingPallet = true;
             ensureBultoFormOpen();
             setTimeout(() => {{ window._openingForExistingPallet = false; }}, 400);
@@ -6150,8 +6587,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
             const palletList = Object.values(palletsMap);
             palletList.sort((a, b) => {{
-                const ma = a.name.match(/\d+/);
-                const mb = b.name.match(/\d+/);
+                const ma = a.name.match(/\\d+/);
+                const mb = b.name.match(/\\d+/);
                 const na = ma ? parseInt(ma[0], 10) : 0;
                 const nb = mb ? parseInt(mb[0], 10) : 0;
                 if (na !== nb) return nb - na;
@@ -6169,7 +6606,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <div class="col-12 text-center text-muted py-5">
                         <i class="bi bi-box-seam display-4 d-block mb-2 text-secondary opacity-50"></i>
                         <h5>No hay bultos registrados aún</h5>
-                        <p class="small text-muted mb-0">Usa el botón "Registrar Nuevo Bulto" arriba para agregar materiales y tomar fotos.</p>
+                        <p class="small text-muted mb-0 editor-only">Usa el botón "Registrar Nuevo Bulto" arriba para agregar materiales y tomar fotos.</p>
                     </div>`;
                 const filterBadge = document.getElementById('bultosCountFiltered');
                 if (filterBadge) filterBadge.textContent = '0 bultos';
@@ -6208,7 +6645,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                     </span>
                                     ${{p.obra ? `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle fw-bold" title="Obra o Proyecto de destino"><i class="bi bi-building me-1"></i>${{escapeHtml(p.obra)}}</span>` : ''}}
                                 </div>
-                                <div class="d-flex align-items-center gap-1">
+                                <div class="d-flex align-items-center gap-1 editor-only">
                                     <button type="button" class="btn btn-sm ${{isPalletReady ? 'btn-success text-white shadow' : 'btn-outline-secondary bg-light'}} py-1 px-3 fw-bold d-flex align-items-center gap-1"
                                         style="font-size:0.82rem; height:32px; ${{isPalletReady ? 'background: #198754 !important; border-color: #198754 !important;' : ''}}"
                                         onclick="togglePalletReadyToShip('${{escapeHtml(p.name)}}', event)"
@@ -6230,11 +6667,11 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                 </div>
                             </div>
                         ` : `
-                            <div class="p-3 text-center bg-light border-bottom cursor-pointer" onclick="prepareLinkPhotoToPallet('${{escapeHtml(p.name)}}')" title="Toca para tomar o asociar una foto a este bulto">
+                            <div class="p-3 text-center bg-light border-bottom" onclick="if(isEditorRole()) prepareLinkPhotoToPallet('${{escapeHtml(p.name)}}')" title="Sin foto asignada">
                                 <div class="py-2">
                                     <i class="bi bi-camera text-secondary display-6 d-block mb-1 opacity-50"></i>
                                     <span class="small text-muted fw-bold">Sin foto asignada</span>
-                                    <div class="mt-1"><span class="badge bg-primary-subtle text-primary border border-primary-subtle"><i class="bi bi-plus-circle me-1"></i>Asociar Foto</span></div>
+                                    <div class="mt-1 editor-only cursor-pointer"><span class="badge bg-primary-subtle text-primary border border-primary-subtle"><i class="bi bi-plus-circle me-1"></i>Asociar Foto</span></div>
                                 </div>
                             </div>
                         `}}
@@ -6247,8 +6684,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                 </div>
                             ` : ''}}
 
-                            <!-- Espacio de Nota para el Pallet (ej. si no va el pallet completo) -->
-                            <div class="p-2 mb-3 rounded-3 border ${{palletNote ? 'bg-warning-subtle border-warning' : 'bg-light'}}">
+                            <!-- Espacio de Nota para el Pallet (Editable solo para Bodega; lectura para Visor) -->
+                            <div class="p-2 mb-3 rounded-3 border editor-only ${{palletNote ? 'bg-warning-subtle border-warning' : 'bg-light'}}">
                                 <label class="form-label small fw-bold mb-1 text-dark d-flex align-items-center justify-content-between">
                                     <span><i class="bi bi-pencil-square text-primary me-1"></i>Nota (ej. si no va completo):</span>
                                     ${{palletNote ? '<span class="badge bg-warning text-dark border">Con Nota</span>' : '<span class="badge bg-light text-muted border">Opcional</span>'}}
@@ -6266,13 +6703,19 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                 </div>
                                 ${{palletNote ? `<small class="text-dark fw-semibold mt-1 d-block" style="font-size:0.72rem;"><i class="bi bi-info-circle-fill text-primary me-1"></i>${{escapeHtml(palletNote)}}</small>` : ''}}
                             </div>
+                            ${{palletNote ? `
+                                <div class="p-2 mb-3 rounded-3 border bg-warning-subtle border-warning readonly-only">
+                                    <small class="text-dark fw-bold d-block"><i class="bi bi-info-circle-fill text-primary me-1"></i>Nota de Despacho:</small>
+                                    <small class="text-dark">${{escapeHtml(palletNote)}}</small>
+                                </div>
+                            ` : ''}}
 
                             <!-- Lista de Materiales que Contiene -->
                             <div class="d-flex align-items-center justify-content-between mb-2">
                                 <span class="small fw-bold text-secondary text-uppercase" style="font-size:0.75rem;">
                                     <i class="bi bi-list-check me-1"></i>Contenido (${{matCount}} material${{matCount === 1 ? '' : 'es'}}):
                                 </span>
-                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none small fw-semibold" onclick="addMoreMaterialsToPallet('${{escapeHtml(p.name)}}')">
+                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none small fw-semibold editor-only" onclick="addMoreMaterialsToPallet('${{escapeHtml(p.name)}}')">
                                     <i class="bi bi-plus-circle me-1"></i>Agregar código
                                 </button>
                             </div>
@@ -6288,7 +6731,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                             <div class="small text-dark text-truncate" title="${{escapeHtml(m.it.d)}}">${{escapeHtml(m.it.d)}}</div>
                                             ${{(m.ph.guia || m.ph.prov || m.ph.obra) ? `<small class="text-secondary d-block" style="font-size:0.7rem;">${{[m.ph.guia ? 'Doc: ' + escapeHtml(m.ph.guia) : '', m.ph.prov ? 'Prov: ' + escapeHtml(m.ph.prov) : '', m.ph.obra ? 'Obra: ' + escapeHtml(m.ph.obra) : ''].filter(Boolean).join(' | ')}}</small>` : ''}}
                                         </div>
-                                        <div class="d-flex gap-1 flex-shrink-0 align-items-center">
+                                        <div class="d-flex gap-1 flex-shrink-0 align-items-center editor-only">
                                             <button type="button" class="btn btn-outline-warning btn-sm p-1" title="Editar este material" onclick="openEditPalletModal('${{escapeHtml(m.it.c)}}', ${{m.pIdx}})">
                                                 <i class="bi bi-pencil-square"></i>
                                             </button>
@@ -6301,7 +6744,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             </div>
 
                             <!-- Botones inferiores de acción -->
-                            <div class="d-flex gap-2 mt-auto pt-2 border-top">
+                            <div class="d-flex gap-2 mt-auto pt-2 border-top editor-only">
                                 <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" onclick="addMoreMaterialsToPallet('${{escapeHtml(p.name)}}')">
                                     <i class="bi bi-plus-lg me-1"></i>Agregar Códigos
                                 </button>
@@ -6311,8 +6754,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             </div>
                         </div>
                     </div>
-                </div>
-                `;
+                </div>`;
             }}).join('');
 
             const sInput = document.getElementById('searchBultosInput');
@@ -6561,19 +7003,21 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         async function syncPendingPalletsToServer() {{
+            if (!isEditorRole() || !getStoredEditorPin()) return;
             const store = getLocalPalletsStore();
             const keys = Object.keys(store);
             if (!keys.length) return;
 
             const uploadUrl = getApiUrl('/api/upload_pallet');
+            let syncedAny = false;
 
             for (const code of keys) {{
                 const item = store[code];
-                if (!item.foto_base64) continue;
+                if (!item.foto_base64 && !item.pallet) continue;
                 try {{
                     const resp = await fetch(uploadUrl, {{
                         method: 'POST',
-                        headers: {{ 'Content-Type': 'application/json' }},
+                        headers: getAuthHeaders(),
                         body: JSON.stringify(item)
                     }});
                     if (resp.ok) {{
@@ -6581,12 +7025,16 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         if (data && data.success) {{
                             delete store[code];
                             localStorage.setItem('BODEGA_LOCAL_PALLETS', JSON.stringify(store));
-                            console.log(`[SYNC] Sincronizado al servidor: ${{code}}`);
+                            syncedAny = true;
+                            console.log(`[SYNC] Sincronizado al servidor: ${{code}} -> ${{data.pallet}}`);
                         }}
                     }}
                 }} catch(e) {{
                     break;
                 }}
+            }}
+            if (syncedAny) {{
+                try {{ await fetchServerPallets(); }} catch (e) {{}}
             }}
         }}
 
@@ -6602,6 +7050,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         function clearCameraFormInputsOnly() {{
             window.currentDetectedMultiMaterials = null;
             window._lastLoadedExistingPallet = null;
+            isProvisionalPallet = false;
+            currentProvisionalCode = '';
             clearCapturedPhoto();
             clearMaterialSelection();
             const gEl = document.getElementById('camGuia'); if (gEl) gEl.value = '';
@@ -6655,6 +7105,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
         function initApp() {{
             try {{
+                initRoleAccess();
+            }} catch(e) {{}}
+            try {{
                 if (window.location.hostname.includes('github.io') || window.location.protocol === 'file:') {{
                     fetchAutoBackendUrl();
                 }}
@@ -6665,7 +7118,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v37') caches.delete(k);
+                            if (k !== 'bodega-central-v38') caches.delete(k);
                         }});
                     }});
                 }}
@@ -6705,9 +7158,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=37').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=38').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v37 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v38 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});
@@ -6716,7 +7169,12 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             // Al abrir el formulario de Registrar Nuevo Bulto desde cero, limpiar cualquier dato residual
             const bultoCollapse = document.getElementById('formNuevoBultoCollapse');
             if (bultoCollapse) {{
-                bultoCollapse.addEventListener('show.bs.collapse', () => {{
+                bultoCollapse.addEventListener('show.bs.collapse', (ev) => {{
+                    if (!isEditorRole()) {{
+                        ev.preventDefault();
+                        requireEditorAccess();
+                        return;
+                    }}
                     if (window._openingForExistingPallet) {{
                         window._openingForExistingPallet = false;
                         return;
