@@ -2554,16 +2554,27 @@
         "proveedor": "SAIME",
         "obra": "Por definir",
         "fecha_registro": "23/12/2026 15:17"
+      },
+      {
+        "pallet": "Bulto 109",
+        "ubicacion": "Rack 8D",
+        "foto": "BULTO 109.jpeg",
+        "descripcion": "PUERTA INT. CUB. FIJA P/7553",
+        "guia": "197594",
+        "cantidad_pallet": 12.0,
+        "proveedor": "SAIME",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 15:20"
       }
     ],
-    "pallet": "Bulto 108",
-    "ubicacion": "8D1",
-    "foto": "BULTO 108.jpeg",
+    "pallet": "Bulto 109",
+    "ubicacion": "Rack 8D",
+    "foto": "BULTO 109.jpeg",
     "descripcion": "PUERTA INT. CUB. FIJA P/7553",
-    "guia": "197596",
+    "guia": "197594",
     "cantidad_pallet": 12.0,
     "proveedor": "SAIME",
     "obra": "Por definir",
-    "fecha_registro": "23/12/2026 15:17"
+    "fecha_registro": "23/12/2026 15:20"
   }
 }
