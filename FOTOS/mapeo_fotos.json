@@ -2129,24 +2129,35 @@
       {
         "pallet": "Bulto 46",
         "ubicacion": "Rack 3C9",
-        "foto": "FOTOS/BULTO 46.jpeg",
+        "foto": "BULTO 46.jpeg",
         "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
         "guia": "",
         "cantidad_pallet": 73.0,
         "proveedor": "SAIME",
         "obra": "Amapola",
         "fecha_registro": "22/12/2026 15:55"
+      },
+      {
+        "pallet": "Bulto 95",
+        "ubicacion": "Rack 2C9",
+        "foto": "BULTO 95.jpeg",
+        "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
+        "guia": "Desconocida",
+        "cantidad_pallet": 72.0,
+        "proveedor": "Saime",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 13:20"
       }
     ],
-    "pallet": "Bulto 46",
-    "ubicacion": "Rack 3C9",
-    "foto": "BULTO 46.jpeg",
+    "pallet": "Bulto 95",
+    "ubicacion": "Rack 2C9",
+    "foto": "BULTO 95.jpeg",
     "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
-    "guia": "",
-    "cantidad_pallet": 73.0,
-    "proveedor": "SAIME",
-    "obra": "Amapola",
-    "fecha_registro": "22/12/2026 15:55"
+    "guia": "Desconocida",
+    "cantidad_pallet": 72.0,
+    "proveedor": "Saime",
+    "obra": "Por definir",
+    "fecha_registro": "23/12/2026 13:20"
   },
   "1UB0033": {
     "pallets": [
@@ -2376,7 +2387,7 @@
       {
         "pallet": "Bulto 94",
         "ubicacion": "Rack 2C10",
-        "foto": "BULTO 94.jpeg",
+        "foto": "FOTOS/BULTO 94.jpeg",
         "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
         "guia": "196032",
         "cantidad_pallet": 39.0,
