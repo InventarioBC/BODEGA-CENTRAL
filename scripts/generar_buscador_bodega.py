@@ -2983,41 +2983,50 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 </div>`;
         }}
 
+        function getPrimaryPhotoIndex(photos) {{
+            if (!photos || !photos.length) return 0;
+            const firstWithPic = photos.findIndex(p => Boolean(p && p.file));
+            return firstWithPic >= 0 ? firstWithPic : 0;
+        }}
+
         function renderPhotoCell(it) {{
             const photos = (it.photos && it.photos.length) ? it.photos : (it.photo && it.photo.pallet ? [it.photo] : []);
             if (!photos.length) {{
                 return '<span class="badge bg-light text-muted border" style="font-size:0.75rem;">Sin Foto</span>';
             }}
             const catalog = getAllPalletsCatalog();
-            const thumbs = photos.map((ph, idx) => {{
-                const hasPic = Boolean(ph.file);
-                const pInfo = catalog[(ph.pallet || '').toLowerCase()] || {{ items: [] }};
-                const countBadge = pInfo.items.length > 1 ? `<span class="badge bg-info-subtle text-dark border mt-1" style="font-size:0.6rem;">${{pInfo.items.length}} materiales</span>` : '';
-                return `
-                <div class="d-inline-flex flex-column align-items-center m-1 p-1 bg-white rounded border shadow-xs" style="max-width: 80px;">
-                    ${{hasPic ? `
-                        <img src="${{encodeURI(ph.file)}}" class="pallet-thumb" style="width: 44px; height: 44px; object-fit: cover; border-radius: 4px; cursor: pointer;"
-                             onclick="openPhotoModal('${{it.c}}', ${{idx}})" alt="${{ph.pallet}}" title="Ver foto ampliada de ${{ph.pallet}} (${{ph.ubic}})">
-                    ` : `
-                        <div class="d-flex align-items-center justify-content-center bg-light rounded text-muted cursor-pointer" style="width: 44px; height: 44px; border: 1px dashed #ccc;" onclick="openPhotoModal('${{it.c}}', ${{idx}})" title="Sin foto cargada">
-                            <i class="bi bi-camera text-secondary fs-5"></i>
-                        </div>
-                    `}}
-                    <span class="badge bg-dark mt-1 text-truncate cursor-pointer" style="font-size: 0.65rem; max-width: 76px;" onclick="openPhotoModal('${{it.c}}', ${{idx}})">
-                        ${{ph.pallet}}
-                    </span>
-                    ${{ph.ubic ? `<span class="badge bg-secondary opacity-75 text-truncate" style="font-size: 0.58rem; max-width: 76px;">${{ph.ubic}}</span>` : ''}}
-                    ${{countBadge}}
-                </div>`;
-            }}).join('');
+            const primaryIdx = getPrimaryPhotoIndex(photos);
+            const ph = photos[primaryIdx];
+            const hasPic = Boolean(ph.file);
+            const pInfo = catalog[(ph.pallet || '').toLowerCase()] || {{ items: [] }};
+            const countBadge = pInfo.items.length > 1 ? `<span class="badge bg-info-subtle text-dark border mt-1" style="font-size:0.6rem;">${{pInfo.items.length}} materiales</span>` : '';
+            const extraCount = photos.length - 1;
+            const moreBadge = extraCount > 0
+                ? `<span class="badge bg-primary mt-1 cursor-pointer shadow-xs" style="font-size: 0.65rem;" onclick="openPhotoModal('${{it.c}}', ${{primaryIdx}})" title="Click para ver los ${{photos.length}} bultos / fotos">+${{extraCount}} más (${{photos.length}})</span>`
+                : '';
 
             return `
-                <div class="d-flex flex-wrap align-items-center justify-content-center">
-                    ${{thumbs}}
+                <div class="d-flex flex-column align-items-center justify-content-center">
+                    <div class="d-inline-flex flex-column align-items-center m-1 p-1 bg-white rounded border shadow-xs position-relative" style="max-width: 96px;">
+                        ${{hasPic ? `
+                            <img src="${{encodeURI(ph.file)}}" class="pallet-thumb" style="width: 52px; height: 52px; object-fit: cover; border-radius: 4px; cursor: pointer;"
+                                 onclick="openPhotoModal('${{it.c}}', ${{primaryIdx}})" alt="${{ph.pallet}}" title="Ver foto ampliada (${{photos.length}} bulto(s))">
+                        ` : `
+                            <div class="d-flex align-items-center justify-content-center bg-light rounded text-muted cursor-pointer" style="width: 52px; height: 52px; border: 1px dashed #ccc;" onclick="openPhotoModal('${{it.c}}', ${{primaryIdx}})" title="Sin foto cargada">
+                                <i class="bi bi-camera text-secondary fs-5"></i>
+                            </div>
+                        `}}
+                        <span class="badge bg-dark mt-1 text-truncate cursor-pointer" style="font-size: 0.65rem; max-width: 88px;" onclick="openPhotoModal('${{it.c}}', ${{primaryIdx}})">
+                            ${{ph.pallet}}
+                        </span>
+                        ${{ph.ubic ? `<span class="badge bg-secondary opacity-75 text-truncate" style="font-size: 0.58rem; max-width: 88px;">${{ph.ubic}}</span>` : ''}}
+                        ${{countBadge}}
+                        ${{moreBadge}}
+                    </div>
                 </div>
                 <div class="text-center mt-1">
                     <button type="button" class="btn btn-outline-warning btn-sm py-0 px-2 fw-semibold" style="font-size: 0.68rem;"
-                            onclick="event.stopPropagation(); openEditPalletModal('${{it.c}}', 0)" title="Editar datos del pallet">
+                            onclick="event.stopPropagation(); openEditPalletModal('${{it.c}}', ${{primaryIdx}})" title="Editar datos del pallet">
                         <i class="bi bi-pencil-fill me-1"></i>Editar
                     </button>
                 </div>`;
@@ -3344,30 +3353,32 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 const mobilePhotos = (it.photos && it.photos.length) ? it.photos : (it.photo && it.photo.pallet ? [it.photo] : []);
                 let photoMobileHtml = '';
                 if (mobilePhotos.length > 0) {{
-                    const multiTag = mobilePhotos.length > 1 ? `<span class="badge bg-warning text-dark ms-1">${{mobilePhotos.length}} Pallets</span>` : '';
-                    const thumbs = mobilePhotos.map((ph, idx) => {{
-                        const hasPic = Boolean(ph.file);
-                        const pInfo = catalog[(ph.pallet || '').toLowerCase()] || {{ items: [] }};
-                        const siblings = pInfo.items.filter(x => x.c !== it.c);
-                        const sibHtml = siblings.length > 0 ? `
-                            <div class="mt-2 pt-2 border-top small bg-light p-2 rounded">
-                                <span class="text-muted fw-bold d-block mb-1"><i class="bi bi-boxes text-primary me-1"></i>Otros materiales en ${{ph.pallet}} (${{siblings.length}}):</span>
-                                <div class="d-flex flex-column gap-1">
-                                    ${{siblings.map(s => `
-                                        <div class="d-flex justify-content-between align-items-center small">
-                                            <span class="text-truncate" style="max-width: 200px;">
-                                                <span class="badge bg-white text-dark border me-1">${{s.c}}</span> ${{s.d}}
-                                            </span>
-                                            <span class="badge bg-secondary-subtle text-secondary border flex-shrink-0">${{fmtNum(s.cant)}} ${{s.u}}</span>
-                                        </div>
-                                    `).join('')}}
-                                </div>
+                    const primaryIdx = getPrimaryPhotoIndex(mobilePhotos);
+                    const ph = mobilePhotos[primaryIdx];
+                    const hasPic = Boolean(ph.file);
+                    const extraCount = mobilePhotos.length - 1;
+                    const multiTag = mobilePhotos.length > 1 ? `<span class="badge bg-primary ms-1">${{mobilePhotos.length}} Bultos</span>` : '';
+                    const pInfo = catalog[(ph.pallet || '').toLowerCase()] || {{ items: [] }};
+                    const siblings = pInfo.items.filter(x => x.c !== it.c);
+                    const sibHtml = siblings.length > 0 ? `
+                        <div class="mt-2 pt-2 border-top small bg-light p-2 rounded">
+                            <span class="text-muted fw-bold d-block mb-1"><i class="bi bi-boxes text-primary me-1"></i>Otros materiales en ${{ph.pallet}} (${{siblings.length}}):</span>
+                            <div class="d-flex flex-column gap-1">
+                                ${{siblings.map(s => `
+                                    <div class="d-flex justify-content-between align-items-center small">
+                                        <span class="text-truncate" style="max-width: 200px;">
+                                            <span class="badge bg-white text-dark border me-1">${{s.c}}</span> ${{s.d}}
+                                        </span>
+                                        <span class="badge bg-secondary-subtle text-secondary border flex-shrink-0">${{fmtNum(s.cant)}} ${{s.u}}</span>
+                                    </div>
+                                `).join('')}}
                             </div>
-                        ` : '';
+                        </div>
+                    ` : '';
 
-                        return `
+                    const primaryThumb = `
                         <div class="p-2 bg-white rounded border mt-2">
-                            <div class="d-flex align-items-center justify-content-between cursor-pointer" onclick="openPhotoModal('${{it.c}}', ${{idx}})">
+                            <div class="d-flex align-items-center justify-content-between cursor-pointer" onclick="openPhotoModal('${{it.c}}', ${{primaryIdx}})">
                                 <div class="d-flex align-items-center gap-2 overflow-hidden">
                                     ${{hasPic ? `
                                         <img src="${{encodeURI(ph.file)}}" style="width:52px; height:52px; object-fit:cover; border-radius:6px;" alt="${{ph.pallet}}">
@@ -3379,27 +3390,29 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                     <div class="overflow-hidden">
                                         <div class="fw-bold text-dark small">${{ph.pallet}} ${{ph.ubic ? `<span class="badge bg-secondary opacity-75">${{ph.ubic}}</span>` : ''}}</div>
                                         <small class="text-muted d-block">${{fmtNum(ph.cant)}} ${{it.u}} ${{ph.guia ? '· Doc: ' + ph.guia : ''}}</small>
-                                        <span class="badge ${{hasPic ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'}}" style="font-size:0.65rem;">
-                                            ${{hasPic ? '📷 Con Foto' : '🚫 Sin Foto'}}
-                                        </span>
+                                        <div class="d-flex align-items-center gap-1 flex-wrap mt-1">
+                                            <span class="badge ${{hasPic ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'}}" style="font-size:0.65rem;">
+                                                ${{hasPic ? '📷 Con Foto' : '🚫 Sin Foto'}}
+                                            </span>
+                                            ${{extraCount > 0 ? `<span class="badge bg-primary" style="font-size:0.65rem;">+${{extraCount}} bulto(s) más</span>` : ''}}
+                                        </div>
                                     </div>
                                 </div>
-                                <span class="badge bg-light text-primary border"><i class="bi bi-zoom-in me-1"></i>Ver</span>
+                                <span class="badge bg-light text-primary border flex-shrink-0"><i class="bi bi-zoom-in me-1"></i>${{extraCount > 0 ? `Ver (${{mobilePhotos.length}})` : 'Ver'}}</span>
                             </div>
                             ${{sibHtml}}
                         </div>`;
-                    }}).join('');
 
                     photoMobileHtml = `
                         <div class="border-top pt-2 mt-2">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <small class="text-muted fw-bold"><i class="bi bi-box-seam me-1"></i>Ubicación y Bultos: ${{multiTag}}</small>
-                                <button type="button" class="btn btn-warning btn-sm py-0 px-2 fw-semibold" style="font-size:0.75rem;" onclick="openEditPalletModal('${{it.c}}', 0)">
+                                <button type="button" class="btn btn-warning btn-sm py-0 px-2 fw-semibold" style="font-size:0.75rem;" onclick="openEditPalletModal('${{it.c}}', ${{primaryIdx}})">
                                     <i class="bi bi-pencil-square me-1"></i>Editar
                                 </button>
                             </div>
                             <div class="d-flex flex-column gap-1">
-                                ${{thumbs}}
+                                ${{primaryThumb}}
                             </div>
                         </div>`;
                 }}
