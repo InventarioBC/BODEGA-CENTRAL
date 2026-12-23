@@ -2615,7 +2615,7 @@
       {
         "pallet": "Bulto 111",
         "ubicacion": "Rack 8C4",
-        "foto": "BULTO 111.jpeg",
+        "foto": "FOTOS/BULTO 111.jpeg",
         "descripcion": "COPLA UNION L/HALOGENOS P/COND 63 MM",
         "guia": "350449",
         "cantidad_pallet": 60.0,
@@ -2639,7 +2639,7 @@
       {
         "pallet": "Bulto 111",
         "ubicacion": "Rack 8C4",
-        "foto": "BULTO 111.jpeg",
+        "foto": "FOTOS/BULTO 111.jpeg",
         "descripcion": "TERMINAL CAJA L/HALOGENOS P/COD. 63 MM",
         "guia": "350449",
         "cantidad_pallet": 100.0,
@@ -2657,5 +2657,29 @@
     "proveedor": "ALFA",
     "obra": "",
     "fecha_registro": "23/12/2026 15:37"
+  },
+  "1UB2797": {
+    "pallets": [
+      {
+        "pallet": "Bulto 112",
+        "ubicacion": "Rack 8A3",
+        "foto": "BULTO 112.jpeg",
+        "descripcion": "Luminaria Moon LD Aladdin 220V / 90W T° Color: 2200K DS1",
+        "guia": "5468",
+        "cantidad_pallet": 7.0,
+        "proveedor": "ACTING",
+        "obra": "Lincoyan",
+        "fecha_registro": "23/12/2026 15:43"
+      }
+    ],
+    "pallet": "Bulto 112",
+    "ubicacion": "Rack 8A3",
+    "foto": "BULTO 112.jpeg",
+    "descripcion": "Luminaria Moon LD Aladdin 220V / 90W T° Color: 2200K DS1",
+    "guia": "5468",
+    "cantidad_pallet": 7.0,
+    "proveedor": "ACTING",
+    "obra": "Lincoyan",
+    "fecha_registro": "23/12/2026 15:43"
   }
 }
