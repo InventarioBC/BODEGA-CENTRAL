@@ -2870,7 +2870,7 @@
       {
         "pallet": "Bulto 117",
         "ubicacion": "Rack 9A2",
-        "foto": "BULTO 117.jpeg",
+        "foto": "FOTOS/BULTO 117.jpeg",
         "descripcion": "ABRAZADERA RUC 1 PULG. CON PERNO Y TUERCA",
         "guia": "2873234",
         "cantidad_pallet": 600.0,
@@ -2888,5 +2888,29 @@
     "proveedor": "Dartel",
     "obra": "Por definir",
     "fecha_registro": "23/12/2026 16:06"
+  },
+  "1UB3155": {
+    "pallets": [
+      {
+        "pallet": "Bulto 118",
+        "ubicacion": "9A2",
+        "foto": "BULTO 118.jpeg",
+        "descripcion": "Señalética de salida Daumer EMER-1000",
+        "guia": "1499881",
+        "cantidad_pallet": 24.0,
+        "proveedor": "LIOI",
+        "obra": "Mz9",
+        "fecha_registro": "23/12/2026 16:10"
+      }
+    ],
+    "pallet": "Bulto 118",
+    "ubicacion": "9A2",
+    "foto": "BULTO 118.jpeg",
+    "descripcion": "Señalética de salida Daumer EMER-1000",
+    "guia": "1499881",
+    "cantidad_pallet": 24.0,
+    "proveedor": "LIOI",
+    "obra": "Mz9",
+    "fecha_registro": "23/12/2026 16:10"
   }
 }
