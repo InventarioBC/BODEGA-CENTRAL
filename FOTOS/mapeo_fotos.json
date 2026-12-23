@@ -3082,7 +3082,7 @@
       {
         "pallet": "Bulto 129",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 129.jpeg",
+        "foto": "FOTOS/BULTO 129.jpeg",
         "descripcion": "CABLE SUPERFLEX 4 AWG",
         "guia": "293605",
         "cantidad_pallet": 125.0,
@@ -3100,5 +3100,29 @@
     "proveedor": "Elfle",
     "obra": "Mz-8",
     "fecha_registro": "23/12/2026 16:17"
+  },
+  "1UA0297": {
+    "pallets": [
+      {
+        "pallet": "Bulto 107",
+        "ubicacion": "Bod grande",
+        "foto": "BULTO 107.jpeg",
+        "descripcion": "CABLE RVK 3 X 1,5 MM 0,6/1KV",
+        "guia": "613047",
+        "cantidad_pallet": 500.0,
+        "proveedor": "vitel",
+        "obra": "Gardenias",
+        "fecha_registro": "23/12/2026 16:18"
+      }
+    ],
+    "pallet": "Bulto 107",
+    "ubicacion": "Bod grande",
+    "foto": "BULTO 107.jpeg",
+    "descripcion": "CABLE RVK 3 X 1,5 MM 0,6/1KV",
+    "guia": "613047",
+    "cantidad_pallet": 500.0,
+    "proveedor": "vitel",
+    "obra": "Gardenias",
+    "fecha_registro": "23/12/2026 16:18"
   }
 }
