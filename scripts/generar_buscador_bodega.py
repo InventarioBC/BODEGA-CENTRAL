@@ -1599,6 +1599,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     </button>
                     <button class="filter-btn st-btn" data-st="con_foto" onclick="setStockFilter('con_foto', this)">📷 Con Fotos</button>
                     <button class="filter-btn st-btn" data-st="sin_foto" onclick="setStockFilter('sin_foto', this)">🚫 Sin Fotos</button>
+                    <button class="filter-btn st-btn" data-st="cuadrado" onclick="setStockFilter('cuadrado', this)" title="Cantidad en fotos igual al 100% del stock disponible">✅ Total Completo</button>
+                    <button class="filter-btn st-btn" data-st="falta_foto" onclick="setStockFilter('falta_foto', this)" title="Cantidad en fotos menor al stock disponible">⏳ Falta por Subir</button>
+                    <button class="filter-btn st-btn" data-st="excede_stock" onclick="setStockFilter('excede_stock', this)" title="Cantidad en fotos mayor al stock en inventario">⚠️ Hay de Más</button>
                     <button class="filter-btn st-btn" data-st="bajo" onclick="setStockFilter('bajo', this)">⚠️ Stock Bajo</button>
                 </div>
             </div>
@@ -1621,14 +1624,15 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 <table class="table table-hover table-bordered align-middle mb-0">
                     <thead>
                         <tr class="text-center">
-                            <th style="width: 118px; background-color:#5E778E !important;">Código</th>
+                            <th style="width: 112px; background-color:#5E778E !important;">Código</th>
                             <th style="background-color:#5E778E !important;">Descripción y Tipo de Artículo</th>
-                            <th style="width: 72px; background-color:#5E778E !important;">Und.</th>
-                            <th style="width: 98px; background-color:#4E7693 !important;">Bod. 56</th>
-                            <th style="width: 98px; background-color:#488574 !important;">Bod. 121</th>
-                            <th style="width: 110px; background-color:#3C7F5F !important;">Disponible</th>
-                            <th style="width: 300px; background-color:#5E677B !important;">📄 Guías y Traspasos (Últ. 2 Años)</th>
-                            <th style="width: 160px; background-color:#586370 !important;">📷 Pallets / Fotos</th>
+                            <th style="width: 64px; background-color:#5E778E !important;">Und.</th>
+                            <th style="width: 86px; background-color:#4E7693 !important;">Bod. 56</th>
+                            <th style="width: 86px; background-color:#488574 !important;">Bod. 121</th>
+                            <th style="width: 100px; background-color:#3C7F5F !important;">Disponible</th>
+                            <th style="width: 260px; background-color:#5E677B !important;">📄 Guías y Traspasos (Últ. 2 Años)</th>
+                            <th style="width: 145px; background-color:#586370 !important;">📷 Pallets / Fotos</th>
+                            <th style="width: 170px; background-color:#4A5D6E !important;">📊 Fotos vs Stock</th>
                         </tr>
                     </thead>
                     <tbody id="desktopTableBody"></tbody>
@@ -2636,6 +2640,12 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         if (!hasPic) return false;
                     }} else if (stFilter === 'sin_foto') {{
                         if (hasPic) return false;
+                    }} else if (stFilter === 'cuadrado') {{
+                        if (getPhotoStockComparison(it).status !== 'cuadrado') return false;
+                    }} else if (stFilter === 'falta_foto') {{
+                        if (getPhotoStockComparison(it).status !== 'falta_foto') return false;
+                    }} else if (stFilter === 'excede_stock') {{
+                        if (getPhotoStockComparison(it).status !== 'excede_stock') return false;
                     }} else if (stFilter === 'listo_envio') {{
                         if (!isReadyToShip(it)) return false;
                     }} else if (stFilter === 'bajo') {{
@@ -2832,6 +2842,145 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 }});
             }});
             return map;
+        }}
+
+        function getPhotoStockComparison(it) {{
+            const photos = (it.photos && it.photos.length) ? it.photos : (it.photo && it.photo.pallet ? [it.photo] : []);
+            let photoQty = 0;
+            let photoCount = 0;
+            let noPhotoQty = 0;
+            let noPhotoCount = 0;
+
+            photos.forEach(ph => {{
+                if (!ph) return;
+                const q = Number(ph.cant || 0);
+                if (ph.file) {{
+                    photoQty += q;
+                    photoCount++;
+                }} else {{
+                    noPhotoQty += q;
+                    noPhotoCount++;
+                }}
+            }});
+
+            photoQty = Math.round(photoQty * 100) / 100;
+            noPhotoQty = Math.round(noPhotoQty * 100) / 100;
+            const stock = Math.round(Number(it.sd || 0) * 100) / 100;
+            const diff = Math.round((photoQty - stock) * 100) / 100;
+            const pct = stock > 0 ? Math.min(100, Math.round((photoQty / stock) * 100)) : 0;
+
+            let status = 'sin_fotos';
+            let statusLabel = 'Sin fotos';
+            if (photoCount > 0) {{
+                if (Math.abs(diff) < 0.01) {{
+                    status = 'cuadrado';
+                    statusLabel = 'Total completo';
+                }} else if (diff < 0) {{
+                    status = 'falta_foto';
+                    statusLabel = 'Parcial / Falta subir';
+                }} else {{
+                    status = 'excede_stock';
+                    statusLabel = 'Excede stock (de mas)';
+                }}
+            }}
+
+            return {{
+                photoQty,
+                photoCount,
+                noPhotoQty,
+                noPhotoCount,
+                stock,
+                diff,
+                pct,
+                status,
+                statusLabel
+            }};
+        }}
+
+        function renderPhotoVsStockCell(it) {{
+            const cmp = getPhotoStockComparison(it);
+            const u = it.u || 'UN';
+            const extraNoPhoto = cmp.noPhotoCount > 0
+                ? `<div class="text-muted mt-1" style="font-size:0.68rem;">(${{cmp.noPhotoCount}} bulto sin foto: ${{fmtNum(cmp.noPhotoQty)}} ${{u}})</div>`
+                : '';
+
+            if (cmp.status === 'sin_fotos') {{
+                return `
+                    <div class="text-center">
+                        <span class="badge bg-light text-secondary border" style="font-size:0.72rem;">🚫 Sin fotos</span>
+                        <div class="small text-muted mt-1" style="font-size:0.73rem;">Falta todo: <strong>${{fmtNum(cmp.stock)}} ${{u}}</strong></div>
+                        ${{extraNoPhoto}}
+                    </div>`;
+            }}
+
+            if (cmp.status === 'cuadrado') {{
+                return `
+                    <div class="text-center">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size:0.72rem;">✅ Total completo</span>
+                        <div class="fw-bold text-success mt-1" style="font-size:0.82rem;">${{fmtNum(cmp.photoQty)}} / ${{fmtNum(cmp.stock)}} ${{u}}</div>
+                        <div class="text-muted" style="font-size:0.7rem;">100% en ${{cmp.photoCount}} foto(s)</div>
+                        ${{extraNoPhoto}}
+                    </div>`;
+            }}
+
+            if (cmp.status === 'falta_foto') {{
+                const missing = Math.abs(cmp.diff);
+                return `
+                    <div class="text-center">
+                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size:0.72rem;">⏳ Parcial (${{cmp.pct}}%)</span>
+                        <div class="fw-semibold text-dark mt-1" style="font-size:0.8rem;">${{fmtNum(cmp.photoQty)}} / ${{fmtNum(cmp.stock)}} ${{u}}</div>
+                        <div class="progress my-1" style="height:5px; background:#EDF2F7;">
+                            <div class="progress-bar bg-warning" style="width:${{cmp.pct}}%;"></div>
+                        </div>
+                        <div class="fw-bold" style="color:#B86B14; font-size:0.73rem;">Faltan ${{fmtNum(missing)}} ${{u}}</div>
+                        ${{extraNoPhoto}}
+                    </div>`;
+            }}
+
+            // excede_stock
+            const excess = cmp.diff;
+            return `
+                <div class="text-center">
+                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle" style="font-size:0.72rem;">⚠️ Hay de más</span>
+                    <div class="fw-semibold text-dark mt-1" style="font-size:0.8rem;">${{fmtNum(cmp.photoQty)}} / ${{fmtNum(cmp.stock)}} ${{u}}</div>
+                    <div class="fw-bold text-danger mt-1" style="font-size:0.74rem;">+${{fmtNum(excess)}} ${{u}} no en inv.</div>
+                    ${{extraNoPhoto}}
+                </div>`;
+        }}
+
+        function renderPhotoVsStockMobileBox(it) {{
+            const cmp = getPhotoStockComparison(it);
+            const u = it.u || 'UN';
+            if (cmp.status === 'sin_fotos' && cmp.noPhotoCount === 0) {{
+                return `
+                    <div class="border-top pt-2 mb-2 d-flex justify-content-between align-items-center">
+                        <small class="text-muted fw-bold">📊 Fotos vs Stock:</small>
+                        <span class="badge bg-light text-secondary border">Sin fotos · Faltan ${{fmtNum(cmp.stock)}} ${{u}}</span>
+                    </div>`;
+            }}
+            let badgeHtml = '';
+            let detailHtml = '';
+            if (cmp.status === 'sin_fotos') {{
+                badgeHtml = '<span class="badge bg-light text-secondary border">Sin fotos</span>';
+                detailHtml = `<small class="text-muted">Falta fotografiar ${{fmtNum(cmp.stock)}} ${{u}} (${{cmp.noPhotoCount}} bulto sin foto)</small>`;
+            }} else if (cmp.status === 'cuadrado') {{
+                badgeHtml = '<span class="badge bg-success-subtle text-success border border-success-subtle">✅ Total completo</span>';
+                detailHtml = `<small class="text-success fw-bold">Subido: ${{fmtNum(cmp.photoQty)}} / ${{fmtNum(cmp.stock)}} ${{u}} (100%)</small>`;
+            }} else if (cmp.status === 'falta_foto') {{
+                badgeHtml = `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">⏳ Parcial (${{cmp.pct}}%)</span>`;
+                detailHtml = `<small style="color:#B86B14;" class="fw-bold">Fotos: ${{fmtNum(cmp.photoQty)}} / ${{fmtNum(cmp.stock)}} ${{u}} · Faltan ${{fmtNum(Math.abs(cmp.diff))}} ${{u}}</small>`;
+            }} else {{
+                badgeHtml = '<span class="badge bg-danger-subtle text-danger border border-danger-subtle">⚠️ Hay de más</span>';
+                detailHtml = `<small class="text-danger fw-bold">Fotos: ${{fmtNum(cmp.photoQty)}} / ${{fmtNum(cmp.stock)}} ${{u}} · +${{fmtNum(cmp.diff)}} ${{u}} no en inv.</small>`;
+            }}
+            return `
+                <div class="border-top pt-2 mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <small class="text-muted fw-bold">📊 Fotos vs Stock Disponible:</small>
+                        ${{badgeHtml}}
+                    </div>
+                    <div>${{detailHtml}}</div>
+                </div>`;
         }}
 
         function renderPhotoCell(it) {{
@@ -3164,6 +3313,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                 const guidesHtml = renderGuidesPreview(it);
                 const photoCellHtml = renderPhotoCell(it);
+                const photoVsStockCellHtml = renderPhotoVsStockCell(it);
+                const photoVsStockMobileHtml = renderPhotoVsStockMobileBox(it);
 
                 const isReady = isReadyToShip(it);
                 const rowClass = isReady ? 'table-success-subtle' : '';
@@ -3186,6 +3337,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         <td class="text-end"><span class="${{dispCls}}">${{fmtNum(dispVal)}}</span></td>
                         <td>${{guidesHtml}}</td>
                         <td class="text-center">${{photoCellHtml}}</td>
+                        <td>${{photoVsStockCellHtml}}</td>
                     </tr>`;
 
                 const cardCls = (isLow ? 'is-low ' : '') + (isReady ? 'border-success border-2 shadow-sm' : '');
@@ -3279,6 +3431,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                 <span class="${{dispCls}}">${{fmtNum(dispVal)}}</span>
                             </div>
                         </div>
+                        ${{photoVsStockMobileHtml}}
                         <div class="border-top pt-2">
                             <small class="text-muted fw-bold d-block mb-1">Guías y Traspasos:</small>
                             ${{guidesHtml}}
@@ -3288,7 +3441,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }});
 
             if (bultoBannerHtml && displayedCount === 0) {{
-                desktopBody.insertAdjacentHTML('beforeend', `<tr><td colspan="8">${{bultoBannerHtml}}</td></tr>`);
+                desktopBody.insertAdjacentHTML('beforeend', `<tr><td colspan="9">${{bultoBannerHtml}}</td></tr>`);
                 mobileBody.insertAdjacentHTML('beforeend', bultoBannerHtml);
             }}
 
@@ -3315,13 +3468,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function exportFilteredCsv() {{
-            const headers = ['Codigo', 'Descripcion', 'Tipo_Articulo', 'Unidad', 'Stock_56', 'Stock_121', 'Stock_Disponible', 'Ubicacion_Pallet', 'Total_Ingresado_2A', 'Documentos_Ingreso'];
+            const headers = ['Codigo', 'Descripcion', 'Tipo_Articulo', 'Unidad', 'Stock_56', 'Stock_121', 'Stock_Disponible', 'Cant_En_Fotos', 'Diferencia_Fotos_vs_Stock', 'Estado_Fotos_vs_Stock', 'Ubicacion_Pallet', 'Total_Ingresado_2A', 'Documentos_Ingreso'];
             const lines = [headers.join(';')];
             currentMatches.forEach(it => {{
+                const cmp = getPhotoStockComparison(it);
                 const safeDesc = '"' + (it.d || '').replace(/"/g, '""') + '"';
                 const palletTxt = '"' + (it.pallet_lbl || '').replace(/"/g, '""') + '"';
                 const guiasTxt = '"' + (getFilteredGuides(it).map(r => `${{r.t || 'Guia'}} ${{r.g}}: ${{r.q}} (${{r.f}} Bod.${{r.b}})`).join(' | ')).replace(/"/g, '""') + '"';
-                lines.push([it.c, safeDesc, it.cat, it.u, it.d56, it.d121, it.sd, palletTxt, it.tot_rec || 0, guiasTxt].join(';'));
+                lines.push([it.c, safeDesc, it.cat, it.u, it.d56, it.d121, it.sd, cmp.photoQty, cmp.diff, cmp.statusLabel, palletTxt, it.tot_rec || 0, guiasTxt].join(';'));
             }});
             const blob = new Blob(["\\uFEFF" + lines.join('\\r\\n')], {{ type: 'text/csv;charset=utf-8;' }});
             const url = URL.createObjectURL(blob);
