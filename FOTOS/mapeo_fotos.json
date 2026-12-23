@@ -1000,7 +1000,7 @@
       {
         "pallet": "Bulto 6",
         "ubicacion": "Rack 5B6",
-        "foto": "BULTO 6.jpeg",
+        "foto": "FOTOS/BULTO 6.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28638",
         "cantidad_pallet": 1800.0,
@@ -1011,7 +1011,7 @@
       {
         "pallet": "Bulto 8",
         "ubicacion": "Rack 5B5",
-        "foto": "BULTO 8.jpeg",
+        "foto": "FOTOS/BULTO 8.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28387",
         "cantidad_pallet": 1800.0,
@@ -1022,7 +1022,7 @@
       {
         "pallet": "Bulto69",
         "ubicacion": "Rack 4A2",
-        "foto": "BULTO69.jpeg",
+        "foto": "FOTOS/BULTO69.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "26868",
         "cantidad_pallet": 1800.0,
@@ -1940,5 +1940,29 @@
     "proveedor": "ELFLE",
     "obra": "",
     "fecha_registro": "22/12/2026 16:00"
+  },
+  "1UB2035": {
+    "pallets": [
+      {
+        "pallet": "Bulto71",
+        "ubicacion": "Rack 4A6",
+        "foto": "BULTO71.jpeg",
+        "descripcion": "FAROL ORNAMENTAL LED 60W IP65",
+        "guia": "N/A",
+        "cantidad_pallet": 1.0,
+        "proveedor": "ACTING CHILE LTDA.",
+        "obra": "Samkaña",
+        "fecha_registro": "23/12/2026 11:33"
+      }
+    ],
+    "pallet": "Bulto71",
+    "ubicacion": "Rack 4A6",
+    "foto": "BULTO71.jpeg",
+    "descripcion": "FAROL ORNAMENTAL LED 60W IP65",
+    "guia": "N/A",
+    "cantidad_pallet": 1.0,
+    "proveedor": "ACTING CHILE LTDA.",
+    "obra": "Samkaña",
+    "fecha_registro": "23/12/2026 11:33"
   }
 }
