@@ -1297,7 +1297,7 @@
       {
         "pallet": "Bulto 6",
         "ubicacion": "Rack 5B6",
-        "foto": "FOTOS/BULTO 6.jpeg",
+        "foto": "BULTO 6.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28638",
         "cantidad_pallet": 1800.0,
@@ -1308,7 +1308,7 @@
       {
         "pallet": "Bulto 8",
         "ubicacion": "Rack 5B5",
-        "foto": "FOTOS/BULTO 8.jpeg",
+        "foto": "BULTO 8.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28387",
         "cantidad_pallet": 1800.0,
@@ -1319,7 +1319,7 @@
       {
         "pallet": "Bulto69",
         "ubicacion": "Rack 4A2",
-        "foto": "FOTOS/BULTO69.jpeg",
+        "foto": "BULTO69.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "26868",
         "cantidad_pallet": 1800.0,
@@ -1330,24 +1330,35 @@
       {
         "pallet": "Bulto 99",
         "ubicacion": "Rack 1C1",
-        "foto": "FOTOS/BULTO 99.jpeg",
+        "foto": "BULTO 99.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "Desconocida",
         "cantidad_pallet": 2100.0,
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
         "fecha_registro": "23/12/2026 13:35"
+      },
+      {
+        "pallet": "Bulto 128",
+        "ubicacion": "Rack 9B1",
+        "foto": "BULTO 128.jpeg",
+        "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
+        "guia": "26583",
+        "cantidad_pallet": 1500.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 16:13"
       }
     ],
-    "pallet": "Bulto 99",
-    "ubicacion": "Rack 1C1",
-    "foto": "BULTO 99.jpeg",
+    "pallet": "Bulto 128",
+    "ubicacion": "Rack 9B1",
+    "foto": "BULTO 128.jpeg",
     "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
-    "guia": "Desconocida",
-    "cantidad_pallet": 2100.0,
+    "guia": "26583",
+    "cantidad_pallet": 1500.0,
     "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "23/12/2026 13:35"
+    "fecha_registro": "23/12/2026 16:13"
   },
   "1UA0335": {
     "pallets": [
@@ -2918,7 +2929,7 @@
       {
         "pallet": "Bulto 127",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 127.jpeg",
+        "foto": "FOTOS/BULTO 127.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
         "guia": "293605",
         "cantidad_pallet": 30.0,
