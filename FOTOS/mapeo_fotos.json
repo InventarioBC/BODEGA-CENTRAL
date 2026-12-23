@@ -3122,7 +3122,7 @@
       {
         "pallet": "Bulto 105",
         "ubicacion": "Bod grande",
-        "foto": "FOTOS/BULTO 105.jpeg",
+        "foto": "BULTO 105.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
         "guia": "293604",
         "cantidad_pallet": 466.0,
@@ -3133,24 +3133,35 @@
       {
         "pallet": "Bulto 125",
         "ubicacion": "Bod grande",
-        "foto": "FOTOS/BULTO 125.jpeg",
+        "foto": "BULTO 125.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
         "guia": "293605",
         "cantidad_pallet": 325.0,
         "proveedor": "ELFLE",
         "obra": "MZ 8",
         "fecha_registro": "23/12/2026 16:23"
+      },
+      {
+        "pallet": "Bulto 126",
+        "ubicacion": "Bod grande",
+        "foto": "BULTO 126.jpeg",
+        "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
+        "guia": "293604",
+        "cantidad_pallet": 567.0,
+        "proveedor": "ELFLE",
+        "obra": "MZ 9",
+        "fecha_registro": "23/12/2026 16:24"
       }
     ],
-    "pallet": "Bulto 125",
+    "pallet": "Bulto 126",
     "ubicacion": "Bod grande",
-    "foto": "BULTO 125.jpeg",
+    "foto": "BULTO 126.jpeg",
     "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
-    "guia": "293605",
-    "cantidad_pallet": 325.0,
+    "guia": "293604",
+    "cantidad_pallet": 567.0,
     "proveedor": "ELFLE",
-    "obra": "MZ 8",
-    "fecha_registro": "23/12/2026 16:23"
+    "obra": "MZ 9",
+    "fecha_registro": "23/12/2026 16:24"
   },
   "1UA0437": {
     "pallets": [
@@ -3240,7 +3251,7 @@
       {
         "pallet": "Bulto 130",
         "ubicacion": "Bod.grande",
-        "foto": "BULTO 130.jpeg",
+        "foto": "FOTOS/BULTO 130.jpeg",
         "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
         "guia": "293605",
         "cantidad_pallet": 50.0,
@@ -3251,7 +3262,7 @@
       {
         "pallet": "Bulto 132",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 132.jpeg",
+        "foto": "FOTOS/BULTO 132.jpeg",
         "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
         "guia": "293604",
         "cantidad_pallet": 75.0,
