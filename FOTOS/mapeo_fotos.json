@@ -1603,7 +1603,7 @@
       {
         "pallet": "Bulto 28",
         "ubicacion": "Rack 6C1",
-        "foto": "FOTOS/BULTO 28.jpeg",
+        "foto": "BULTO 28.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26860",
         "cantidad_pallet": 90.0,
@@ -1614,7 +1614,7 @@
       {
         "pallet": "Bulto 45",
         "ubicacion": "Rack 3A11",
-        "foto": "FOTOS/BULTO 45.jpeg",
+        "foto": "BULTO 45.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26863",
         "cantidad_pallet": 90.0,
@@ -1625,24 +1625,35 @@
       {
         "pallet": "Bulto 81",
         "ubicacion": "Rack 4B3",
-        "foto": "FOTOS/BULTO 81.jpeg",
+        "foto": "BULTO 81.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26864",
         "cantidad_pallet": 28.0,
         "proveedor": "Depto Electrico",
         "obra": "Amapola",
         "fecha_registro": "23/12/2026 12:33"
+      },
+      {
+        "pallet": "Bulto 98",
+        "ubicacion": "Rack 2C5",
+        "foto": "BULTO 98.jpeg",
+        "descripcion": "KIT Artefactos interior N°288 Amapolas",
+        "guia": "26758",
+        "cantidad_pallet": 30.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Amapola",
+        "fecha_registro": "23/12/2026 13:31"
       }
     ],
-    "pallet": "Bulto 81",
-    "ubicacion": "Rack 4B3",
-    "foto": "BULTO 81.jpeg",
+    "pallet": "Bulto 98",
+    "ubicacion": "Rack 2C5",
+    "foto": "BULTO 98.jpeg",
     "descripcion": "KIT Artefactos interior N°288 Amapolas",
-    "guia": "26864",
-    "cantidad_pallet": 28.0,
+    "guia": "26758",
+    "cantidad_pallet": 30.0,
     "proveedor": "Depto Electrico",
     "obra": "Amapola",
-    "fecha_registro": "23/12/2026 12:33"
+    "fecha_registro": "23/12/2026 13:31"
   },
   "1UCD0001": {
     "pallets": [
@@ -2387,7 +2398,7 @@
       {
         "pallet": "Bulto 94",
         "ubicacion": "Rack 2C10",
-        "foto": "BULTO 94.jpeg",
+        "foto": "FOTOS/BULTO 94.jpeg",
         "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
         "guia": "196032",
         "cantidad_pallet": 39.0,
@@ -2398,7 +2409,7 @@
       {
         "pallet": "Bulto 96",
         "ubicacion": "Rack 2C7",
-        "foto": "BULTO 96.jpeg",
+        "foto": "FOTOS/BULTO 96.jpeg",
         "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
         "guia": "7535",
         "cantidad_pallet": 36.0,
@@ -2409,7 +2420,7 @@
       {
         "pallet": "Bulto 97",
         "ubicacion": "Rack 2C6",
-        "foto": "BULTO 97.jpeg",
+        "foto": "FOTOS/BULTO 97.jpeg",
         "descripcion": "GABINETE MONOBLOCK 500 x 400 x 200 Ref. 7535-RIT",
         "guia": "Desconocido",
         "cantidad_pallet": 40.0,
