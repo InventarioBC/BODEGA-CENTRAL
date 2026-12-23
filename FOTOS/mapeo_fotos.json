@@ -1055,22 +1055,11 @@
         "proveedor": "CBM",
         "obra": "",
         "fecha_registro": "22/12/2026 16:41"
-      },
-      {
-        "pallet": "Bulto 68",
-        "ubicacion": "Rack 8B2",
-        "foto": "FOTOS/BULTO 68.jpeg",
-        "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
-        "guia": "N/A",
-        "cantidad_pallet": 38.0,
-        "proveedor": "Dpto eléctrico",
-        "obra": "",
-        "fecha_registro": "22/12/2026 16:48"
       }
     ],
-    "pallet": "Bulto 68",
-    "ubicacion": "Rack 8B2",
-    "foto": "FOTOS/BULTO 68.jpeg",
+    "pallet": "Bulto 78",
+    "ubicacion": "Por definir",
+    "foto": "FOTOS/BULTO 78.jpeg",
     "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( ROJO ) ( rollo de 100 metros )",
     "guia": "N/A",
     "cantidad_pallet": 38.0,
@@ -1083,7 +1072,7 @@
       {
         "pallet": "Bulto 7",
         "ubicacion": "Rack 5A5",
-        "foto": "BULTO 7.jpeg",
+        "foto": "FOTOS/BULTO 7.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2698132",
         "cantidad_pallet": 50.0,
@@ -1094,7 +1083,7 @@
       {
         "pallet": "Bulto 21",
         "ubicacion": "Rack 5B1",
-        "foto": "BULTO 21.jpeg",
+        "foto": "FOTOS/BULTO 21.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "2701615 / 2701617",
         "cantidad_pallet": 60.0,
@@ -1105,7 +1094,7 @@
       {
         "pallet": "Bulto 78",
         "ubicacion": "Por definir",
-        "foto": "BULTO 78.jpeg",
+        "foto": "FOTOS/BULTO 78.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "78",
         "cantidad_pallet": 62.0,
@@ -1116,7 +1105,7 @@
       {
         "pallet": "Bulto 78",
         "ubicacion": "Rack 8B2",
-        "foto": "BULTO 68.jpeg",
+        "foto": "FOTOS/BULTO 68.jpeg",
         "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
         "guia": "N/A",
         "cantidad_pallet": 62.0,
@@ -1128,7 +1117,7 @@
     ],
     "pallet": "Bulto 78",
     "ubicacion": "Rack 8B2",
-    "foto": "BULTO 68.jpeg",
+    "foto": "FOTOS/BULTO 68.jpeg",
     "descripcion": "CABLE H07Z1-K 2.5MM2 70°C 750V ( VERDE ) ( rollo de 100 metros )",
     "guia": "N/A",
     "cantidad_pallet": 62.0,
