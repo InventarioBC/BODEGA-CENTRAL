@@ -2223,24 +2223,35 @@
       {
         "pallet": "Bulto76",
         "ubicacion": "Rack 4B1",
-        "foto": "FOTOS/BULTO76.jpeg",
+        "foto": "BULTO76.jpeg",
         "descripcion": "Curva 90º PVC 25 mm de 15 cm x 45 cm",
         "guia": "26871",
         "cantidad_pallet": 375.0,
         "proveedor": "Depto. Eléctrico",
         "obra": "Por definir",
         "fecha_registro": "23/12/2026 12:18"
+      },
+      {
+        "pallet": "Bulto 93",
+        "ubicacion": "Rack 2A2",
+        "foto": "BULTO 93.jpeg",
+        "descripcion": "Curva 90º PVC 25 mm de 15 cm x 45 cm",
+        "guia": "25865",
+        "cantidad_pallet": 900.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 13:12"
       }
     ],
-    "pallet": "Bulto76",
-    "ubicacion": "Rack 4B1",
-    "foto": "BULTO76.jpeg",
+    "pallet": "Bulto 93",
+    "ubicacion": "Rack 2A2",
+    "foto": "BULTO 93.jpeg",
     "descripcion": "Curva 90º PVC 25 mm de 15 cm x 45 cm",
-    "guia": "26871",
-    "cantidad_pallet": 375.0,
-    "proveedor": "Depto. Eléctrico",
+    "guia": "25865",
+    "cantidad_pallet": 900.0,
+    "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "23/12/2026 12:18"
+    "fecha_registro": "23/12/2026 13:12"
   },
   "1UA0270": {
     "pallets": [
@@ -2341,7 +2352,7 @@
       {
         "pallet": "Bulto 92",
         "ubicacion": "Rack 2A3",
-        "foto": "BULTO 92.jpeg",
+        "foto": "FOTOS/BULTO 92.jpeg",
         "descripcion": "CTRT-6TPG - TAPA CON PUERTAS VERT. 600 x 500 x 80 GyL",
         "guia": "200955",
         "cantidad_pallet": 72.0,
