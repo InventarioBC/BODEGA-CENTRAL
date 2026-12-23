@@ -3139,7 +3139,7 @@
       {
         "pallet": "Bulto 107",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 107.jpeg",
+        "foto": "FOTOS/BULTO 107.jpeg",
         "descripcion": "CABLE RVK 3 X 1,5 MM 0,6/1KV",
         "guia": "613047",
         "cantidad_pallet": 500.0,
@@ -3150,7 +3150,7 @@
       {
         "pallet": "Bulto 123",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 123.jpeg",
+        "foto": "FOTOS/BULTO 123.jpeg",
         "descripcion": "CABLE RVK 3 X 1,5 MM 0,6/1KV",
         "guia": "613052",
         "cantidad_pallet": 500.0,
@@ -3168,5 +3168,29 @@
     "proveedor": "VITEL",
     "obra": "tamarugal",
     "fecha_registro": "23/12/2026 16:18"
+  },
+  "1UA0396": {
+    "pallets": [
+      {
+        "pallet": "Bulto 130",
+        "ubicacion": "Bod.grande",
+        "foto": "BULTO 130.jpeg",
+        "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
+        "guia": "293605",
+        "cantidad_pallet": 50.0,
+        "proveedor": "Elfle",
+        "obra": "Mz-8",
+        "fecha_registro": "23/12/2026 16:19"
+      }
+    ],
+    "pallet": "Bulto 130",
+    "ubicacion": "Bod.grande",
+    "foto": "BULTO 130.jpeg",
+    "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
+    "guia": "293605",
+    "cantidad_pallet": 50.0,
+    "proveedor": "Elfle",
+    "obra": "Mz-8",
+    "fecha_registro": "23/12/2026 16:19"
   }
 }
