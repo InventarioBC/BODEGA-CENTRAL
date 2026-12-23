@@ -3122,7 +3122,7 @@
       {
         "pallet": "Bulto 105",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 105.jpeg",
+        "foto": "FOTOS/BULTO 105.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
         "guia": "293604",
         "cantidad_pallet": 466.0,
@@ -3133,7 +3133,7 @@
       {
         "pallet": "Bulto 125",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 125.jpeg",
+        "foto": "FOTOS/BULTO 125.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 35mm² x Metro",
         "guia": "293605",
         "cantidad_pallet": 325.0,
@@ -3240,23 +3240,34 @@
       {
         "pallet": "Bulto 130",
         "ubicacion": "Bod.grande",
-        "foto": "FOTOS/BULTO 130.jpeg",
+        "foto": "BULTO 130.jpeg",
         "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
         "guia": "293605",
         "cantidad_pallet": 50.0,
         "proveedor": "Elfle",
         "obra": "Mz-8",
         "fecha_registro": "23/12/2026 16:19"
+      },
+      {
+        "pallet": "Bulto 132",
+        "ubicacion": "Bod. Grande",
+        "foto": "BULTO 132.jpeg",
+        "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
+        "guia": "293604",
+        "cantidad_pallet": 75.0,
+        "proveedor": "Elfle",
+        "obra": "Mz-9",
+        "fecha_registro": "23/12/2026 16:23"
       }
     ],
-    "pallet": "Bulto 130",
-    "ubicacion": "Bod.grande",
-    "foto": "BULTO 130.jpeg",
+    "pallet": "Bulto 132",
+    "ubicacion": "Bod. Grande",
+    "foto": "BULTO 132.jpeg",
     "descripcion": "Cordon RZ1-K 5 x 10 mm, Negro",
-    "guia": "293605",
-    "cantidad_pallet": 50.0,
+    "guia": "293604",
+    "cantidad_pallet": 75.0,
     "proveedor": "Elfle",
-    "obra": "Mz-8",
-    "fecha_registro": "23/12/2026 16:19"
+    "obra": "Mz-9",
+    "fecha_registro": "23/12/2026 16:23"
   }
 }
