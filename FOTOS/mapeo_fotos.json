@@ -2447,7 +2447,7 @@
       {
         "pallet": "Bulto 46",
         "ubicacion": "Rack 3C9",
-        "foto": "FOTOS/BULTO 46.jpeg",
+        "foto": "BULTO 46.jpeg",
         "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
         "guia": "",
         "cantidad_pallet": 73.0,
@@ -2458,24 +2458,35 @@
       {
         "pallet": "Bulto 95",
         "ubicacion": "Rack 2C9",
-        "foto": "FOTOS/BULTO 95.jpeg",
+        "foto": "BULTO 95.jpeg",
         "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
         "guia": "Desconocida",
         "cantidad_pallet": 72.0,
         "proveedor": "Saime",
         "obra": "Por definir",
         "fecha_registro": "23/12/2026 13:20"
+      },
+      {
+        "pallet": "Bulto 156",
+        "ubicacion": "Bod grande",
+        "foto": "BULTO 156.jpeg",
+        "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
+        "guia": "200927",
+        "cantidad_pallet": 72.0,
+        "proveedor": "SAIME",
+        "obra": "Amapola",
+        "fecha_registro": "23/12/2026 16:36"
       }
     ],
-    "pallet": "Bulto 95",
-    "ubicacion": "Rack 2C9",
-    "foto": "BULTO 95.jpeg",
+    "pallet": "Bulto 156",
+    "ubicacion": "Bod grande",
+    "foto": "BULTO 156.jpeg",
     "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
-    "guia": "Desconocida",
+    "guia": "200927",
     "cantidad_pallet": 72.0,
-    "proveedor": "Saime",
-    "obra": "Por definir",
-    "fecha_registro": "23/12/2026 13:20"
+    "proveedor": "SAIME",
+    "obra": "Amapola",
+    "fecha_registro": "23/12/2026 16:36"
   },
   "1UB0033": {
     "pallets": [
@@ -3269,7 +3280,7 @@
       {
         "pallet": "Bulto 129",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 129.jpeg",
+        "foto": "FOTOS/BULTO 129.jpeg",
         "descripcion": "CABLE SUPERFLEX 4 AWG",
         "guia": "293605",
         "cantidad_pallet": 125.0,
@@ -3280,7 +3291,7 @@
       {
         "pallet": "Bulto 133",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 133.jpeg",
+        "foto": "FOTOS/BULTO 133.jpeg",
         "descripcion": "CABLE SUPERFLEX 4 AWG",
         "guia": "293604",
         "cantidad_pallet": 175.0,
@@ -3292,7 +3303,7 @@
       {
         "pallet": "Bulto 137",
         "ubicacion": "Bod. Grande",
-        "foto": "BULTO 137.jpeg",
+        "foto": "FOTOS/BULTO 137.jpeg",
         "descripcion": "CABLE SUPERFLEX 4 AWG",
         "guia": "293604",
         "cantidad_pallet": 475.0,
