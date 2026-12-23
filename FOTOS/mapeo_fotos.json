@@ -3058,7 +3058,7 @@
       {
         "pallet": "Bulto 106",
         "ubicacion": "Bodega grande",
-        "foto": "BULTO 106.jpeg",
+        "foto": "FOTOS/BULTO 106.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 95mm² x Metro",
         "guia": "293604",
         "cantidad_pallet": 2000.0,
@@ -3076,5 +3076,29 @@
     "proveedor": "Elfle",
     "obra": "MZ 9",
     "fecha_registro": "23/12/2026 16:16"
+  },
+  "1UA0176": {
+    "pallets": [
+      {
+        "pallet": "Bulto 129",
+        "ubicacion": "Bod. Grande",
+        "foto": "BULTO 129.jpeg",
+        "descripcion": "CABLE SUPERFLEX 4 AWG",
+        "guia": "293605",
+        "cantidad_pallet": 125.0,
+        "proveedor": "Elfle",
+        "obra": "Mz-8",
+        "fecha_registro": "23/12/2026 16:17"
+      }
+    ],
+    "pallet": "Bulto 129",
+    "ubicacion": "Bod. Grande",
+    "foto": "BULTO 129.jpeg",
+    "descripcion": "CABLE SUPERFLEX 4 AWG",
+    "guia": "293605",
+    "cantidad_pallet": 125.0,
+    "proveedor": "Elfle",
+    "obra": "Mz-8",
+    "fecha_registro": "23/12/2026 16:17"
   }
 }
