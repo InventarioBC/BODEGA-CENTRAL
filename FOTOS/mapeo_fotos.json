@@ -3083,24 +3083,35 @@
       {
         "pallet": "Bulto 127",
         "ubicacion": "Bod. Grande",
-        "foto": "FOTOS/BULTO 127.jpeg",
+        "foto": "BULTO 127.jpeg",
         "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
         "guia": "293605",
         "cantidad_pallet": 30.0,
         "proveedor": "Elfle",
         "obra": "Mz-8",
         "fecha_registro": "23/12/2026 16:12"
+      },
+      {
+        "pallet": "Bulto 135",
+        "ubicacion": "Bod. Grande",
+        "foto": "BULTO 135.jpeg",
+        "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
+        "guia": "293604",
+        "cantidad_pallet": 30.0,
+        "proveedor": "Elfle",
+        "obra": "Mz-9",
+        "fecha_registro": "23/12/2026 16:33"
       }
     ],
-    "pallet": "Bulto 127",
+    "pallet": "Bulto 135",
     "ubicacion": "Bod. Grande",
-    "foto": "BULTO 127.jpeg",
+    "foto": "BULTO 135.jpeg",
     "descripcion": "Cable Libre De Halógeno RZ1-K Monopolar 25mm² x Metro",
-    "guia": "293605",
+    "guia": "293604",
     "cantidad_pallet": 30.0,
     "proveedor": "Elfle",
-    "obra": "Mz-8",
-    "fecha_registro": "23/12/2026 16:12"
+    "obra": "Mz-9",
+    "fecha_registro": "23/12/2026 16:33"
   },
   "1UB2176": {
     "pallets": [
@@ -3413,7 +3424,7 @@
       {
         "pallet": "Bulto 153",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 153.jpeg",
+        "foto": "FOTOS/BULTO 153.jpeg",
         "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
         "guia": "28631",
         "cantidad_pallet": 18.0,
