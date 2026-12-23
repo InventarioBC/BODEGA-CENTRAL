@@ -55,7 +55,7 @@ LAUNCHER_HTML_FILE = BASE_DIR / "Abrir_en_Celular.html"
 QR_CARD_FILE = BASE_DIR / "QR_Acceso_Celular.png"
 URL_TXT_FILE = BASE_DIR / "url_celular.txt"
 READY_TO_SHIP_FILE = FOTOS_DIR / "listos_para_enviar.json"
-ACCESS_CONFIG_FILE = SCRIPTS_DIR / "config_acceso.json"
+ACCESS_CONFIG_FILE = Path(r"C:\Bodega\config_acceso.json")
 DEFAULT_EDITOR_PIN = "2026"
 
 UPLOAD_LOCK = threading.Lock()
