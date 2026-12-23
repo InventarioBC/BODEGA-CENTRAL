@@ -2447,7 +2447,7 @@
       {
         "pallet": "Bulto 46",
         "ubicacion": "Rack 3C9",
-        "foto": "BULTO 46.jpeg",
+        "foto": "FOTOS/BULTO 46.jpeg",
         "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
         "guia": "",
         "cantidad_pallet": 73.0,
@@ -2458,7 +2458,7 @@
       {
         "pallet": "Bulto 95",
         "ubicacion": "Rack 2C9",
-        "foto": "BULTO 95.jpeg",
+        "foto": "FOTOS/BULTO 95.jpeg",
         "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
         "guia": "Desconocida",
         "cantidad_pallet": 72.0,
@@ -2469,7 +2469,7 @@
       {
         "pallet": "Bulto 156",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 156.jpeg",
+        "foto": "FOTOS/BULTO 156.jpeg",
         "descripcion": "CTRT-FC6G - FONDO CAJA 600x500x80 GyL",
         "guia": "200927",
         "cantidad_pallet": 72.0,
@@ -3509,5 +3509,29 @@
     "proveedor": "DEPTO. ELECTRICO",
     "obra": "Stock",
     "fecha_registro": "23/12/2026 16:35"
+  },
+  "1UCA0043": {
+    "pallets": [
+      {
+        "pallet": "Bulto 158",
+        "ubicacion": "Pido",
+        "foto": "BULTO 158.jpeg",
+        "descripcion": "Tablero Armado 1052-CTT-100",
+        "guia": "999",
+        "cantidad_pallet": 1.0,
+        "proveedor": "Kape SpA",
+        "obra": "Tamarugal",
+        "fecha_registro": "23/12/2026 16:39"
+      }
+    ],
+    "pallet": "Bulto 158",
+    "ubicacion": "Pido",
+    "foto": "BULTO 158.jpeg",
+    "descripcion": "Tablero Armado 1052-CTT-100",
+    "guia": "999",
+    "cantidad_pallet": 1.0,
+    "proveedor": "Kape SpA",
+    "obra": "Tamarugal",
+    "fecha_registro": "23/12/2026 16:39"
   }
 }
