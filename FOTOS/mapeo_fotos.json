@@ -1187,7 +1187,7 @@
       {
         "pallet": "Bulto 6",
         "ubicacion": "Rack 5B6",
-        "foto": "FOTOS/BULTO 6.jpeg",
+        "foto": "BULTO 6.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28638",
         "cantidad_pallet": 1800.0,
@@ -1198,7 +1198,7 @@
       {
         "pallet": "Bulto 8",
         "ubicacion": "Rack 5B5",
-        "foto": "FOTOS/BULTO 8.jpeg",
+        "foto": "BULTO 8.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "28387",
         "cantidad_pallet": 1800.0,
@@ -1209,24 +1209,35 @@
       {
         "pallet": "Bulto69",
         "ubicacion": "Rack 4A2",
-        "foto": "FOTOS/BULTO69.jpeg",
+        "foto": "BULTO69.jpeg",
         "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
         "guia": "26868",
         "cantidad_pallet": 1800.0,
         "proveedor": "DPTO. ELECTRICO",
         "obra": "Por definir",
         "fecha_registro": "23/12/2026 10:28"
+      },
+      {
+        "pallet": "Bulto 99",
+        "ubicacion": "Rack 1C1",
+        "foto": "BULTO 99.jpeg",
+        "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
+        "guia": "Desconocida",
+        "cantidad_pallet": 2100.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "23/12/2026 13:35"
       }
     ],
-    "pallet": "Bulto69",
-    "ubicacion": "Rack 4A2",
-    "foto": "BULTO69.jpeg",
+    "pallet": "Bulto 99",
+    "ubicacion": "Rack 1C1",
+    "foto": "BULTO 99.jpeg",
     "descripcion": "Curva 90º PVC 20 mm de 15 cm x 45 cm",
-    "guia": "26868",
-    "cantidad_pallet": 1800.0,
-    "proveedor": "DPTO. ELECTRICO",
+    "guia": "Desconocida",
+    "cantidad_pallet": 2100.0,
+    "proveedor": "Depto Electrico",
     "obra": "Por definir",
-    "fecha_registro": "23/12/2026 10:28"
+    "fecha_registro": "23/12/2026 13:35"
   },
   "1UA0335": {
     "pallets": [
@@ -1603,7 +1614,7 @@
       {
         "pallet": "Bulto 28",
         "ubicacion": "Rack 6C1",
-        "foto": "BULTO 28.jpeg",
+        "foto": "FOTOS/BULTO 28.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26860",
         "cantidad_pallet": 90.0,
@@ -1614,7 +1625,7 @@
       {
         "pallet": "Bulto 45",
         "ubicacion": "Rack 3A11",
-        "foto": "BULTO 45.jpeg",
+        "foto": "FOTOS/BULTO 45.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26863",
         "cantidad_pallet": 90.0,
@@ -1625,7 +1636,7 @@
       {
         "pallet": "Bulto 81",
         "ubicacion": "Rack 4B3",
-        "foto": "BULTO 81.jpeg",
+        "foto": "FOTOS/BULTO 81.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26864",
         "cantidad_pallet": 28.0,
@@ -1636,7 +1647,7 @@
       {
         "pallet": "Bulto 98",
         "ubicacion": "Rack 2C5",
-        "foto": "BULTO 98.jpeg",
+        "foto": "FOTOS/BULTO 98.jpeg",
         "descripcion": "KIT Artefactos interior N°288 Amapolas",
         "guia": "26758",
         "cantidad_pallet": 30.0,
