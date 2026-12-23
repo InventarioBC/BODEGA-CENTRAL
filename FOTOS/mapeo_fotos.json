@@ -1695,7 +1695,7 @@
       {
         "pallet": "Bulto 31",
         "ubicacion": "6A3",
-        "foto": "FOTOS/BULTO 31.jpeg",
+        "foto": "BULTO 31.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26088",
         "cantidad_pallet": 2000.0,
@@ -1706,7 +1706,7 @@
       {
         "pallet": "Bulto 32",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 32.jpeg",
+        "foto": "BULTO 32.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26065",
         "cantidad_pallet": 2000.0,
@@ -1717,7 +1717,7 @@
       {
         "pallet": "Bulto 33",
         "ubicacion": "Rack 33",
-        "foto": "FOTOS/BULTO 33.jpeg",
+        "foto": "BULTO 33.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26062",
         "cantidad_pallet": 2000.0,
@@ -1728,7 +1728,7 @@
       {
         "pallet": "Bulto 34",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 34.jpeg",
+        "foto": "BULTO 34.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "28859",
         "cantidad_pallet": 2300.0,
@@ -1739,7 +1739,7 @@
       {
         "pallet": "Bulto 35",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 35.jpeg",
+        "foto": "BULTO 35.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26973",
         "cantidad_pallet": 2000.0,
@@ -1750,7 +1750,7 @@
       {
         "pallet": "Bulto 36",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 36.jpeg",
+        "foto": "BULTO 36.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26960",
         "cantidad_pallet": 4000.0,
@@ -1761,7 +1761,7 @@
       {
         "pallet": "Bulto 37",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 37.jpeg",
+        "foto": "BULTO 37.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "25068",
         "cantidad_pallet": 2000.0,
@@ -1772,7 +1772,7 @@
       {
         "pallet": "Bulto 38",
         "ubicacion": "",
-        "foto": "FOTOS/BULTO 38.jpeg",
+        "foto": "BULTO 38.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26074",
         "cantidad_pallet": 2000.0,
@@ -1783,7 +1783,7 @@
       {
         "pallet": "Bulto 39",
         "ubicacion": "6A3",
-        "foto": "FOTOS/BULTO 39.jpeg",
+        "foto": "BULTO 39.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26070",
         "cantidad_pallet": 3000.0,
@@ -1794,7 +1794,7 @@
       {
         "pallet": "Bulto 40",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 40.jpeg",
+        "foto": "BULTO 40.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26061",
         "cantidad_pallet": 2000.0,
@@ -1805,24 +1805,35 @@
       {
         "pallet": "Bulto 41",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 41.jpeg",
+        "foto": "BULTO 41.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2\"",
         "guia": "26071",
         "cantidad_pallet": 1000.0,
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 15:21"
+      },
+      {
+        "pallet": "Bulto 42",
+        "ubicacion": "Rack 6A3",
+        "foto": "BULTO 42.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2\"",
+        "guia": "26074",
+        "cantidad_pallet": 2800.0,
+        "proveedor": "Depto Electrico",
+        "obra": "",
+        "fecha_registro": "23/12/2026 15:04"
       }
     ],
-    "pallet": "Bulto 41",
+    "pallet": "Bulto 42",
     "ubicacion": "Rack 6A3",
-    "foto": "BULTO 41.jpeg",
+    "foto": "BULTO 42.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2\"",
-    "guia": "26071",
-    "cantidad_pallet": 1000.0,
+    "guia": "26074",
+    "cantidad_pallet": 2800.0,
     "proveedor": "Depto Electrico",
-    "obra": "Por definir",
-    "fecha_registro": "22/12/2026 15:21"
+    "obra": "",
+    "fecha_registro": "23/12/2026 15:04"
   },
   "1XA0283": {
     "pallets": [
@@ -1919,7 +1930,7 @@
       {
         "pallet": "Bulto 31",
         "ubicacion": "6A3",
-        "foto": "FOTOS/BULTO 31.jpeg",
+        "foto": "BULTO 31.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26088",
         "cantidad_pallet": 1000.0,
@@ -1930,7 +1941,7 @@
       {
         "pallet": "Bulto 32",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 32.jpeg",
+        "foto": "BULTO 32.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26065",
         "cantidad_pallet": 1000.0,
@@ -1941,7 +1952,7 @@
       {
         "pallet": "Bulto 33",
         "ubicacion": "Rack 33",
-        "foto": "FOTOS/BULTO 33.jpeg",
+        "foto": "BULTO 33.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26062",
         "cantidad_pallet": 2000.0,
@@ -1952,7 +1963,7 @@
       {
         "pallet": "Bulto 34",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 34.jpeg",
+        "foto": "BULTO 34.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "28859",
         "cantidad_pallet": 3200.0,
@@ -1963,7 +1974,7 @@
       {
         "pallet": "Bulto 36",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 36.jpeg",
+        "foto": "BULTO 36.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26960",
         "cantidad_pallet": 1400.0,
@@ -1974,7 +1985,7 @@
       {
         "pallet": "Bulto 37",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 37.jpeg",
+        "foto": "BULTO 37.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "25068",
         "cantidad_pallet": 1400.0,
@@ -1985,7 +1996,7 @@
       {
         "pallet": "Bulto 38",
         "ubicacion": "",
-        "foto": "FOTOS/BULTO 38.jpeg",
+        "foto": "BULTO 38.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26074",
         "cantidad_pallet": 1800.0,
@@ -1996,7 +2007,7 @@
       {
         "pallet": "Bulto 39",
         "ubicacion": "6A3",
-        "foto": "FOTOS/BULTO 39.jpeg",
+        "foto": "BULTO 39.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26070",
         "cantidad_pallet": 3600.0,
@@ -2007,7 +2018,7 @@
       {
         "pallet": "Bulto 40",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 40.jpeg",
+        "foto": "BULTO 40.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26061",
         "cantidad_pallet": 2000.0,
@@ -2018,24 +2029,35 @@
       {
         "pallet": "Bulto 41",
         "ubicacion": "Rack 6A3",
-        "foto": "FOTOS/BULTO 41.jpeg",
+        "foto": "BULTO 41.jpeg",
         "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
         "guia": "26071",
         "cantidad_pallet": 3200.0,
         "proveedor": "Depto Electrico",
         "obra": "Por definir",
         "fecha_registro": "22/12/2026 15:21"
+      },
+      {
+        "pallet": "Bulto 42",
+        "ubicacion": "Rack 6A3",
+        "foto": "BULTO 42.jpeg",
+        "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
+        "guia": "26074",
+        "cantidad_pallet": 3200.0,
+        "proveedor": "Depto Electrico",
+        "obra": "",
+        "fecha_registro": "23/12/2026 15:04"
       }
     ],
-    "pallet": "Bulto 41",
+    "pallet": "Bulto 42",
     "ubicacion": "Rack 6A3",
-    "foto": "BULTO 41.jpeg",
+    "foto": "BULTO 42.jpeg",
     "descripcion": "Tornillo roscalata zincado 6 x 2 1/2\"",
-    "guia": "26071",
+    "guia": "26074",
     "cantidad_pallet": 3200.0,
     "proveedor": "Depto Electrico",
-    "obra": "Por definir",
-    "fecha_registro": "22/12/2026 15:21"
+    "obra": "",
+    "fecha_registro": "23/12/2026 15:04"
   },
   "1XA0292": {
     "pallets": [
@@ -2479,7 +2501,7 @@
       {
         "pallet": "Bulto 101",
         "ubicacion": "Rack 1A2",
-        "foto": "BULTO 101.jpeg",
+        "foto": "FOTOS/BULTO 101.jpeg",
         "descripcion": "Gabinete Metalico Monoblock 500 x 400 x 200 Ref. 7535",
         "guia": "202004",
         "cantidad_pallet": 30.0,
