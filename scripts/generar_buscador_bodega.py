@@ -5169,7 +5169,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             if (res.proveedor) {{
                 document.getElementById('camProv').value = res.proveedor;
             }}
-            if (res.pallet) {{
+            if (res.pallet && !isProvisionalPallet && !isProvisionalPalletValue(res.pallet)) {{
                 document.getElementById('camPallet').value = res.pallet;
             }}
 
@@ -5788,23 +5788,34 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 return numA - numB;
             }});
 
-            const currentVal = (document.getElementById('camPallet') ? document.getElementById('camPallet').value : '').trim().toLowerCase();
+            const totalPallets = sortedPallets.length;
+            const lastPallet = totalPallets > 0 ? sortedPallets[totalPallets - 1] : 'Ninguno';
+            const optionsHtml = sortedPallets.slice().reverse().map(p =>
+                `<option value="${{escapeHtml(p)}}">${{escapeHtml(p)}}</option>`
+            ).join('');
 
-            let chipsHtml = sortedPallets.map(p => {{
-                const isSelected = p.toLowerCase() === currentVal;
-                const cls = isSelected
-                    ? 'badge bg-primary text-white border cursor-pointer px-2 py-1'
-                    : 'badge bg-light text-dark border cursor-pointer px-2 py-1';
-                return `<span class="${{cls}}" onclick="selectOrLoadPallet('${{p}}')">${{p}}</span>`;
-            }}).join('');
-
-            chipsHtml += `
-                <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 fw-semibold" style="font-size:0.75rem;" onclick="suggestNextPallet()">
-                    <i class="bi bi-plus-circle me-1"></i>+ Nuevo Bulto
-                </button>
+            container.innerHTML = `
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 bg-light border rounded-2 p-2">
+                    <div class="small text-muted d-flex align-items-center gap-2 flex-wrap">
+                        <span class="badge bg-secondary-subtle text-dark border">
+                            <i class="bi bi-boxes me-1 text-primary"></i>${{totalPallets}} bulto${{totalPallets === 1 ? '' : 's'}} creado${{totalPallets === 1 ? '' : 's'}}
+                        </span>
+                        <span>Último registrado: <strong>${{escapeHtml(lastPallet)}}</strong></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        ${{totalPallets > 0 ? `
+                            <select class="form-select form-select-sm" style="width: auto; max-width: 190px; font-size: 0.78rem;"
+                                    onchange="if(this.value){{ selectOrLoadPallet(this.value); this.value=''; }}" title="Solo si deseas editar o agregar códigos a un bulto ya creado">
+                                <option value="">✏️ Cargar existente...</option>
+                                ${{optionsHtml}}
+                            </select>
+                        ` : ''}}
+                        <button type="button" class="btn btn-outline-primary btn-sm py-1 px-2 fw-semibold" style="font-size:0.78rem;" onclick="suggestNextPallet()">
+                            <i class="bi bi-plus-circle me-1"></i>+ Nuevo Bulto
+                        </button>
+                    </div>
+                </div>
             `;
-
-            container.innerHTML = chipsHtml;
         }}
 
         async function selectOrLoadPallet(palletName) {{
@@ -7345,7 +7356,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v39') caches.delete(k);
+                            if (k !== 'bodega-central-v40') caches.delete(k);
                         }});
                     }});
                 }}
@@ -7385,9 +7396,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=39').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=40').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v39 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v40 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});
