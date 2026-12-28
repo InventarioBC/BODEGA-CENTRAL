@@ -734,8 +734,6 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             self.handle_change_pin()
             return
         elif parsed.path == "/api/ready_to_ship":
-            if not self._require_editor_auth():
-                return
             self.handle_save_ready_to_ship()
             return
         elif parsed.path == "/api/upload_pallet":
@@ -811,13 +809,15 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             if READY_TO_SHIP_FILE.exists():
                 data = json.loads(READY_TO_SHIP_FILE.read_text(encoding="utf-8"))
             else:
-                data = {"codes": [], "pallets": [], "pallet_notes": {}, "updated_at": ""}
+                data = {"codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}, "updated_at": ""}
             if "pallet_notes" not in data or not isinstance(data.get("pallet_notes"), dict):
                 data["pallet_notes"] = {}
+            if "pallet_obras" not in data or not isinstance(data.get("pallet_obras"), dict):
+                data["pallet_obras"] = {}
             self.send_json({"success": True, **data})
         except Exception as e:
             print(f"[WARN] Error leyendo listos_para_enviar.json: {e}")
-            self.send_json({"success": False, "codes": [], "pallets": [], "pallet_notes": {}, "error": str(e)})
+            self.send_json({"success": False, "codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}, "error": str(e)})
 
     def handle_save_ready_to_ship(self):
         try:
@@ -829,7 +829,7 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             data = json.loads(body_bytes.decode("utf-8"))
 
             with DISPATCH_LOCK:
-                current = {"codes": [], "pallets": [], "pallet_notes": {}}
+                current = {"codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}}
                 if READY_TO_SHIP_FILE.exists():
                     try:
                         current = json.loads(READY_TO_SHIP_FILE.read_text(encoding="utf-8"))
@@ -839,20 +839,24 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 codes_set = set(current.get("codes", []))
                 pallets_set = set(current.get("pallets", []))
                 pallet_notes = dict(current.get("pallet_notes", {})) if isinstance(current.get("pallet_notes"), dict) else {}
+                pallet_obras = dict(current.get("pallet_obras", {})) if isinstance(current.get("pallet_obras"), dict) else {}
 
-                # Reemplazo de lista completa si se envía lista
+                action = str(data.get("action", "")).strip()
+
+                # Reemplazo de lista completa solo si se envía explícitamente
                 has_pallets_list = "pallets" in data and isinstance(data["pallets"], list)
                 if has_pallets_list:
                     pallets_set = set(data["pallets"])
                 if "pallet_notes" in data and isinstance(data["pallet_notes"], dict):
                     pallet_notes = dict(data["pallet_notes"])
+                if "pallet_obras" in data and isinstance(data["pallet_obras"], dict):
+                    pallet_obras = dict(data["pallet_obras"])
 
                 has_codes_list = "codes" in data and isinstance(data["codes"], list)
                 if has_codes_list:
                     codes_set = set(data["codes"])
                 else:
-                    # Alternar código individual solo si no se envió lista explícita
-                    toggle_code = data.get("toggle_code") or (data.get("code") if data.get("action") == "toggle_code" else None)
+                    toggle_code = data.get("toggle_code") or (data.get("code") if action == "toggle_code" else None)
                     if toggle_code:
                         toggle_code = str(toggle_code).strip().upper()
                         if toggle_code in codes_set:
@@ -860,12 +864,31 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                         else:
                             codes_set.add(toggle_code)
 
-                # Alternar pallet individual SOLO si no se envió lista explícita
-                if not has_pallets_list:
-                    toggle_pallet = data.get("toggle_pallet") or (data.get("pallet") if data.get("action") == "toggle_pallet" else None)
+                # Marcar explícitamente un pallet para enviar (opcionalmente con obra y nota)
+                if action == "mark_pallet":
+                    m_pallet = str(data.get("pallet", "")).strip()
+                    if m_pallet:
+                        existing = next((p for p in pallets_set if p.strip().lower() == m_pallet.lower()), None)
+                        if not existing:
+                            pallets_set.add(m_pallet)
+                        else:
+                            m_pallet = existing
+                        if "obra" in data:
+                            m_obra = str(data.get("obra", "")).strip()
+                            if m_obra:
+                                pallet_obras[m_pallet] = m_obra
+                            else:
+                                pallet_obras.pop(m_pallet, None)
+                        if "note" in data:
+                            m_note = str(data.get("note", "")).strip()
+                            if m_note:
+                                pallet_notes[m_pallet] = m_note
+                            else:
+                                pallet_notes.pop(m_pallet, None)
+                elif not has_pallets_list:
+                    toggle_pallet = data.get("toggle_pallet") or (data.get("pallet") if action == "toggle_pallet" else None)
                     if toggle_pallet:
                         toggle_pallet = str(toggle_pallet).strip()
-                        # Búsqueda insensible a mayúsculas/minúsculas
                         existing = None
                         for p in pallets_set:
                             if p.strip().lower() == toggle_pallet.lower():
@@ -875,6 +898,16 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                             pallets_set.remove(existing)
                         else:
                             pallets_set.add(toggle_pallet)
+
+                # Guardar o actualizar obra de destino de un pallet
+                if action == "save_obra" or ("pallet" in data and "obra" in data and action != "mark_pallet"):
+                    p_name = str(data.get("pallet", "")).strip()
+                    p_obra = str(data.get("obra", "")).strip()
+                    if p_name:
+                        if p_obra:
+                            pallet_obras[p_name] = p_obra
+                        else:
+                            pallet_obras.pop(p_name, None)
 
                 # Guardar o actualizar nota de un pallet individual
                 p_note = data.get("pallet_note")
@@ -887,7 +920,7 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                         else:
                             pallet_notes.pop(p_name, None)
 
-                if data.get("action") == "save_note" or ("pallet" in data and "note" in data):
+                if action == "save_note" or ("pallet" in data and "note" in data and action != "mark_pallet"):
                     p_name = str(data.get("pallet", "")).strip()
                     p_txt = str(data.get("note", "")).strip()
                     if p_name:
@@ -897,22 +930,24 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                             pallet_notes.pop(p_name, None)
 
                 # Limpiar todo si se solicita
-                if data.get("clear_all") or data.get("action") == "clear_all":
+                if data.get("clear_all") or action == "clear_all":
                     codes_set.clear()
                     pallets_set.clear()
                     pallet_notes.clear()
+                    pallet_obras.clear()
 
                 out_data = {
                     "codes": sorted(list(codes_set)),
                     "pallets": sorted(list(pallets_set)),
                     "pallet_notes": pallet_notes,
+                    "pallet_obras": pallet_obras,
                     "updated_at": datetime.now().isoformat()
                 }
                 READY_TO_SHIP_FILE.parent.mkdir(parents=True, exist_ok=True)
                 READY_TO_SHIP_FILE.write_text(json.dumps(out_data, ensure_ascii=False, indent=2), encoding="utf-8")
                 global LAST_SERVER_UPDATE
                 LAST_SERVER_UPDATE = time.time()
-            print(f"[DISPATCH] Listos para enviar guardado: {len(pallets_set)} bultos: {list(pallets_set)}, {len(pallet_notes)} notas")
+            print(f"[DISPATCH] Listos para enviar guardado: {len(pallets_set)} bultos: {list(pallets_set)}, {len(pallet_obras)} obras, {len(pallet_notes)} notas")
             self.send_json({"success": True, **out_data})
         except Exception as e:
             print(f"[ERROR] Error guardando listos_para_enviar.json: {e}")

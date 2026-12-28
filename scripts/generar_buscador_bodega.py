@@ -2071,7 +2071,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <div id="dispatchSummaryBody"></div>
                 </div>
                 <div class="modal-footer bg-white d-flex justify-content-between">
-                    <button type="button" class="btn btn-outline-danger btn-sm editor-only" onclick="clearAllReadyToShip()">
+                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearAllReadyToShip()">
                         <i class="bi bi-trash me-1"></i>Desmarcar Todos
                     </button>
                     <div class="d-flex gap-2 ms-auto">
@@ -2080,6 +2080,51 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             <i class="bi bi-clipboard-check me-1"></i>Copiar Lista de Envío
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <datalist id="knownObrasDatalist"></datalist>
+
+    <!-- Modal Rápido: Indicar Obra de Destino al Enviar Pallet -->
+    <div class="modal fade" id="sendToObraModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0 rounded-4">
+                <div class="modal-header modal-header-pastel text-white py-3">
+                    <div>
+                        <h5 class="modal-title mb-0 fw-bold" id="sendToObraTitle">
+                            <i class="bi bi-send-check-fill text-warning me-2"></i>Enviar Pallet a Obra
+                        </h5>
+                        <small class="text-light opacity-75" id="sendToObraSub">Indica el destino del despacho</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-dark">
+                            <i class="bi bi-building text-primary me-1"></i>¿A qué Obra se necesita enviar? *
+                        </label>
+                        <input type="text" id="sendToObraInput" class="form-control form-control-lg fw-semibold" list="knownObrasDatalist"
+                            placeholder="Ej: Mirador, Altos, Los Robles..."
+                            onkeydown="if(event.key==='Enter') confirmSendToObra()">
+                        <div id="sendToObraQuickChips" class="mt-2 d-flex flex-wrap gap-1 align-items-center" style="display:none;"></div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-bold text-dark small">
+                            <i class="bi bi-pencil-square text-primary me-1"></i>Nota de envío (Opcional):
+                        </label>
+                        <input type="text" id="sendToObraNoteInput" class="form-control"
+                            placeholder="Ej: Enviar solo 20 rollos, urgente mañana AM..."
+                            onkeydown="if(event.key==='Enter') confirmSendToObra()">
+                    </div>
+                    <div id="sendToObraError" class="small text-danger fw-bold mt-2" style="display:none;"></div>
+                </div>
+                <div class="modal-footer bg-white">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success fw-bold px-3" onclick="confirmSendToObra()">
+                        <i class="bi bi-send-check-fill me-1"></i>Confirmar Envío a Obra
+                    </button>
                 </div>
             </div>
         </div>
@@ -2112,7 +2157,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                     <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Sin clave</span>
                                 </div>
                                 <p class="text-muted small mb-2">
-                                    Permite revisar inventario, fotos, bultos, guías, comparar stock y exportar Excel/CSV. No permite agregar, editar ni eliminar registros.
+                                    Permite revisar inventario, fotos, bultos, guías, exportar Excel/CSV y <strong>solicitar envío de pallets indicando la obra de destino</strong>. No permite agregar, modificar ni eliminar bultos o fotos.
                                 </p>
                                 <span class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3">
                                     <i class="bi bi-box-arrow-in-right me-1"></i>Entrar en Solo Lectura
@@ -2133,7 +2178,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                     <span class="badge bg-success-subtle text-success border border-success-subtle">Con PIN</span>
                                 </div>
                                 <p class="text-muted small mb-2">
-                                    Para personal autorizado que sube bultos, toma fotos, edita ubicaciones y marca envíos.
+                                    Para personal autorizado que sube bultos, toma fotos, edita ubicaciones y gestiona envíos a obra.
                                 </p>
                                 <div class="input-group input-group-sm mb-2">
                                     <span class="input-group-text bg-light"><i class="bi bi-key-fill text-success"></i></span>
@@ -2566,10 +2611,11 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         // ==========================================
-        // GESTIÓN DE PALLETS / BULTOS A ENVIAR Y NOTAS DE DESPACHO
+        // GESTIÓN DE PALLETS / BULTOS A ENVIAR, OBRA DESTINO Y NOTAS DE DESPACHO
         // ==========================================
         let READY_TO_SHIP_PALLETS = new Set();
         let READY_TO_SHIP_NOTES = {{}};
+        let READY_TO_SHIP_OBRAS = {{}};
         const READY_TO_SHIP_LOCAL_KEY = 'BODEGA_READY_TO_SHIP_V32';
 
         function escapeHtml(str) {{
@@ -2582,6 +2628,53 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 .replace(/'/g, '&#39;');
         }}
 
+        function getPalletDispatchObra(pName) {{
+            if (!pName || !READY_TO_SHIP_OBRAS) return '';
+            if (READY_TO_SHIP_OBRAS[pName]) return READY_TO_SHIP_OBRAS[pName];
+            const clean = String(pName).trim().toLowerCase();
+            for (const k of Object.keys(READY_TO_SHIP_OBRAS)) {{
+                if (String(k).trim().toLowerCase() === clean && READY_TO_SHIP_OBRAS[k]) {{
+                    return READY_TO_SHIP_OBRAS[k];
+                }}
+            }}
+            return '';
+        }}
+
+        function setLocalPalletObra(pName, obra) {{
+            const clean = String(pName || '').trim().toLowerCase();
+            for (const k of Object.keys(READY_TO_SHIP_OBRAS)) {{
+                if (String(k).trim().toLowerCase() === clean) {{
+                    delete READY_TO_SHIP_OBRAS[k];
+                }}
+            }}
+            if (obra) {{
+                READY_TO_SHIP_OBRAS[pName] = obra;
+            }}
+        }}
+
+        function getKnownObrasList() {{
+            const set = new Set();
+            Object.values(READY_TO_SHIP_OBRAS || {{}}).forEach(o => {{
+                if (o && String(o).trim()) set.add(String(o).trim());
+            }});
+            (INVENTORY_DATA || []).forEach(it => {{
+                const photos = (it.photos && it.photos.length) ? it.photos : (it.photo ? [it.photo] : []);
+                photos.forEach(ph => {{
+                    if (ph && ph.obra && String(ph.obra).trim()) {{
+                        set.add(String(ph.obra).trim());
+                    }}
+                }});
+            }});
+            return Array.from(set).sort((a, b) => a.localeCompare(b));
+        }}
+
+        function refreshKnownObrasDatalist() {{
+            const dl = document.getElementById('knownObrasDatalist');
+            if (!dl) return;
+            const obras = getKnownObrasList();
+            dl.innerHTML = obras.map(o => `<option value="${{escapeHtml(o)}}"></option>`).join('');
+        }}
+
         function loadReadyToShipLocal() {{
             try {{
                 const raw = localStorage.getItem(READY_TO_SHIP_LOCAL_KEY);
@@ -2589,11 +2682,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     const data = JSON.parse(raw);
                     if (Array.isArray(data.pallets)) READY_TO_SHIP_PALLETS = new Set(data.pallets);
                     if (data.notes && typeof data.notes === 'object') READY_TO_SHIP_NOTES = {{ ...data.notes }};
+                    if (data.obras && typeof data.obras === 'object') READY_TO_SHIP_OBRAS = {{ ...data.obras }};
                 }}
             }} catch(e) {{
                 console.warn('Error loading ready to ship from localStorage:', e);
             }}
             updateReadyToShipBadges();
+            refreshKnownObrasDatalist();
         }}
 
         function saveReadyToShipLocal() {{
@@ -2601,11 +2696,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 const payload = {{
                     pallets: Array.from(READY_TO_SHIP_PALLETS),
                     notes: READY_TO_SHIP_NOTES,
+                    obras: READY_TO_SHIP_OBRAS,
                     updated_at: new Date().toISOString()
                 }};
                 localStorage.setItem(READY_TO_SHIP_LOCAL_KEY, JSON.stringify(payload));
             }} catch(e) {{}}
             updateReadyToShipBadges();
+            refreshKnownObrasDatalist();
         }}
 
         async function fetchReadyToShipServer() {{
@@ -2619,6 +2716,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     if (data.pallet_notes && typeof data.pallet_notes === 'object') {{
                         READY_TO_SHIP_NOTES = {{ ...data.pallet_notes }};
                     }}
+                    if (data.pallet_obras && typeof data.pallet_obras === 'object') {{
+                        READY_TO_SHIP_OBRAS = {{ ...data.pallet_obras }};
+                    }}
                     saveReadyToShipLocal();
                     applyFilters();
                     renderRegisteredPalletsGrid();
@@ -2629,22 +2729,15 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         async function syncReadyToShipServer(action, payload) {{
-            if (!isEditorRole() || !getStoredEditorPin()) return;
             try {{
                 const res = await fetch(getApiUrl('/api/ready_to_ship'), {{
                     method: 'POST',
                     headers: getAuthHeaders(),
                     body: JSON.stringify({{
                         action,
-                        ...payload,
-                        pallets: Array.from(READY_TO_SHIP_PALLETS),
-                        pallet_notes: READY_TO_SHIP_NOTES
+                        ...payload
                     }})
                 }});
-                if (res.status === 403) {{
-                    requireEditorAccess();
-                    return;
-                }}
                 if (res.ok) {{
                     const data = await res.json();
                     if (Array.isArray(data.pallets)) {{
@@ -2652,6 +2745,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     }}
                     if (data.pallet_notes && typeof data.pallet_notes === 'object') {{
                         READY_TO_SHIP_NOTES = {{ ...data.pallet_notes }};
+                    }}
+                    if (data.pallet_obras && typeof data.pallet_obras === 'object') {{
+                        READY_TO_SHIP_OBRAS = {{ ...data.pallet_obras }};
                     }}
                     saveReadyToShipLocal();
                     updateReadyToShipBadges();
@@ -2692,9 +2788,108 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             return false;
         }}
 
+        let pendingSendPalletName = '';
+
+        function openSendToObraModal(palletName) {{
+            const pName = String(palletName || '').trim();
+            if (!pName) return;
+            pendingSendPalletName = pName;
+
+            const catalog = getAllPalletsCatalog();
+            const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', obra: '', items: [] }};
+            const existingObra = getPalletDispatchObra(pName) || pInfo.obra || '';
+            const existingNote = READY_TO_SHIP_NOTES[pName] || READY_TO_SHIP_NOTES[pName.toLowerCase()] || '';
+
+            const titleEl = document.getElementById('sendToObraTitle');
+            if (titleEl) titleEl.innerHTML = `<i class="bi bi-send-check-fill text-warning me-2"></i>Enviar ${{escapeHtml(pName)}} a Obra`;
+
+            const subEl = document.getElementById('sendToObraSub');
+            if (subEl) {{
+                const matCount = pInfo.items ? pInfo.items.length : 0;
+                subEl.textContent = `${{pInfo.ubic ? 'Rack: ' + pInfo.ubic + ' · ' : ''}}${{matCount}} material(es)`;
+            }}
+
+            const obraInp = document.getElementById('sendToObraInput');
+            if (obraInp) obraInp.value = existingObra;
+
+            const noteInp = document.getElementById('sendToObraNoteInput');
+            if (noteInp) noteInp.value = existingNote;
+
+            const errEl = document.getElementById('sendToObraError');
+            if (errEl) errEl.style.display = 'none';
+
+            refreshKnownObrasDatalist();
+            const chipsBox = document.getElementById('sendToObraQuickChips');
+            if (chipsBox) {{
+                const known = getKnownObrasList();
+                if (known.length > 0) {{
+                    chipsBox.innerHTML = `<small class="text-muted fw-semibold me-1">Obras recientes:</small>` + known.map(o =>
+                        `<button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 rounded-pill" style="font-size:0.75rem;" onclick="document.getElementById('sendToObraInput').value='${{escapeHtml(o)}}'; document.getElementById('sendToObraError').style.display='none';">${{escapeHtml(o)}}</button>`
+                    ).join('');
+                    chipsBox.style.display = 'flex';
+                }} else {{
+                    chipsBox.innerHTML = '';
+                    chipsBox.style.display = 'none';
+                }}
+            }}
+
+            const modalEl = document.getElementById('sendToObraModal');
+            if (modalEl) {{
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modal.show();
+                setTimeout(() => {{ if (obraInp) obraInp.focus(); }}, 250);
+            }}
+        }}
+
+        function confirmSendToObra() {{
+            const pName = pendingSendPalletName;
+            if (!pName) return;
+            const obraInp = document.getElementById('sendToObraInput');
+            const noteInp = document.getElementById('sendToObraNoteInput');
+            const errEl = document.getElementById('sendToObraError');
+            const obraVal = obraInp ? obraInp.value.trim() : '';
+            const noteVal = noteInp ? noteInp.value.trim() : '';
+
+            if (!obraVal) {{
+                if (errEl) {{
+                    errEl.textContent = 'Por favor indica a qué obra se necesita enviar este pallet.';
+                    errEl.style.display = 'block';
+                }}
+                if (obraInp) obraInp.focus();
+                return;
+            }}
+
+            let alreadyInSet = false;
+            for (const p of READY_TO_SHIP_PALLETS) {{
+                if (p.trim().toLowerCase() === pName.toLowerCase()) {{
+                    alreadyInSet = true;
+                    break;
+                }}
+            }}
+            if (!alreadyInSet) READY_TO_SHIP_PALLETS.add(pName);
+            setLocalPalletObra(pName, obraVal);
+            if (noteVal) {{
+                READY_TO_SHIP_NOTES[pName] = noteVal;
+            }} else {{
+                delete READY_TO_SHIP_NOTES[pName];
+            }}
+
+            saveReadyToShipLocal();
+            syncReadyToShipServer('mark_pallet', {{ pallet: pName, obra: obraVal, note: noteVal }});
+            updateReadyToShipBadges();
+            applyFilters();
+            renderRegisteredPalletsGrid();
+
+            const modalEl = document.getElementById('sendToObraModal');
+            if (modalEl) {{
+                const inst = bootstrap.Modal.getInstance(modalEl);
+                if (inst) inst.hide();
+            }}
+            showToast(`✅ ${{pName}} marcado para enviar a ${{obraVal}}`);
+        }}
+
         function togglePalletReadyToShip(palletName, event) {{
             if (event) event.stopPropagation();
-            if (!requireEditorAccess()) return;
             if (!palletName) return;
             const pName = String(palletName).trim();
             
@@ -2708,20 +2903,29 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
             if (foundKey) {{
                 READY_TO_SHIP_PALLETS.delete(foundKey);
-                showToast(`❌ ${{pName}} desmarcado de la lista de envío`);
+                showToast(`❌ ${{pName}} quitado de la lista de envío`);
+                saveReadyToShipLocal();
+                syncReadyToShipServer('toggle_pallet', {{ pallet: pName, toggle_pallet: pName }});
+                updateReadyToShipBadges();
+                applyFilters();
+                renderRegisteredPalletsGrid();
             }} else {{
-                READY_TO_SHIP_PALLETS.add(pName);
-                showToast(`✅ ${{pName}} marcado LISTO PARA ENVIAR`);
+                openSendToObraModal(pName);
             }}
+        }}
+
+        function savePalletDispatchObra(palletName, obraText) {{
+            if (!palletName) return;
+            const pName = String(palletName).trim();
+            const obra = String(obraText || '').trim();
+            setLocalPalletObra(pName, obra);
             saveReadyToShipLocal();
-            syncReadyToShipServer('toggle_pallet', {{ pallet: pName, toggle_pallet: pName }});
-            updateReadyToShipBadges();
-            applyFilters();
-            renderRegisteredPalletsGrid();
+            syncReadyToShipServer('save_obra', {{ pallet: pName, obra: obra }});
+            const obraInputs = document.querySelectorAll(`[data-pallet-obra="${{pName}}"]`);
+            obraInputs.forEach(inp => {{ if (inp.value !== obra) inp.value = obra; }});
         }}
 
         function savePalletNote(palletName, noteText) {{
-            if (!requireEditorAccess()) return;
             if (!palletName) return;
             const pName = String(palletName).trim();
             const note = String(noteText || '').trim();
@@ -2751,10 +2955,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function clearAllReadyToShip() {{
-            if (!requireEditorAccess()) return;
             if (!confirm('¿Deseas desmarcar todos los pallets y bultos listos para enviar?')) return;
             READY_TO_SHIP_PALLETS.clear();
             READY_TO_SHIP_NOTES = {{}};
+            READY_TO_SHIP_OBRAS = {{}};
             saveReadyToShipLocal();
             syncReadyToShipServer('clear_all', {{}});
             applyFilters();
@@ -2780,12 +2984,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             Array.from(READY_TO_SHIP_PALLETS).forEach((pName, idx) => {{
                 const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', items: [] }};
                 const note = (READY_TO_SHIP_NOTES[pName] || '').trim();
+                const obraEnvio = (getPalletDispatchObra(pName) || pInfo.obra || '').trim();
                 text += `*${{idx + 1}}. ${{pName.toUpperCase()}}*`;
-                const metaExtra = [];
-                if (pInfo.ubic) metaExtra.push(`Rack: ${{pInfo.ubic}}`);
-                if (pInfo.obra) metaExtra.push(`Obra: ${{pInfo.obra}}`);
-                if (metaExtra.length) text += ` (${{metaExtra.join(' | ')}})`;
+                if (pInfo.ubic) text += ` (Rack: ${{pInfo.ubic}})`;
                 text += `:\\n`;
+                if (obraEnvio) {{
+                    text += `   🏗️ *Enviar a Obra:* ${{obraEnvio}}\\n`;
+                }}
                 if (pInfo.items && pInfo.items.length) {{
                     pInfo.items.forEach(it => {{
                         text += `   • [${{it.c}}] ${{it.d}} | Cant: ${{fmtNum(it.cant)}} ${{it.u}}\\n`;
@@ -2801,7 +3006,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 text += `\\n`;
             }});
 
-            copyText(text, '📋 Lista de despacho con notas copiada para WhatsApp');
+            copyText(text, '📋 Lista de despacho con obras y notas copiada para WhatsApp');
         }}
 
         function openDispatchSummaryModal() {{
@@ -2813,11 +3018,12 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <div class="text-center py-4 text-muted">
                         <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
                         <h6>No hay pallets marcados para enviar</h6>
-                        <p class="small mb-0">Ve a la pestaña <strong>"Bultos Registrados"</strong> y haz clic en <strong>"A Enviar"</strong> en los pallets que vas a despachar.</p>
+                        <p class="small mb-0">Ve a la pestaña <strong>"Bultos y Pallets"</strong> y haz clic en <strong>"Enviar"</strong> en los pallets que necesitas despachar para indicar la obra de destino.</p>
                     </div>
                 `;
             }} else {{
                 const catalog = getAllPalletsCatalog();
+                refreshKnownObrasDatalist();
                 let bultosHtml = `
                     <div class="mb-3">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -2830,6 +3036,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 Array.from(READY_TO_SHIP_PALLETS).forEach(pName => {{
                     const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', file: '', items: [] }};
                     const note = READY_TO_SHIP_NOTES[pName] || '';
+                    const obraEnvio = getPalletDispatchObra(pName) || pInfo.obra || '';
                     const matCount = pInfo.items ? pInfo.items.length : 0;
 
                     bultosHtml += `
@@ -2842,36 +3049,42 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                     <span class="badge bg-light text-dark border">
                                         <i class="bi bi-geo-alt-fill text-danger me-1"></i>${{pInfo.ubic || 'Sin rack'}}
                                     </span>
-                                    ${{pInfo.obra ? `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"><i class="bi bi-building me-1"></i>${{escapeHtml(pInfo.obra)}}</span>` : ''}}
+                                    ${{obraEnvio ? `<span class="badge bg-primary text-white"><i class="bi bi-building me-1"></i>Obra: ${{escapeHtml(obraEnvio)}}</span>` : '<span class="badge bg-warning text-dark">Falta indicar obra</span>'}}
                                     <span class="badge bg-secondary-subtle text-secondary border">
                                         ${{matCount}} material${{matCount === 1 ? '' : 'es'}}
                                     </span>
                                 </div>
-                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2 editor-only" style="font-size:0.75rem;"
+                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" style="font-size:0.75rem;"
                                     onclick="togglePalletReadyToShip('${{pName}}', event); openDispatchSummaryModal();" title="Quitar de despacho">
                                     <i class="bi bi-x-lg me-1"></i>Quitar
                                 </button>
                             </div>
                             <div class="card-body p-2 bg-light">
-                                <!-- Espacio Nota para el Pallet -->
-                                <div class="p-2 mb-2 rounded border bg-white editor-only">
-                                    <label class="form-label small fw-bold mb-1 text-dark d-flex align-items-center justify-content-between">
-                                        <span><i class="bi bi-pencil-square text-primary me-1"></i>Nota (ej. si no va el pallet completo):</span>
-                                        ${{note ? '<span class="badge bg-warning text-dark border">Con Nota</span>' : '<span class="badge bg-light text-muted border">Sin Nota</span>'}}
-                                    </label>
+                                <!-- Obra de destino y Nota para el Pallet (Disponible para ambos perfiles) -->
+                                <div class="p-2 mb-2 rounded border bg-white">
+                                    <div class="input-group input-group-sm mb-2">
+                                        <span class="input-group-text bg-light text-primary fw-bold" style="font-size:0.75rem;"><i class="bi bi-building me-1"></i>Obra:</span>
+                                        <input type="text" class="form-control form-control-sm" list="knownObrasDatalist" data-pallet-obra="${{escapeHtml(pName)}}"
+                                            placeholder="Indicar obra de destino (ej: Mirador, Altos...)"
+                                            value="${{escapeHtml(obraEnvio)}}"
+                                            onchange="savePalletDispatchObra('${{escapeHtml(pName)}}', this.value)"
+                                            onblur="savePalletDispatchObra('${{escapeHtml(pName)}}', this.value)">
+                                        <button class="btn btn-outline-primary btn-sm px-2" type="button" onclick="savePalletDispatchObra('${{escapeHtml(pName)}}', this.previousElementSibling.value); showToast('🏗️ Obra guardada');">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+                                    </div>
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-light text-muted fw-bold" style="font-size:0.75rem;">Nota:</span>
-                                        <input type="text" class="form-control form-control-sm" data-pallet-note="${{pName}}"
+                                        <input type="text" class="form-control form-control-sm" data-pallet-note="${{escapeHtml(pName)}}"
                                             placeholder="Indicar si no va completo (ej. solo 20 rollos / faltan 5 un)..."
                                             value="${{escapeHtml(note)}}"
-                                            onchange="savePalletNote('${{pName}}', this.value)"
-                                            onblur="savePalletNote('${{pName}}', this.value)">
-                                        <button class="btn btn-primary btn-sm px-2" type="button" onclick="savePalletNote('${{pName}}', this.previousElementSibling.value); showToast('💾 Nota guardada');">
+                                            onchange="savePalletNote('${{escapeHtml(pName)}}', this.value)"
+                                            onblur="savePalletNote('${{escapeHtml(pName)}}', this.value)">
+                                        <button class="btn btn-primary btn-sm px-2" type="button" onclick="savePalletNote('${{escapeHtml(pName)}}', this.previousElementSibling.value); showToast('💾 Nota guardada');">
                                             <i class="bi bi-check-lg"></i>
                                         </button>
                                     </div>
                                 </div>
-                                ${{note ? `<div class="p-2 mb-2 rounded border bg-warning-subtle border-warning readonly-only small"><strong>📝 Nota:</strong> ${{escapeHtml(note)}}</div>` : ''}}
 
                                 <!-- Detalle de materiales en el pallet -->
                                 <div class="small fw-semibold text-muted mb-1 px-1">Contenido registrado:</div>
@@ -6618,6 +6831,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 const matCount = p.items.length;
                 const isPalletReady = hasReadyPallet(p.name);
                 const palletNote = READY_TO_SHIP_NOTES[p.name] || READY_TO_SHIP_NOTES[p.name.toLowerCase()] || '';
+                const palletDispatchObra = getPalletDispatchObra(p.name) || '';
 
                 const searchHay = [
                     p.name,
@@ -6625,6 +6839,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     p.guia,
                     p.prov,
                     p.obra,
+                    palletDispatchObra,
                     palletNote,
                     ...p.items.map(m => `${{m.it.c}} ${{m.it.d}} ${{m.ph.guia}} ${{m.ph.prov}} ${{m.ph.obra || ''}}`)
                 ].join(' ').toUpperCase();
@@ -6643,15 +6858,15 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                     <span class="badge bg-light text-dark border" title="Ubicación / Rack">
                                         <i class="bi bi-geo-alt-fill text-danger me-1"></i>${{escapeHtml(p.ubic || 'Sin rack')}}
                                     </span>
-                                    ${{p.obra ? `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle fw-bold" title="Obra o Proyecto de destino"><i class="bi bi-building me-1"></i>${{escapeHtml(p.obra)}}</span>` : ''}}
+                                    ${{p.obra ? `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle fw-bold" title="Obra o Proyecto del bulto"><i class="bi bi-building me-1"></i>${{escapeHtml(p.obra)}}</span>` : ''}}
                                 </div>
-                                <div class="d-flex align-items-center gap-1 editor-only">
-                                    <button type="button" class="btn btn-sm ${{isPalletReady ? 'btn-success text-white shadow' : 'btn-outline-secondary bg-light'}} py-1 px-3 fw-bold d-flex align-items-center gap-1"
+                                <div class="d-flex align-items-center gap-1">
+                                    <button type="button" class="btn btn-sm ${{isPalletReady ? 'btn-success text-white shadow' : 'btn-outline-primary bg-light'}} py-1 px-3 fw-bold d-flex align-items-center gap-1"
                                         style="font-size:0.82rem; height:32px; ${{isPalletReady ? 'background: #198754 !important; border-color: #198754 !important;' : ''}}"
                                         onclick="togglePalletReadyToShip('${{escapeHtml(p.name)}}', event)"
-                                        title="${{isPalletReady ? 'Bulto solicitado para enviar. Clic para desmarcar.' : 'Marcar este bulto para enviar a faena'}}">
+                                        title="${{isPalletReady ? 'Bulto solicitado para enviar. Clic para quitar de la lista.' : 'Indicar enviar este pallet a una obra'}}">
                                         <i class="bi ${{isPalletReady ? 'bi-check-circle-fill' : 'bi-send'}} me-1"></i>
-                                        <span>${{isPalletReady ? '✓ Listo Enviar' : 'A Enviar'}}</span>
+                                        <span>${{isPalletReady ? '✓ A Enviar' : 'Enviar'}}</span>
                                     </button>
                                 </div>
                             </div>
@@ -6678,22 +6893,40 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                         <div class="card-body p-3 d-flex flex-column">
                             ${{isPalletReady ? `
-                                <div class="alert alert-success py-2 px-3 mb-2 d-flex align-items-center justify-content-between rounded-3 border-success shadow-sm" style="background:#d1e7dd; border: 1px solid #badbcc; color: #0f5132;">
-                                    <span class="fw-bold"><i class="bi bi-send-check-fill me-2 fs-5 text-success"></i>SOLICITADO PARA ENVIAR</span>
-                                    <span class="badge bg-success fs-6"><i class="bi bi-check-lg me-1"></i>En Lista</span>
+                                <div class="alert alert-success py-2 px-3 mb-2 rounded-3 border-success shadow-sm" style="background:#d1e7dd; border: 1px solid #badbcc; color: #0f5132;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
+                                        <span class="fw-bold"><i class="bi bi-send-check-fill me-1 text-success"></i>SOLICITADO PARA ENVIAR</span>
+                                        <span class="badge bg-success"><i class="bi bi-check-lg me-1"></i>En Lista</span>
+                                    </div>
+                                    <div class="mt-1 small">
+                                        ${{palletDispatchObra
+                                            ? `<span class="badge bg-primary text-white"><i class="bi bi-building me-1"></i>Enviar a Obra: ${{escapeHtml(palletDispatchObra)}}</span>`
+                                            : `<span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i>Indica abajo la obra de destino</span>`}}
+                                    </div>
                                 </div>
                             ` : ''}}
 
-                            <!-- Espacio de Nota para el Pallet (Editable solo para Bodega; lectura para Visor) -->
-                            <div class="p-2 mb-3 rounded-3 border editor-only ${{palletNote ? 'bg-warning-subtle border-warning' : 'bg-light'}}">
+                            <!-- Obra de Destino y Nota de Envío (Habilitado para Solo Lectura y Editor) -->
+                            <div class="p-2 mb-3 rounded-3 border ${{(palletDispatchObra || palletNote || isPalletReady) ? 'bg-info-subtle border-info-subtle' : 'bg-light'}}">
                                 <label class="form-label small fw-bold mb-1 text-dark d-flex align-items-center justify-content-between">
-                                    <span><i class="bi bi-pencil-square text-primary me-1"></i>Nota (ej. si no va completo):</span>
-                                    ${{palletNote ? '<span class="badge bg-warning text-dark border">Con Nota</span>' : '<span class="badge bg-light text-muted border">Opcional</span>'}}
+                                    <span><i class="bi bi-building text-primary me-1"></i>Obra destino del envío:</span>
+                                    ${{palletDispatchObra ? `<span class="badge bg-primary">${{escapeHtml(palletDispatchObra)}}</span>` : '<span class="badge bg-light text-muted border">Sin definir</span>'}}
                                 </label>
+                                <div class="input-group input-group-sm mb-2">
+                                    <span class="input-group-text bg-white text-muted fw-bold" style="font-size:0.75rem;">Obra:</span>
+                                    <input type="text" class="form-control form-control-sm bg-white" list="knownObrasDatalist" data-pallet-obra="${{escapeHtml(p.name)}}"
+                                        placeholder="¿A qué obra se envía? (ej: Mirador, Altos...)"
+                                        value="${{escapeHtml(palletDispatchObra)}}"
+                                        onchange="savePalletDispatchObra('${{escapeHtml(p.name)}}', this.value)"
+                                        onkeydown="if(event.key==='Enter'){{ savePalletDispatchObra('${{escapeHtml(p.name)}}', this.value); this.blur(); }}">
+                                    <button class="btn btn-outline-primary btn-sm px-2 fw-semibold" type="button" onclick="savePalletDispatchObra('${{escapeHtml(p.name)}}', this.previousElementSibling.value); showToast('🏗️ Obra de envío guardada');" title="Guardar obra de destino">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                </div>
                                 <div class="input-group input-group-sm">
                                     <span class="input-group-text bg-white text-muted fw-bold" style="font-size:0.75rem;">Nota:</span>
                                     <input type="text" class="form-control form-control-sm bg-white" data-pallet-note="${{escapeHtml(p.name)}}"
-                                        placeholder="Indicar si no va completo (ej. solo 20 rollos / faltan 5 un)..."
+                                        placeholder="Nota de envío (ej. solo 20 rollos / parcial)..."
                                         value="${{escapeHtml(palletNote)}}"
                                         onchange="savePalletNote('${{escapeHtml(p.name)}}', this.value)"
                                         onblur="savePalletNote('${{escapeHtml(p.name)}}', this.value)">
@@ -6703,12 +6936,6 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                 </div>
                                 ${{palletNote ? `<small class="text-dark fw-semibold mt-1 d-block" style="font-size:0.72rem;"><i class="bi bi-info-circle-fill text-primary me-1"></i>${{escapeHtml(palletNote)}}</small>` : ''}}
                             </div>
-                            ${{palletNote ? `
-                                <div class="p-2 mb-3 rounded-3 border bg-warning-subtle border-warning readonly-only">
-                                    <small class="text-dark fw-bold d-block"><i class="bi bi-info-circle-fill text-primary me-1"></i>Nota de Despacho:</small>
-                                    <small class="text-dark">${{escapeHtml(palletNote)}}</small>
-                                </div>
-                            ` : ''}}
 
                             <!-- Lista de Materiales que Contiene -->
                             <div class="d-flex align-items-center justify-content-between mb-2">
@@ -7118,7 +7345,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v38') caches.delete(k);
+                            if (k !== 'bodega-central-v39') caches.delete(k);
                         }});
                     }});
                 }}
@@ -7158,9 +7385,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=38').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=39').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v38 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v39 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});

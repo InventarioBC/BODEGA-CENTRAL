@@ -1,7 +1,7 @@
 // Service Worker para Bodega Central (Guzmán y Larraín Depto. Eléctrico)
-// Versión 38: Perfiles Solo Lectura / Bodega Edición y numeración provisoria atómica
+// Versión 39: Envío de pallets con obra de destino habilitado para visualizador y editor
 
-const CACHE_NAME = 'bodega-central-v38';
+const CACHE_NAME = 'bodega-central-v39';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
       return cache.addAll(PRECACHE_ASSETS).catch(err => {
-        console.warn('[SW v38] Error precacheando:', err);
+        console.warn('[SW v39] Error precacheando:', err);
       });
     })
   );
