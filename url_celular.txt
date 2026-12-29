@@ -1,8 +1,8 @@
 ENLACE MOVIL (DATOS 5G / 4G):
-https://feeds-returning-deer-kinda.trycloudflare.com/?v=35
+https://ppm-joined-corner-city.trycloudflare.com/?v=35
 
 ENLACE WI-FI BODEGA (PERMANENTE / NUNCA VENCE):
 http://192.168.1.18:8080/?v=35
 
 DESCARGAR APP ANDROID (.APK):
-https://feeds-returning-deer-kinda.trycloudflare.com/BodegaCentral.apk
+https://ppm-joined-corner-city.trycloudflare.com/BodegaCentral.apk
