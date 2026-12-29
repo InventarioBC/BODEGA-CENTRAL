@@ -4091,7 +4091,7 @@
       {
         "pallet": "Bulto162",
         "ubicacion": "Patio",
-        "foto": "BULTO162.jpeg",
+        "foto": "FOTOS/BULTO162.jpeg",
         "descripcion": "BPC - Riel Liso 19 x 35 Zincado 3mts",
         "guia": "285150",
         "cantidad_pallet": 100.0,
@@ -4109,5 +4109,29 @@
     "proveedor": "DARTEL",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 15:08"
+  },
+  "1UA0284": {
+    "pallets": [
+      {
+        "pallet": "Bulto165",
+        "ubicacion": "Piso bodega grande",
+        "foto": "BULTO165.jpeg",
+        "descripcion": "CABLE ALUMINIO PREENSAMBLADO 3 x 95 + 1 x 50 MM2 AAC/XLPE + AAAC/XLPE",
+        "guia": "56-1846",
+        "cantidad_pallet": 500.0,
+        "proveedor": "TECNORED",
+        "obra": "Amapola",
+        "fecha_registro": "29/12/2026 15:13"
+      }
+    ],
+    "pallet": "Bulto165",
+    "ubicacion": "Piso bodega grande",
+    "foto": "BULTO165.jpeg",
+    "descripcion": "CABLE ALUMINIO PREENSAMBLADO 3 x 95 + 1 x 50 MM2 AAC/XLPE + AAAC/XLPE",
+    "guia": "56-1846",
+    "cantidad_pallet": 500.0,
+    "proveedor": "TECNORED",
+    "obra": "Amapola",
+    "fecha_registro": "29/12/2026 15:13"
   }
 }
