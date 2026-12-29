@@ -3635,7 +3635,7 @@
       {
         "pallet": "Bulto147",
         "ubicacion": "",
-        "foto": "BULTO147.jpeg",
+        "foto": "FOTOS/BULTO147.jpeg",
         "descripcion": "MARCADOR PARA METAL COLOR BLANCO",
         "guia": "28070",
         "cantidad_pallet": 39.0,
@@ -3653,5 +3653,29 @@
     "proveedor": "",
     "obra": "",
     "fecha_registro": "29/12/2026 14:21"
+  },
+  "2BB0149": {
+    "pallets": [
+      {
+        "pallet": "Bulto146",
+        "ubicacion": "",
+        "foto": "BULTO146.jpeg",
+        "descripcion": "HOJA SIERRA SANDFLEX",
+        "guia": "184017",
+        "cantidad_pallet": 200.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:24"
+      }
+    ],
+    "pallet": "Bulto146",
+    "ubicacion": "",
+    "foto": "BULTO146.jpeg",
+    "descripcion": "HOJA SIERRA SANDFLEX",
+    "guia": "184017",
+    "cantidad_pallet": 200.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:24"
   }
 }
