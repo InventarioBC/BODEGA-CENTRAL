@@ -4209,7 +4209,7 @@
       {
         "pallet": "Bulto173",
         "ubicacion": "BODEGA GRANDE",
-        "foto": "BULTO173.jpeg",
+        "foto": "FOTOS/BULTO173.jpeg",
         "descripcion": "ALAMBRE GALVANIZADO Nº 18",
         "guia": "1309456",
         "cantidad_pallet": 225.0,
@@ -4227,5 +4227,29 @@
     "proveedor": "PUNTO MAESTRO",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 15:32"
+  },
+  "1UCN0010": {
+    "pallets": [
+      {
+        "pallet": "Bulto174",
+        "ubicacion": "Patio",
+        "foto": "BULTO174.jpeg",
+        "descripcion": "Poste 7 mt conico, con gancho de 50 cm, pintura tratamiento costero, ral 7031",
+        "guia": "2660",
+        "cantidad_pallet": 7.0,
+        "proveedor": "ARTILUX",
+        "obra": "Lincoyan",
+        "fecha_registro": "29/12/2026 15:36"
+      }
+    ],
+    "pallet": "Bulto174",
+    "ubicacion": "Patio",
+    "foto": "BULTO174.jpeg",
+    "descripcion": "Poste 7 mt conico, con gancho de 50 cm, pintura tratamiento costero, ral 7031",
+    "guia": "2660",
+    "cantidad_pallet": 7.0,
+    "proveedor": "ARTILUX",
+    "obra": "Lincoyan",
+    "fecha_registro": "29/12/2026 15:36"
   }
 }
