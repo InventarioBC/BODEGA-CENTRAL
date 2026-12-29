@@ -3611,7 +3611,7 @@
       {
         "pallet": "Bulto 160",
         "ubicacion": "",
-        "foto": "BULTO 160.jpeg",
+        "foto": "FOTOS/BULTO 160.jpeg",
         "descripcion": "CABEZA DE SERVICIO 1 PULG.",
         "guia": "2601713",
         "cantidad_pallet": 3.0,
@@ -3629,5 +3629,29 @@
     "proveedor": "",
     "obra": "",
     "fecha_registro": "29/12/2026 14:15"
+  },
+  "6BA0310": {
+    "pallets": [
+      {
+        "pallet": "Bulto147",
+        "ubicacion": "",
+        "foto": "BULTO147.jpeg",
+        "descripcion": "MARCADOR PARA METAL COLOR BLANCO",
+        "guia": "28070",
+        "cantidad_pallet": 39.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:21"
+      }
+    ],
+    "pallet": "Bulto147",
+    "ubicacion": "",
+    "foto": "BULTO147.jpeg",
+    "descripcion": "MARCADOR PARA METAL COLOR BLANCO",
+    "guia": "28070",
+    "cantidad_pallet": 39.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:21"
   }
 }
