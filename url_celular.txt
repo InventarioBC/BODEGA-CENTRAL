@@ -1,8 +1,8 @@
 ENLACE MOVIL (DATOS 5G / 4G):
-https://ing-board-internal-charlie.trycloudflare.com/?v=35
+https://absolute-princeton-maximize-parks.trycloudflare.com/?v=35
 
 ENLACE WI-FI BODEGA (PERMANENTE / NUNCA VENCE):
 http://192.168.1.18:8080/?v=35
 
 DESCARGAR APP ANDROID (.APK):
-https://ing-board-internal-charlie.trycloudflare.com/BodegaCentral.apk
+https://absolute-princeton-maximize-parks.trycloudflare.com/BodegaCentral.apk
