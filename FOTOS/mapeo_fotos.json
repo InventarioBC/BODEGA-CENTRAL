@@ -3803,7 +3803,7 @@
       {
         "pallet": "Bulto 161",
         "ubicacion": "",
-        "foto": "BULTO 161.jpeg",
+        "foto": "FOTOS/BULTO 161.jpeg",
         "descripcion": "CABLE LIBRE HAL. RZ1-K 3 x 6 MM2 0.6/1 KV",
         "guia": "27636",
         "cantidad_pallet": 30.0,
@@ -3821,5 +3821,29 @@
     "proveedor": "",
     "obra": "",
     "fecha_registro": "29/12/2026 14:29"
+  },
+  "1UA0159": {
+    "pallets": [
+      {
+        "pallet": "Bulto149",
+        "ubicacion": "10A4",
+        "foto": "BULTO149.jpeg",
+        "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 6 MM VERDE",
+        "guia": "N/A",
+        "cantidad_pallet": 100.0,
+        "proveedor": "N/A",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 14:40"
+      }
+    ],
+    "pallet": "Bulto149",
+    "ubicacion": "10A4",
+    "foto": "BULTO149.jpeg",
+    "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 6 MM VERDE",
+    "guia": "N/A",
+    "cantidad_pallet": 100.0,
+    "proveedor": "N/A",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 14:40"
   }
 }
