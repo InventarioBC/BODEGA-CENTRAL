@@ -3456,7 +3456,7 @@
       {
         "pallet": "Bulto 153",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 153.jpeg",
+        "foto": "FOTOS/BULTO 153.jpeg",
         "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
         "guia": "28631",
         "cantidad_pallet": 18.0,
@@ -3467,7 +3467,7 @@
       {
         "pallet": "Bulto 154",
         "ubicacion": "Bod grande",
-        "foto": "BULTO 154.jpeg",
+        "foto": "FOTOS/BULTO 154.jpeg",
         "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
         "guia": "28632",
         "cantidad_pallet": 18.0,
@@ -3478,7 +3478,7 @@
       {
         "pallet": "Bulto170",
         "ubicacion": "Piso bodega grande",
-        "foto": "BULTO170.jpeg",
+        "foto": "FOTOS/BULTO170.jpeg",
         "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
         "guia": "28899",
         "cantidad_pallet": 22.0,
@@ -4155,5 +4155,29 @@
     "proveedor": "TECNORED",
     "obra": "Amapola",
     "fecha_registro": "29/12/2026 15:15"
+  },
+  "1UB1442": {
+    "pallets": [
+      {
+        "pallet": "Bulto172",
+        "ubicacion": "6 pallet",
+        "foto": "BULTO172.jpeg",
+        "descripcion": "FAROL ORNAMENTAL CLEAR LED 60W 3000°K",
+        "guia": "797421",
+        "cantidad_pallet": 20.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:27"
+      }
+    ],
+    "pallet": "Bulto172",
+    "ubicacion": "6 pallet",
+    "foto": "BULTO172.jpeg",
+    "descripcion": "FAROL ORNAMENTAL CLEAR LED 60W 3000°K",
+    "guia": "797421",
+    "cantidad_pallet": 20.0,
+    "proveedor": "Depto Electrico",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:27"
   }
 }
