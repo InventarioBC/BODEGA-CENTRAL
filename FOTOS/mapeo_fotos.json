@@ -4122,16 +4122,27 @@
         "proveedor": "TECNORED",
         "obra": "Amapola",
         "fecha_registro": "29/12/2026 15:13"
+      },
+      {
+        "pallet": "Bulto164",
+        "ubicacion": "Piso bodega grande",
+        "foto": "BULTO164.jpeg",
+        "descripcion": "CABLE ALUMINIO PREENSAMBLADO 3 x 95 + 1 x 50 MM2 AAC/XLPE + AAAC/XLPE",
+        "guia": "967256",
+        "cantidad_pallet": 500.0,
+        "proveedor": "TECNORED",
+        "obra": "Amapola",
+        "fecha_registro": "29/12/2026 15:15"
       }
     ],
-    "pallet": "Bulto165",
+    "pallet": "Bulto164",
     "ubicacion": "Piso bodega grande",
-    "foto": "BULTO165.jpeg",
+    "foto": "BULTO164.jpeg",
     "descripcion": "CABLE ALUMINIO PREENSAMBLADO 3 x 95 + 1 x 50 MM2 AAC/XLPE + AAAC/XLPE",
-    "guia": "56-1846",
+    "guia": "967256",
     "cantidad_pallet": 500.0,
     "proveedor": "TECNORED",
     "obra": "Amapola",
-    "fecha_registro": "29/12/2026 15:13"
+    "fecha_registro": "29/12/2026 15:15"
   }
 }
