@@ -3923,7 +3923,7 @@
       {
         "pallet": "Bulto152",
         "ubicacion": "Rack 10A2",
-        "foto": "BULTO152.jpeg",
+        "foto": "FOTOS/BULTO152.jpeg",
         "descripcion": "S-NSD EV JUEGO DE DADOS",
         "guia": "785",
         "cantidad_pallet": 2.0,
@@ -3941,5 +3941,29 @@
     "proveedor": "Depto Electrico",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 14:52"
+  },
+  "2BA0011": {
+    "pallets": [
+      {
+        "pallet": "Bulto163",
+        "ubicacion": "10A2",
+        "foto": "BULTO163.jpeg",
+        "descripcion": "MARTILLO CARPINTERO",
+        "guia": "1858827",
+        "cantidad_pallet": 4.0,
+        "proveedor": "N/A",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:53"
+      }
+    ],
+    "pallet": "Bulto163",
+    "ubicacion": "10A2",
+    "foto": "BULTO163.jpeg",
+    "descripcion": "MARTILLO CARPINTERO",
+    "guia": "1858827",
+    "cantidad_pallet": 4.0,
+    "proveedor": "N/A",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:53"
   }
 }
