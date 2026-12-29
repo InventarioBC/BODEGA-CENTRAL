@@ -3659,7 +3659,7 @@
       {
         "pallet": "Bulto146",
         "ubicacion": "",
-        "foto": "BULTO146.jpeg",
+        "foto": "FOTOS/BULTO146.jpeg",
         "descripcion": "HOJA SIERRA SANDFLEX",
         "guia": "184017",
         "cantidad_pallet": 200.0,
@@ -3677,5 +3677,77 @@
     "proveedor": "",
     "obra": "",
     "fecha_registro": "29/12/2026 14:24"
+  },
+  "1XD0058": {
+    "pallets": [
+      {
+        "pallet": "BULTO148",
+        "ubicacion": "",
+        "foto": "BULTO148.jpeg",
+        "descripcion": "PRENSA PARALELA 180-2 3-2/0 BRONCE",
+        "guia": "1765860",
+        "cantidad_pallet": 12.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:25"
+      }
+    ],
+    "pallet": "BULTO148",
+    "ubicacion": "",
+    "foto": "BULTO148.jpeg",
+    "descripcion": "PRENSA PARALELA 180-2 3-2/0 BRONCE",
+    "guia": "1765860",
+    "cantidad_pallet": 12.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:25"
+  },
+  "1UB0759": {
+    "pallets": [
+      {
+        "pallet": "BULTO148",
+        "ubicacion": "",
+        "foto": "BULTO148.jpeg",
+        "descripcion": "Terminal ojo 2 awg",
+        "guia": "1765860",
+        "cantidad_pallet": 28.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:25"
+      }
+    ],
+    "pallet": "BULTO148",
+    "ubicacion": "",
+    "foto": "BULTO148.jpeg",
+    "descripcion": "Terminal ojo 2 awg",
+    "guia": "1765860",
+    "cantidad_pallet": 28.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:25"
+  },
+  "1UB0873": {
+    "pallets": [
+      {
+        "pallet": "BULTO148",
+        "ubicacion": "",
+        "foto": "BULTO148.jpeg",
+        "descripcion": "TERMINAL OJO 1 AWG",
+        "guia": "1765860",
+        "cantidad_pallet": 8.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:25"
+      }
+    ],
+    "pallet": "BULTO148",
+    "ubicacion": "",
+    "foto": "BULTO148.jpeg",
+    "descripcion": "TERMINAL OJO 1 AWG",
+    "guia": "1765860",
+    "cantidad_pallet": 8.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:25"
   }
 }
