@@ -4161,7 +4161,7 @@
       {
         "pallet": "Bulto172",
         "ubicacion": "6 pallet",
-        "foto": "BULTO172.jpeg",
+        "foto": "FOTOS/BULTO172.jpeg",
         "descripcion": "FAROL ORNAMENTAL CLEAR LED 60W 3000°K",
         "guia": "797421",
         "cantidad_pallet": 20.0,
@@ -4179,5 +4179,29 @@
     "proveedor": "Depto Electrico",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 15:27"
+  },
+  "1EA0032": {
+    "pallets": [
+      {
+        "pallet": "Bulto171",
+        "ubicacion": "Bodega grande",
+        "foto": "BULTO171.jpeg",
+        "descripcion": "ALAMBRE GALVANIZADO Nº 14",
+        "guia": "1301902",
+        "cantidad_pallet": 100.0,
+        "proveedor": "COVADONGA",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:30"
+      }
+    ],
+    "pallet": "Bulto171",
+    "ubicacion": "Bodega grande",
+    "foto": "BULTO171.jpeg",
+    "descripcion": "ALAMBRE GALVANIZADO Nº 14",
+    "guia": "1301902",
+    "cantidad_pallet": 100.0,
+    "proveedor": "COVADONGA",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:30"
   }
 }
