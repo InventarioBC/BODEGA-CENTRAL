@@ -4412,7 +4412,7 @@
       {
         "pallet": "Bulto104",
         "ubicacion": "Rack 1C8",
-        "foto": "BULTO104.jpeg",
+        "foto": "FOTOS/BULTO104.jpeg",
         "descripcion": "Interruptor termomagnético Easy9 1P 16A 10kA curva C EZ9F56116",
         "guia": "846966",
         "cantidad_pallet": 250.0,
@@ -4423,7 +4423,7 @@
       {
         "pallet": "Bulto103",
         "ubicacion": "Rack 1C7",
-        "foto": "BULTO103.jpeg",
+        "foto": "FOTOS/BULTO103.jpeg",
         "descripcion": "Interruptor termomagnético Easy9 1P 16A 10kA curva C EZ9F56116",
         "guia": "1034472",
         "cantidad_pallet": 588.0,
@@ -4495,7 +4495,7 @@
       {
         "pallet": "Bulto104",
         "ubicacion": "Rack 1C8",
-        "foto": "BULTO104.jpeg",
+        "foto": "FOTOS/BULTO104.jpeg",
         "descripcion": "Interruptor diferencial Easy9 2P 25A tipo AC 30mA EZ9R36225",
         "guia": "846966",
         "cantidad_pallet": 270.0,
@@ -4506,7 +4506,7 @@
       {
         "pallet": "Bulto103",
         "ubicacion": "Rack 1C7",
-        "foto": "BULTO103.jpeg",
+        "foto": "FOTOS/BULTO103.jpeg",
         "descripcion": "Interruptor diferencial Easy9 2P 25A tipo AC 30mA EZ9R36225",
         "guia": "1034472",
         "cantidad_pallet": 870.0,
@@ -4554,7 +4554,7 @@
       {
         "pallet": "Bulto104",
         "ubicacion": "Rack 1C8",
-        "foto": "BULTO104.jpeg",
+        "foto": "FOTOS/BULTO104.jpeg",
         "descripcion": "Interruptor termomagnético Easy9 1P 10A 10kA curva C EZ9F56110",
         "guia": "846966",
         "cantidad_pallet": 528.0,
@@ -4565,7 +4565,7 @@
       {
         "pallet": "Bulto103",
         "ubicacion": "Rack 1C7",
-        "foto": "BULTO103.jpeg",
+        "foto": "FOTOS/BULTO103.jpeg",
         "descripcion": "Interruptor termomagnético Easy9 1P 10A 10kA curva C EZ9F56110",
         "guia": "1034472",
         "cantidad_pallet": 300.0,
@@ -4589,7 +4589,7 @@
       {
         "pallet": "Bulto103",
         "ubicacion": "Rack 1C7",
-        "foto": "BULTO103.jpeg",
+        "foto": "FOTOS/BULTO103.jpeg",
         "descripcion": "Interruptor automático Easy9 2P 25A 6kA curva C EZ9F56225",
         "guia": "1034472",
         "cantidad_pallet": 294.0,
@@ -4607,5 +4607,29 @@
     "proveedor": "ESTEC",
     "obra": "",
     "fecha_registro": "29/12/2026 16:09"
+  },
+  "1UA0481": {
+    "pallets": [
+      {
+        "pallet": "Bulto 180",
+        "ubicacion": "10A3",
+        "foto": "BULTO 180.jpeg",
+        "descripcion": "Alambre Acero 1.50 MM/m",
+        "guia": "29228",
+        "cantidad_pallet": 1560.0,
+        "proveedor": "ELFLE",
+        "obra": "",
+        "fecha_registro": "29/12/2026 17:00"
+      }
+    ],
+    "pallet": "Bulto 180",
+    "ubicacion": "10A3",
+    "foto": "BULTO 180.jpeg",
+    "descripcion": "Alambre Acero 1.50 MM/m",
+    "guia": "29228",
+    "cantidad_pallet": 1560.0,
+    "proveedor": "ELFLE",
+    "obra": "",
+    "fecha_registro": "29/12/2026 17:00"
   }
 }
