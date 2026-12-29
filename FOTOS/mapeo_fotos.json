@@ -4264,16 +4264,27 @@
         "proveedor": "DARTEL",
         "obra": "Por definir",
         "fecha_registro": "29/12/2026 15:39"
+      },
+      {
+        "pallet": "Bulto176",
+        "ubicacion": "Patio",
+        "foto": "BULTO176.jpeg",
+        "descripcion": "BPC - Canastillo 50 x 150 x 3000mm Zincado",
+        "guia": "2153685",
+        "cantidad_pallet": 50.0,
+        "proveedor": "DARTEL",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:40"
       }
     ],
-    "pallet": "Bulto175",
+    "pallet": "Bulto176",
     "ubicacion": "Patio",
-    "foto": "BULTO175.jpeg",
+    "foto": "BULTO176.jpeg",
     "descripcion": "BPC - Canastillo 50 x 150 x 3000mm Zincado",
-    "guia": "23426",
-    "cantidad_pallet": 17.0,
+    "guia": "2153685",
+    "cantidad_pallet": 50.0,
     "proveedor": "DARTEL",
     "obra": "Por definir",
-    "fecha_registro": "29/12/2026 15:39"
+    "fecha_registro": "29/12/2026 15:40"
   }
 }
