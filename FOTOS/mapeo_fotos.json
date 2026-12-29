@@ -3456,7 +3456,7 @@
       {
         "pallet": "Bulto 153",
         "ubicacion": "Bod grande",
-        "foto": "FOTOS/BULTO 153.jpeg",
+        "foto": "BULTO 153.jpeg",
         "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
         "guia": "28631",
         "cantidad_pallet": 18.0,
@@ -3467,24 +3467,35 @@
       {
         "pallet": "Bulto 154",
         "ubicacion": "Bod grande",
-        "foto": "FOTOS/BULTO 154.jpeg",
+        "foto": "BULTO 154.jpeg",
         "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
         "guia": "28632",
         "cantidad_pallet": 18.0,
         "proveedor": "Depto Electrixo",
         "obra": "Amapola",
         "fecha_registro": "23/12/2026 16:33"
+      },
+      {
+        "pallet": "Bulto170",
+        "ubicacion": "Piso bodega grande",
+        "foto": "BULTO170.jpeg",
+        "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
+        "guia": "28899",
+        "cantidad_pallet": 22.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Amapola",
+        "fecha_registro": "29/12/2026 15:20"
       }
     ],
-    "pallet": "Bulto 154",
-    "ubicacion": "Bod grande",
-    "foto": "BULTO 154.jpeg",
+    "pallet": "Bulto170",
+    "ubicacion": "Piso bodega grande",
+    "foto": "BULTO170.jpeg",
     "descripcion": "Tablero Armado 600x400 - TDB 3x40A Amapolas",
-    "guia": "28632",
-    "cantidad_pallet": 18.0,
-    "proveedor": "Depto Electrixo",
+    "guia": "28899",
+    "cantidad_pallet": 22.0,
+    "proveedor": "Depto Electrico",
     "obra": "Amapola",
-    "fecha_registro": "23/12/2026 16:33"
+    "fecha_registro": "29/12/2026 15:20"
   },
   "1UCE0116": {
     "pallets": [
@@ -4115,7 +4126,7 @@
       {
         "pallet": "Bulto165",
         "ubicacion": "Piso bodega grande",
-        "foto": "BULTO165.jpeg",
+        "foto": "FOTOS/BULTO165.jpeg",
         "descripcion": "CABLE ALUMINIO PREENSAMBLADO 3 x 95 + 1 x 50 MM2 AAC/XLPE + AAAC/XLPE",
         "guia": "56-1846",
         "cantidad_pallet": 500.0,
@@ -4126,7 +4137,7 @@
       {
         "pallet": "Bulto164",
         "ubicacion": "Piso bodega grande",
-        "foto": "BULTO164.jpeg",
+        "foto": "FOTOS/BULTO164.jpeg",
         "descripcion": "CABLE ALUMINIO PREENSAMBLADO 3 x 95 + 1 x 50 MM2 AAC/XLPE + AAAC/XLPE",
         "guia": "967256",
         "cantidad_pallet": 500.0,
