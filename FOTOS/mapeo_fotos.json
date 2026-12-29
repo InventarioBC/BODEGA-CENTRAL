@@ -3683,7 +3683,7 @@
       {
         "pallet": "BULTO148",
         "ubicacion": "",
-        "foto": "BULTO148.jpeg",
+        "foto": "FOTOS/BULTO148.jpeg",
         "descripcion": "PRENSA PARALELA 180-2 3-2/0 BRONCE",
         "guia": "1765860",
         "cantidad_pallet": 12.0,
@@ -3707,7 +3707,7 @@
       {
         "pallet": "BULTO148",
         "ubicacion": "",
-        "foto": "BULTO148.jpeg",
+        "foto": "FOTOS/BULTO148.jpeg",
         "descripcion": "Terminal ojo 2 awg",
         "guia": "1765860",
         "cantidad_pallet": 28.0,
@@ -3731,7 +3731,7 @@
       {
         "pallet": "BULTO148",
         "ubicacion": "",
-        "foto": "BULTO148.jpeg",
+        "foto": "FOTOS/BULTO148.jpeg",
         "descripcion": "TERMINAL OJO 1 AWG",
         "guia": "1765860",
         "cantidad_pallet": 8.0,
@@ -3749,5 +3749,29 @@
     "proveedor": "",
     "obra": "",
     "fecha_registro": "29/12/2026 14:25"
+  },
+  "2BA0105": {
+    "pallets": [
+      {
+        "pallet": "Bulto143",
+        "ubicacion": "No visible",
+        "foto": "BULTO143.jpeg",
+        "descripcion": "SERRUCHO 20",
+        "guia": "Desconocido",
+        "cantidad_pallet": 5.0,
+        "proveedor": "No especificado",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:26"
+      }
+    ],
+    "pallet": "Bulto143",
+    "ubicacion": "No visible",
+    "foto": "BULTO143.jpeg",
+    "descripcion": "SERRUCHO 20",
+    "guia": "Desconocido",
+    "cantidad_pallet": 5.0,
+    "proveedor": "No especificado",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:26"
   }
 }
