@@ -4419,24 +4419,35 @@
         "proveedor": "ESTEC",
         "obra": "",
         "fecha_registro": "29/12/2026 16:07"
+      },
+      {
+        "pallet": "Bulto103",
+        "ubicacion": "Rack 1C7",
+        "foto": "BULTO103.jpeg",
+        "descripcion": "Interruptor termomagnético Easy9 1P 16A 10kA curva C EZ9F56116",
+        "guia": "1034472",
+        "cantidad_pallet": 588.0,
+        "proveedor": "ESTEC",
+        "obra": "",
+        "fecha_registro": "29/12/2026 16:09"
       }
     ],
-    "pallet": "Bulto104",
-    "ubicacion": "Rack 1C8",
-    "foto": "BULTO104.jpeg",
+    "pallet": "Bulto103",
+    "ubicacion": "Rack 1C7",
+    "foto": "BULTO103.jpeg",
     "descripcion": "Interruptor termomagnético Easy9 1P 16A 10kA curva C EZ9F56116",
-    "guia": "846966",
-    "cantidad_pallet": 250.0,
+    "guia": "1034472",
+    "cantidad_pallet": 588.0,
     "proveedor": "ESTEC",
     "obra": "",
-    "fecha_registro": "29/12/2026 16:07"
+    "fecha_registro": "29/12/2026 16:09"
   },
   "1UCL0028": {
     "pallets": [
       {
         "pallet": "Bulto104",
         "ubicacion": "Rack 1C8",
-        "foto": "BULTO104.jpeg",
+        "foto": "FOTOS/BULTO104.jpeg",
         "descripcion": "Interruptor termomagnético Easy9 1P 25A 10kA curva C EZ9F56125",
         "guia": "846966",
         "cantidad_pallet": 192.0,
@@ -4460,7 +4471,7 @@
       {
         "pallet": "Bulto104",
         "ubicacion": "Rack 1C8",
-        "foto": "BULTO104.jpeg",
+        "foto": "FOTOS/BULTO104.jpeg",
         "descripcion": "Interruptor diferencial Easy9 2P 40A tipo AC 30mA EZ9R36240",
         "guia": "846966",
         "cantidad_pallet": 252.0,
@@ -4491,24 +4502,35 @@
         "proveedor": "ESTEC",
         "obra": "",
         "fecha_registro": "29/12/2026 16:07"
+      },
+      {
+        "pallet": "Bulto103",
+        "ubicacion": "Rack 1C7",
+        "foto": "BULTO103.jpeg",
+        "descripcion": "Interruptor diferencial Easy9 2P 25A tipo AC 30mA EZ9R36225",
+        "guia": "1034472",
+        "cantidad_pallet": 870.0,
+        "proveedor": "ESTEC",
+        "obra": "",
+        "fecha_registro": "29/12/2026 16:09"
       }
     ],
-    "pallet": "Bulto104",
-    "ubicacion": "Rack 1C8",
-    "foto": "BULTO104.jpeg",
+    "pallet": "Bulto103",
+    "ubicacion": "Rack 1C7",
+    "foto": "BULTO103.jpeg",
     "descripcion": "Interruptor diferencial Easy9 2P 25A tipo AC 30mA EZ9R36225",
-    "guia": "846966",
-    "cantidad_pallet": 270.0,
+    "guia": "1034472",
+    "cantidad_pallet": 870.0,
     "proveedor": "ESTEC",
     "obra": "",
-    "fecha_registro": "29/12/2026 16:07"
+    "fecha_registro": "29/12/2026 16:09"
   },
   "1UCL0029": {
     "pallets": [
       {
         "pallet": "Bulto104",
         "ubicacion": "Rack 1C8",
-        "foto": "BULTO104.jpeg",
+        "foto": "FOTOS/BULTO104.jpeg",
         "descripcion": "Interruptor termomagnético Easy9 2P 40A 10kA curva C EZ9F56240",
         "guia": "846966",
         "cantidad_pallet": 192.0,
@@ -4539,16 +4561,51 @@
         "proveedor": "ESTEC",
         "obra": "",
         "fecha_registro": "29/12/2026 16:07"
+      },
+      {
+        "pallet": "Bulto103",
+        "ubicacion": "Rack 1C7",
+        "foto": "BULTO103.jpeg",
+        "descripcion": "Interruptor termomagnético Easy9 1P 10A 10kA curva C EZ9F56110",
+        "guia": "1034472",
+        "cantidad_pallet": 300.0,
+        "proveedor": "ESTEC",
+        "obra": "",
+        "fecha_registro": "29/12/2026 16:09"
       }
     ],
-    "pallet": "Bulto104",
-    "ubicacion": "Rack 1C8",
-    "foto": "BULTO104.jpeg",
+    "pallet": "Bulto103",
+    "ubicacion": "Rack 1C7",
+    "foto": "BULTO103.jpeg",
     "descripcion": "Interruptor termomagnético Easy9 1P 10A 10kA curva C EZ9F56110",
-    "guia": "846966",
-    "cantidad_pallet": 528.0,
+    "guia": "1034472",
+    "cantidad_pallet": 300.0,
     "proveedor": "ESTEC",
     "obra": "",
-    "fecha_registro": "29/12/2026 16:07"
+    "fecha_registro": "29/12/2026 16:09"
+  },
+  "1UCL0023": {
+    "pallets": [
+      {
+        "pallet": "Bulto103",
+        "ubicacion": "Rack 1C7",
+        "foto": "BULTO103.jpeg",
+        "descripcion": "Interruptor automático Easy9 2P 25A 6kA curva C EZ9F56225",
+        "guia": "1034472",
+        "cantidad_pallet": 294.0,
+        "proveedor": "ESTEC",
+        "obra": "",
+        "fecha_registro": "29/12/2026 16:09"
+      }
+    ],
+    "pallet": "Bulto103",
+    "ubicacion": "Rack 1C7",
+    "foto": "BULTO103.jpeg",
+    "descripcion": "Interruptor automático Easy9 2P 25A 6kA curva C EZ9F56225",
+    "guia": "1034472",
+    "cantidad_pallet": 294.0,
+    "proveedor": "ESTEC",
+    "obra": "",
+    "fecha_registro": "29/12/2026 16:09"
   }
 }
