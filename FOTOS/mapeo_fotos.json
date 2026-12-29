@@ -4257,7 +4257,7 @@
       {
         "pallet": "Bulto175",
         "ubicacion": "Patio",
-        "foto": "BULTO175.jpeg",
+        "foto": "FOTOS/BULTO175.jpeg",
         "descripcion": "BPC - Canastillo 50 x 150 x 3000mm Zincado",
         "guia": "23426",
         "cantidad_pallet": 17.0,
@@ -4268,7 +4268,7 @@
       {
         "pallet": "Bulto176",
         "ubicacion": "Patio",
-        "foto": "BULTO176.jpeg",
+        "foto": "FOTOS/BULTO176.jpeg",
         "descripcion": "BPC - Canastillo 50 x 150 x 3000mm Zincado",
         "guia": "2153685",
         "cantidad_pallet": 50.0,
@@ -4286,5 +4286,29 @@
     "proveedor": "DARTEL",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 15:40"
+  },
+  "1UB1387": {
+    "pallets": [
+      {
+        "pallet": "Bulto178",
+        "ubicacion": "Patio",
+        "foto": "BULTO178.jpeg",
+        "descripcion": "TUBERIA METALICA FLEXIBLE 1 PULGADA",
+        "guia": "549418",
+        "cantidad_pallet": 60.0,
+        "proveedor": "Dartel",
+        "obra": "",
+        "fecha_registro": "29/12/2026 15:41"
+      }
+    ],
+    "pallet": "Bulto178",
+    "ubicacion": "Patio",
+    "foto": "BULTO178.jpeg",
+    "descripcion": "TUBERIA METALICA FLEXIBLE 1 PULGADA",
+    "guia": "549418",
+    "cantidad_pallet": 60.0,
+    "proveedor": "Dartel",
+    "obra": "",
+    "fecha_registro": "29/12/2026 15:41"
   }
 }
