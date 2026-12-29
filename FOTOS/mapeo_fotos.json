@@ -3995,7 +3995,7 @@
       {
         "pallet": "Bulto167",
         "ubicacion": "Rack 10A1",
-        "foto": "BULTO167.jpeg",
+        "foto": "FOTOS/BULTO167.jpeg",
         "descripcion": "BARRA DE ESTAÑO",
         "guia": "76354",
         "cantidad_pallet": 750.0,
@@ -4013,5 +4013,53 @@
     "proveedor": "CBM",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 14:55"
+  },
+  "1UCA0016": {
+    "pallets": [
+      {
+        "pallet": "Bulto160",
+        "ubicacion": "N/A",
+        "foto": "BULTO160.jpeg",
+        "descripcion": "Gabinete Metalico Monoblock 600 x 400 x 225 Ref. 7542",
+        "guia": "202039",
+        "cantidad_pallet": 17.0,
+        "proveedor": "SAIME",
+        "obra": "Piso",
+        "fecha_registro": "29/12/2026 15:01"
+      }
+    ],
+    "pallet": "Bulto160",
+    "ubicacion": "N/A",
+    "foto": "BULTO160.jpeg",
+    "descripcion": "Gabinete Metalico Monoblock 600 x 400 x 225 Ref. 7542",
+    "guia": "202039",
+    "cantidad_pallet": 17.0,
+    "proveedor": "SAIME",
+    "obra": "Piso",
+    "fecha_registro": "29/12/2026 15:01"
+  },
+  "1UCB0160": {
+    "pallets": [
+      {
+        "pallet": "Bulto160",
+        "ubicacion": "N/A",
+        "foto": "BULTO160.jpeg",
+        "descripcion": "CAJA DER.C/PL.METALICA 195x135x113",
+        "guia": "202039",
+        "cantidad_pallet": 5.0,
+        "proveedor": "SAIME",
+        "obra": "Piso",
+        "fecha_registro": "29/12/2026 15:01"
+      }
+    ],
+    "pallet": "Bulto160",
+    "ubicacion": "N/A",
+    "foto": "BULTO160.jpeg",
+    "descripcion": "CAJA DER.C/PL.METALICA 195x135x113",
+    "guia": "202039",
+    "cantidad_pallet": 5.0,
+    "proveedor": "SAIME",
+    "obra": "Piso",
+    "fecha_registro": "29/12/2026 15:01"
   }
 }
