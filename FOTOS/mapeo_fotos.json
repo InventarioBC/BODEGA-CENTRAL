@@ -3563,7 +3563,7 @@
       {
         "pallet": "Bulto 159",
         "ubicacion": "Piso",
-        "foto": "BULTO 159.jpeg",
+        "foto": "FOTOS/BULTO 159.jpeg",
         "descripcion": "Tablero Armado 1052-TDA-100",
         "guia": "998",
         "cantidad_pallet": 1.0,
@@ -3581,5 +3581,29 @@
     "proveedor": "KAPE",
     "obra": "Tamarugal",
     "fecha_registro": "23/12/2026 16:39"
+  },
+  "2LA0022": {
+    "pallets": [
+      {
+        "pallet": "Bulto 141",
+        "ubicacion": "",
+        "foto": "BULTO 141.jpeg",
+        "descripcion": "LAPIZ BICOLOR",
+        "guia": "28070",
+        "cantidad_pallet": 144.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:13"
+      }
+    ],
+    "pallet": "Bulto 141",
+    "ubicacion": "",
+    "foto": "BULTO 141.jpeg",
+    "descripcion": "LAPIZ BICOLOR",
+    "guia": "28070",
+    "cantidad_pallet": 144.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:13"
   }
 }
