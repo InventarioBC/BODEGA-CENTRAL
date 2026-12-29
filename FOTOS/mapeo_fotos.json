@@ -4067,7 +4067,7 @@
       {
         "pallet": "Bulto161",
         "ubicacion": "N/A",
-        "foto": "BULTO161.jpeg",
+        "foto": "FOTOS/BULTO161.jpeg",
         "descripcion": "TAPA CAJA EMPALME 7010-DH - R-7010-TDH",
         "guia": "202030",
         "cantidad_pallet": 121.0,
@@ -4085,5 +4085,29 @@
     "proveedor": "SAIME",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 15:02"
+  },
+  "1UB2888": {
+    "pallets": [
+      {
+        "pallet": "Bulto162",
+        "ubicacion": "Patio",
+        "foto": "BULTO162.jpeg",
+        "descripcion": "BPC - Riel Liso 19 x 35 Zincado 3mts",
+        "guia": "285150",
+        "cantidad_pallet": 100.0,
+        "proveedor": "DARTEL",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:08"
+      }
+    ],
+    "pallet": "Bulto162",
+    "ubicacion": "Patio",
+    "foto": "BULTO162.jpeg",
+    "descripcion": "BPC - Riel Liso 19 x 35 Zincado 3mts",
+    "guia": "285150",
+    "cantidad_pallet": 100.0,
+    "proveedor": "DARTEL",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:08"
   }
 }
