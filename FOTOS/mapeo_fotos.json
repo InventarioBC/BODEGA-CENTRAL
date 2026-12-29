@@ -4233,7 +4233,7 @@
       {
         "pallet": "Bulto174",
         "ubicacion": "Patio",
-        "foto": "BULTO174.jpeg",
+        "foto": "FOTOS/BULTO174.jpeg",
         "descripcion": "Poste 7 mt conico, con gancho de 50 cm, pintura tratamiento costero, ral 7031",
         "guia": "2660",
         "cantidad_pallet": 7.0,
@@ -4251,5 +4251,29 @@
     "proveedor": "ARTILUX",
     "obra": "Lincoyan",
     "fecha_registro": "29/12/2026 15:36"
+  },
+  "1UB2886": {
+    "pallets": [
+      {
+        "pallet": "Bulto175",
+        "ubicacion": "Patio",
+        "foto": "BULTO175.jpeg",
+        "descripcion": "BPC - Canastillo 50 x 150 x 3000mm Zincado",
+        "guia": "23426",
+        "cantidad_pallet": 17.0,
+        "proveedor": "DARTEL",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:39"
+      }
+    ],
+    "pallet": "Bulto175",
+    "ubicacion": "Patio",
+    "foto": "BULTO175.jpeg",
+    "descripcion": "BPC - Canastillo 50 x 150 x 3000mm Zincado",
+    "guia": "23426",
+    "cantidad_pallet": 17.0,
+    "proveedor": "DARTEL",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:39"
   }
 }
