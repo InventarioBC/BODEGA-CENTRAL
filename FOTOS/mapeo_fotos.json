@@ -3875,7 +3875,7 @@
       {
         "pallet": "Bulto150",
         "ubicacion": "Rack 10A2",
-        "foto": "BULTO150.jpeg",
+        "foto": "FOTOS/BULTO150.jpeg",
         "descripcion": "TALADRO/ATORNILLADOR INALAMBRICO 20V",
         "guia": "1858827",
         "cantidad_pallet": 4.0,
@@ -3893,5 +3893,29 @@
     "proveedor": "Oviedo",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 14:49"
+  },
+  "2BA0485": {
+    "pallets": [
+      {
+        "pallet": "Bulto151",
+        "ubicacion": "Rack 10A2",
+        "foto": "BULTO151.jpeg",
+        "descripcion": "ESMERIL ANGULAR 4 1/2 INALAMBRICO",
+        "guia": "1858827",
+        "cantidad_pallet": 2.0,
+        "proveedor": "STANLEY",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:51"
+      }
+    ],
+    "pallet": "Bulto151",
+    "ubicacion": "Rack 10A2",
+    "foto": "BULTO151.jpeg",
+    "descripcion": "ESMERIL ANGULAR 4 1/2 INALAMBRICO",
+    "guia": "1858827",
+    "cantidad_pallet": 2.0,
+    "proveedor": "STANLEY",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:51"
   }
 }
