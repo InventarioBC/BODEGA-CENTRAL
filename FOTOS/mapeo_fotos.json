@@ -4340,7 +4340,7 @@
       {
         "pallet": "Bulto 179",
         "ubicacion": "Piso",
-        "foto": "BULTO 179.jpeg",
+        "foto": "FOTOS/BULTO 179.jpeg",
         "descripcion": "CANASTILLO EN LOSA",
         "guia": "N/A",
         "cantidad_pallet": 47.0,
@@ -4364,7 +4364,7 @@
       {
         "pallet": "Bulto 179",
         "ubicacion": "Piso",
-        "foto": "BULTO 179.jpeg",
+        "foto": "FOTOS/BULTO 179.jpeg",
         "descripcion": "CANASTILLO EN TIERRA",
         "guia": "N/A",
         "cantidad_pallet": 6.0,
@@ -4382,5 +4382,29 @@
     "proveedor": "N/A",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 15:46"
+  },
+  "1UB3324": {
+    "pallets": [
+      {
+        "pallet": "Bulto169",
+        "ubicacion": "Bodega grande",
+        "foto": "BULTO169.jpeg",
+        "descripcion": "Caja Cartón Tipo Pizza 555 x 452 x 90 mm",
+        "guia": "74700",
+        "cantidad_pallet": 480.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:58"
+      }
+    ],
+    "pallet": "Bulto169",
+    "ubicacion": "Bodega grande",
+    "foto": "BULTO169.jpeg",
+    "descripcion": "Caja Cartón Tipo Pizza 555 x 452 x 90 mm",
+    "guia": "74700",
+    "cantidad_pallet": 480.0,
+    "proveedor": "Depto Electrico",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:58"
   }
 }
