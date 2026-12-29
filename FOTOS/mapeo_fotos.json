@@ -3899,7 +3899,7 @@
       {
         "pallet": "Bulto151",
         "ubicacion": "Rack 10A2",
-        "foto": "BULTO151.jpeg",
+        "foto": "FOTOS/BULTO151.jpeg",
         "descripcion": "ESMERIL ANGULAR 4 1/2 INALAMBRICO",
         "guia": "1858827",
         "cantidad_pallet": 2.0,
@@ -3917,5 +3917,29 @@
     "proveedor": "STANLEY",
     "obra": "",
     "fecha_registro": "29/12/2026 14:51"
+  },
+  "2BA0352": {
+    "pallets": [
+      {
+        "pallet": "Bulto152",
+        "ubicacion": "Rack 10A2",
+        "foto": "BULTO152.jpeg",
+        "descripcion": "S-NSD EV JUEGO DE DADOS",
+        "guia": "785",
+        "cantidad_pallet": 2.0,
+        "proveedor": "Depto Electrico",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 14:52"
+      }
+    ],
+    "pallet": "Bulto152",
+    "ubicacion": "Rack 10A2",
+    "foto": "BULTO152.jpeg",
+    "descripcion": "S-NSD EV JUEGO DE DADOS",
+    "guia": "785",
+    "cantidad_pallet": 2.0,
+    "proveedor": "Depto Electrico",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 14:52"
   }
 }
