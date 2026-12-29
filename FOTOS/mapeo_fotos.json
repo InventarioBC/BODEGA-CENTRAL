@@ -4019,7 +4019,7 @@
       {
         "pallet": "Bulto160",
         "ubicacion": "N/A",
-        "foto": "BULTO160.jpeg",
+        "foto": "FOTOS/BULTO160.jpeg",
         "descripcion": "Gabinete Metalico Monoblock 600 x 400 x 225 Ref. 7542",
         "guia": "202039",
         "cantidad_pallet": 17.0,
@@ -4043,7 +4043,7 @@
       {
         "pallet": "Bulto160",
         "ubicacion": "N/A",
-        "foto": "BULTO160.jpeg",
+        "foto": "FOTOS/BULTO160.jpeg",
         "descripcion": "CAJA DER.C/PL.METALICA 195x135x113",
         "guia": "202039",
         "cantidad_pallet": 5.0,
@@ -4061,5 +4061,29 @@
     "proveedor": "SAIME",
     "obra": "Piso",
     "fecha_registro": "29/12/2026 15:01"
+  },
+  "1UCA0061": {
+    "pallets": [
+      {
+        "pallet": "Bulto161",
+        "ubicacion": "N/A",
+        "foto": "BULTO161.jpeg",
+        "descripcion": "TAPA CAJA EMPALME 7010-DH - R-7010-TDH",
+        "guia": "202030",
+        "cantidad_pallet": 121.0,
+        "proveedor": "SAIME",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:02"
+      }
+    ],
+    "pallet": "Bulto161",
+    "ubicacion": "N/A",
+    "foto": "BULTO161.jpeg",
+    "descripcion": "TAPA CAJA EMPALME 7010-DH - R-7010-TDH",
+    "guia": "202030",
+    "cantidad_pallet": 121.0,
+    "proveedor": "SAIME",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:02"
   }
 }
