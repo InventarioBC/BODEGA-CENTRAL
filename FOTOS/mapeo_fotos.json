@@ -3827,7 +3827,7 @@
       {
         "pallet": "Bulto149",
         "ubicacion": "10A4",
-        "foto": "BULTO149.jpeg",
+        "foto": "FOTOS/BULTO149.jpeg",
         "descripcion": "CABLE UNIPOLAR HO7Z1_K EVA REVESTIMIENTO FREETOX-FLEX 6 MM VERDE",
         "guia": "N/A",
         "cantidad_pallet": 100.0,
@@ -3845,5 +3845,29 @@
     "proveedor": "N/A",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 14:40"
+  },
+  "1UCE0089": {
+    "pallets": [
+      {
+        "pallet": "Bulto168",
+        "ubicacion": "Rack 10B4B4",
+        "foto": "BULTO168.jpeg",
+        "descripcion": "Mini Marco de Sierra Manual Thmhf1504",
+        "guia": "1839661",
+        "cantidad_pallet": 26.0,
+        "proveedor": "Oviedo",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:47"
+      }
+    ],
+    "pallet": "Bulto168",
+    "ubicacion": "Rack 10B4B4",
+    "foto": "BULTO168.jpeg",
+    "descripcion": "Mini Marco de Sierra Manual Thmhf1504",
+    "guia": "1839661",
+    "cantidad_pallet": 26.0,
+    "proveedor": "Oviedo",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:47"
   }
 }
