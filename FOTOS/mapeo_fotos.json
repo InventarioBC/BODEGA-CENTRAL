@@ -3971,7 +3971,7 @@
       {
         "pallet": "Bulto166",
         "ubicacion": "Rack 10A11",
-        "foto": "BULTO166.jpeg",
+        "foto": "FOTOS/BULTO166.jpeg",
         "descripcion": "PASTA SOLDAR 500 GR",
         "guia": "1761800",
         "cantidad_pallet": 30.0,
@@ -3989,5 +3989,29 @@
     "proveedor": "INDEPP",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 14:54"
+  },
+  "1XA0174": {
+    "pallets": [
+      {
+        "pallet": "Bulto167",
+        "ubicacion": "Rack 10A1",
+        "foto": "BULTO167.jpeg",
+        "descripcion": "BARRA DE ESTAÑO",
+        "guia": "76354",
+        "cantidad_pallet": 750.0,
+        "proveedor": "CBM",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 14:55"
+      }
+    ],
+    "pallet": "Bulto167",
+    "ubicacion": "Rack 10A1",
+    "foto": "BULTO167.jpeg",
+    "descripcion": "BARRA DE ESTAÑO",
+    "guia": "76354",
+    "cantidad_pallet": 750.0,
+    "proveedor": "CBM",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 14:55"
   }
 }
