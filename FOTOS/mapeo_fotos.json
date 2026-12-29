@@ -3587,7 +3587,7 @@
       {
         "pallet": "Bulto 141",
         "ubicacion": "",
-        "foto": "BULTO 141.jpeg",
+        "foto": "FOTOS/BULTO 141.jpeg",
         "descripcion": "LAPIZ BICOLOR",
         "guia": "28070",
         "cantidad_pallet": 144.0,
@@ -3605,5 +3605,29 @@
     "proveedor": "",
     "obra": "",
     "fecha_registro": "29/12/2026 14:13"
+  },
+  "1UB1212": {
+    "pallets": [
+      {
+        "pallet": "Bulto 160",
+        "ubicacion": "",
+        "foto": "BULTO 160.jpeg",
+        "descripcion": "CABEZA DE SERVICIO 1 PULG.",
+        "guia": "2601713",
+        "cantidad_pallet": 3.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:15"
+      }
+    ],
+    "pallet": "Bulto 160",
+    "ubicacion": "",
+    "foto": "BULTO 160.jpeg",
+    "descripcion": "CABEZA DE SERVICIO 1 PULG.",
+    "guia": "2601713",
+    "cantidad_pallet": 3.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:15"
   }
 }
