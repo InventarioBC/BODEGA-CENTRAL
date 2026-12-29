@@ -3755,7 +3755,7 @@
       {
         "pallet": "Bulto143",
         "ubicacion": "No visible",
-        "foto": "BULTO143.jpeg",
+        "foto": "FOTOS/BULTO143.jpeg",
         "descripcion": "SERRUCHO 20",
         "guia": "Desconocido",
         "cantidad_pallet": 5.0,
@@ -3773,5 +3773,29 @@
     "proveedor": "No especificado",
     "obra": "",
     "fecha_registro": "29/12/2026 14:26"
+  },
+  "1UB2504": {
+    "pallets": [
+      {
+        "pallet": "Bulto144",
+        "ubicacion": "",
+        "foto": "BULTO144.jpeg",
+        "descripcion": "TX CONECTOR F COAXIAL COMPRESION CABLE RG6",
+        "guia": "28581",
+        "cantidad_pallet": 452.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:27"
+      }
+    ],
+    "pallet": "Bulto144",
+    "ubicacion": "",
+    "foto": "BULTO144.jpeg",
+    "descripcion": "TX CONECTOR F COAXIAL COMPRESION CABLE RG6",
+    "guia": "28581",
+    "cantidad_pallet": 452.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:27"
   }
 }
