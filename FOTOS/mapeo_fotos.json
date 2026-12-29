@@ -4316,7 +4316,7 @@
       {
         "pallet": "Bulto177",
         "ubicacion": "Patio",
-        "foto": "BULTO177.jpeg",
+        "foto": "FOTOS/BULTO177.jpeg",
         "descripcion": "Brazo acero Galvanizado Tipo L-150 diametro 1 1/2\"",
         "guia": "980615",
         "cantidad_pallet": 57.0,
@@ -4334,5 +4334,53 @@
     "proveedor": "TECNORED",
     "obra": "Amapola",
     "fecha_registro": "29/12/2026 15:43"
+  },
+  "1UB2571": {
+    "pallets": [
+      {
+        "pallet": "Bulto 179",
+        "ubicacion": "Piso",
+        "foto": "BULTO 179.jpeg",
+        "descripcion": "CANASTILLO EN LOSA",
+        "guia": "N/A",
+        "cantidad_pallet": 47.0,
+        "proveedor": "N/A",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:46"
+      }
+    ],
+    "pallet": "Bulto 179",
+    "ubicacion": "Piso",
+    "foto": "BULTO 179.jpeg",
+    "descripcion": "CANASTILLO EN LOSA",
+    "guia": "N/A",
+    "cantidad_pallet": 47.0,
+    "proveedor": "N/A",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:46"
+  },
+  "1UB2572": {
+    "pallets": [
+      {
+        "pallet": "Bulto 179",
+        "ubicacion": "Piso",
+        "foto": "BULTO 179.jpeg",
+        "descripcion": "CANASTILLO EN TIERRA",
+        "guia": "N/A",
+        "cantidad_pallet": 6.0,
+        "proveedor": "N/A",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:46"
+      }
+    ],
+    "pallet": "Bulto 179",
+    "ubicacion": "Piso",
+    "foto": "BULTO 179.jpeg",
+    "descripcion": "CANASTILLO EN TIERRA",
+    "guia": "N/A",
+    "cantidad_pallet": 6.0,
+    "proveedor": "N/A",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:46"
   }
 }
