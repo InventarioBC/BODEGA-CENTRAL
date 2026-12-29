@@ -4185,7 +4185,7 @@
       {
         "pallet": "Bulto171",
         "ubicacion": "Bodega grande",
-        "foto": "BULTO171.jpeg",
+        "foto": "FOTOS/BULTO171.jpeg",
         "descripcion": "ALAMBRE GALVANIZADO Nº 14",
         "guia": "1301902",
         "cantidad_pallet": 100.0,
@@ -4203,5 +4203,29 @@
     "proveedor": "COVADONGA",
     "obra": "Por definir",
     "fecha_registro": "29/12/2026 15:30"
+  },
+  "1EA0003": {
+    "pallets": [
+      {
+        "pallet": "Bulto173",
+        "ubicacion": "BODEGA GRANDE",
+        "foto": "BULTO173.jpeg",
+        "descripcion": "ALAMBRE GALVANIZADO Nº 18",
+        "guia": "1309456",
+        "cantidad_pallet": 225.0,
+        "proveedor": "PUNTO MAESTRO",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 15:32"
+      }
+    ],
+    "pallet": "Bulto173",
+    "ubicacion": "BODEGA GRANDE",
+    "foto": "BULTO173.jpeg",
+    "descripcion": "ALAMBRE GALVANIZADO Nº 18",
+    "guia": "1309456",
+    "cantidad_pallet": 225.0,
+    "proveedor": "PUNTO MAESTRO",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 15:32"
   }
 }
