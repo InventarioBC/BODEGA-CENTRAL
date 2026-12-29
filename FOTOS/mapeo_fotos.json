@@ -3851,7 +3851,7 @@
       {
         "pallet": "Bulto168",
         "ubicacion": "Rack 10B4B4",
-        "foto": "BULTO168.jpeg",
+        "foto": "FOTOS/BULTO168.jpeg",
         "descripcion": "Mini Marco de Sierra Manual Thmhf1504",
         "guia": "1839661",
         "cantidad_pallet": 26.0,
@@ -3869,5 +3869,29 @@
     "proveedor": "Oviedo",
     "obra": "",
     "fecha_registro": "29/12/2026 14:47"
+  },
+  "2BA0487": {
+    "pallets": [
+      {
+        "pallet": "Bulto150",
+        "ubicacion": "Rack 10A2",
+        "foto": "BULTO150.jpeg",
+        "descripcion": "TALADRO/ATORNILLADOR INALAMBRICO 20V",
+        "guia": "1858827",
+        "cantidad_pallet": 4.0,
+        "proveedor": "Oviedo",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 14:49"
+      }
+    ],
+    "pallet": "Bulto150",
+    "ubicacion": "Rack 10A2",
+    "foto": "BULTO150.jpeg",
+    "descripcion": "TALADRO/ATORNILLADOR INALAMBRICO 20V",
+    "guia": "1858827",
+    "cantidad_pallet": 4.0,
+    "proveedor": "Oviedo",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 14:49"
   }
 }
