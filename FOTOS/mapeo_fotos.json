@@ -3947,7 +3947,7 @@
       {
         "pallet": "Bulto163",
         "ubicacion": "10A2",
-        "foto": "BULTO163.jpeg",
+        "foto": "FOTOS/BULTO163.jpeg",
         "descripcion": "MARTILLO CARPINTERO",
         "guia": "1858827",
         "cantidad_pallet": 4.0,
@@ -3965,5 +3965,29 @@
     "proveedor": "N/A",
     "obra": "",
     "fecha_registro": "29/12/2026 14:53"
+  },
+  "1TF0013": {
+    "pallets": [
+      {
+        "pallet": "Bulto166",
+        "ubicacion": "Rack 10A11",
+        "foto": "BULTO166.jpeg",
+        "descripcion": "PASTA SOLDAR 500 GR",
+        "guia": "1761800",
+        "cantidad_pallet": 30.0,
+        "proveedor": "INDEPP",
+        "obra": "Por definir",
+        "fecha_registro": "29/12/2026 14:54"
+      }
+    ],
+    "pallet": "Bulto166",
+    "ubicacion": "Rack 10A11",
+    "foto": "BULTO166.jpeg",
+    "descripcion": "PASTA SOLDAR 500 GR",
+    "guia": "1761800",
+    "cantidad_pallet": 30.0,
+    "proveedor": "INDEPP",
+    "obra": "Por definir",
+    "fecha_registro": "29/12/2026 14:54"
   }
 }
