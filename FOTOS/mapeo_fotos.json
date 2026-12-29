@@ -4292,7 +4292,7 @@
       {
         "pallet": "Bulto178",
         "ubicacion": "Patio",
-        "foto": "BULTO178.jpeg",
+        "foto": "FOTOS/BULTO178.jpeg",
         "descripcion": "TUBERIA METALICA FLEXIBLE 1 PULGADA",
         "guia": "549418",
         "cantidad_pallet": 60.0,
@@ -4310,5 +4310,29 @@
     "proveedor": "Dartel",
     "obra": "",
     "fecha_registro": "29/12/2026 15:41"
+  },
+  "1UCN0003": {
+    "pallets": [
+      {
+        "pallet": "Bulto177",
+        "ubicacion": "Patio",
+        "foto": "BULTO177.jpeg",
+        "descripcion": "Brazo acero Galvanizado Tipo L-150 diametro 1 1/2\"",
+        "guia": "980615",
+        "cantidad_pallet": 57.0,
+        "proveedor": "TECNORED",
+        "obra": "Amapola",
+        "fecha_registro": "29/12/2026 15:43"
+      }
+    ],
+    "pallet": "Bulto177",
+    "ubicacion": "Patio",
+    "foto": "BULTO177.jpeg",
+    "descripcion": "Brazo acero Galvanizado Tipo L-150 diametro 1 1/2\"",
+    "guia": "980615",
+    "cantidad_pallet": 57.0,
+    "proveedor": "TECNORED",
+    "obra": "Amapola",
+    "fecha_registro": "29/12/2026 15:43"
   }
 }
