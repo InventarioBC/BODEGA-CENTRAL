@@ -3779,7 +3779,7 @@
       {
         "pallet": "Bulto144",
         "ubicacion": "",
-        "foto": "BULTO144.jpeg",
+        "foto": "FOTOS/BULTO144.jpeg",
         "descripcion": "TX CONECTOR F COAXIAL COMPRESION CABLE RG6",
         "guia": "28581",
         "cantidad_pallet": 452.0,
@@ -3797,5 +3797,29 @@
     "proveedor": "",
     "obra": "",
     "fecha_registro": "29/12/2026 14:27"
+  },
+  "1UA0268": {
+    "pallets": [
+      {
+        "pallet": "Bulto 161",
+        "ubicacion": "",
+        "foto": "BULTO 161.jpeg",
+        "descripcion": "CABLE LIBRE HAL. RZ1-K 3 x 6 MM2 0.6/1 KV",
+        "guia": "27636",
+        "cantidad_pallet": 30.0,
+        "proveedor": "",
+        "obra": "",
+        "fecha_registro": "29/12/2026 14:29"
+      }
+    ],
+    "pallet": "Bulto 161",
+    "ubicacion": "",
+    "foto": "BULTO 161.jpeg",
+    "descripcion": "CABLE LIBRE HAL. RZ1-K 3 x 6 MM2 0.6/1 KV",
+    "guia": "27636",
+    "cantidad_pallet": 30.0,
+    "proveedor": "",
+    "obra": "",
+    "fecha_registro": "29/12/2026 14:29"
   }
 }
