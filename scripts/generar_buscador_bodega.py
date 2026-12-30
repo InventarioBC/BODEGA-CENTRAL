@@ -2078,14 +2078,17 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 <div class="modal-body p-4 bg-light">
                     <div id="dispatchSummaryBody"></div>
                 </div>
-                <div class="modal-footer bg-white d-flex justify-content-between">
+                <div class="modal-footer bg-white d-flex justify-content-between flex-wrap gap-2">
                     <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearAllReadyToShip()">
                         <i class="bi bi-trash me-1"></i>Desmarcar Todos
                     </button>
-                    <div class="d-flex gap-2 ms-auto">
+                    <div class="d-flex gap-2 ms-auto flex-wrap">
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-success fw-bold btn-sm" onclick="copyDispatchList()">
-                            <i class="bi bi-clipboard-check me-1"></i>Copiar Lista de Envío
+                        <button type="button" class="btn btn-outline-success fw-bold btn-sm" onclick="copyDispatchList()">
+                            <i class="bi bi-clipboard-check me-1"></i>Copiar Solo Texto (WhatsApp)
+                        </button>
+                        <button type="button" class="btn btn-success fw-bold btn-sm" onclick="copyDispatchForEmail(this)">
+                            <i class="bi bi-envelope-paper-fill me-1"></i>Copiar para Correo (Datos + Foto)
                         </button>
                     </div>
                 </div>
@@ -2109,6 +2112,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-4 bg-light">
+                    <div id="sendToObraPhotoPreview" class="mb-3" style="display:none;"></div>
                     <div class="mb-3">
                         <label class="form-label fw-bold text-dark">
                             <i class="bi bi-building text-primary me-1"></i>¿A qué Obra se necesita enviar? *
@@ -2131,7 +2135,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 <div class="modal-footer bg-white">
                     <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
                     <button type="button" class="btn btn-success fw-bold px-3" onclick="confirmSendToObra()">
-                        <i class="bi bi-send-check-fill me-1"></i>Confirmar Envío a Obra
+                        <i class="bi bi-send-check-fill me-1"></i>Confirmar y Copiar (Datos + Foto)
                     </button>
                 </div>
             </div>

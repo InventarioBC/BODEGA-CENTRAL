@@ -1157,14 +1157,17 @@
                 <div class="modal-body p-4 bg-light">
                     <div id="dispatchSummaryBody"></div>
                 </div>
-                <div class="modal-footer bg-white d-flex justify-content-between">
+                <div class="modal-footer bg-white d-flex justify-content-between flex-wrap gap-2">
                     <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearAllReadyToShip()">
                         <i class="bi bi-trash me-1"></i>Desmarcar Todos
                     </button>
-                    <div class="d-flex gap-2 ms-auto">
+                    <div class="d-flex gap-2 ms-auto flex-wrap">
                         <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
-                        <button type="button" class="btn btn-success fw-bold btn-sm" onclick="copyDispatchList()">
-                            <i class="bi bi-clipboard-check me-1"></i>Copiar Lista de Envío
+                        <button type="button" class="btn btn-outline-success fw-bold btn-sm" onclick="copyDispatchList()">
+                            <i class="bi bi-clipboard-check me-1"></i>Copiar Solo Texto (WhatsApp)
+                        </button>
+                        <button type="button" class="btn btn-success fw-bold btn-sm" onclick="copyDispatchForEmail(this)">
+                            <i class="bi bi-envelope-paper-fill me-1"></i>Copiar para Correo (Datos + Foto)
                         </button>
                     </div>
                 </div>
@@ -1188,6 +1191,7 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body p-4 bg-light">
+                    <div id="sendToObraPhotoPreview" class="mb-3" style="display:none;"></div>
                     <div class="mb-3">
                         <label class="form-label fw-bold text-dark">
                             <i class="bi bi-building text-primary me-1"></i>¿A qué Obra se necesita enviar? *
@@ -1210,7 +1214,7 @@
                 <div class="modal-footer bg-white">
                     <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
                     <button type="button" class="btn btn-success fw-bold px-3" onclick="confirmSendToObra()">
-                        <i class="bi bi-send-check-fill me-1"></i>Confirmar Envío a Obra
+                        <i class="bi bi-send-check-fill me-1"></i>Confirmar y Copiar (Datos + Foto)
                     </button>
                 </div>
             </div>
@@ -1883,9 +1887,10 @@
             pendingSendPalletName = pName;
 
             const catalog = getAllPalletsCatalog();
-            const pInfo = catalog[pName.toLowerCase()] || { name: pName, ubic: '', obra: '', items: [] };
+            const pInfo = catalog[pName.toLowerCase()] || { name: pName, ubic: '', file: '', files: [], obra: '', items: [] };
             const existingObra = getPalletDispatchObra(pName) || pInfo.obra || '';
             const existingNote = READY_TO_SHIP_NOTES[pName] || READY_TO_SHIP_NOTES[pName.toLowerCase()] || '';
+            const primaryPhoto = (pInfo.files && pInfo.files[0]) || pInfo.file || '';
 
             const titleEl = document.getElementById('sendToObraTitle');
             if (titleEl) titleEl.innerHTML = `<i class="bi bi-send-check-fill text-warning me-2"></i>Enviar ${escapeHtml(pName)} a Obra`;
@@ -1894,6 +1899,28 @@
             if (subEl) {
                 const matCount = pInfo.items ? pInfo.items.length : 0;
                 subEl.textContent = `${pInfo.ubic ? 'Rack: ' + pInfo.ubic + ' · ' : ''}${matCount} material(es)`;
+            }
+
+            const previewBox = document.getElementById('sendToObraPhotoPreview');
+            if (previewBox) {
+                if (primaryPhoto) {
+                    previewBox.innerHTML = `
+                        <div class="d-flex align-items-center gap-3 p-2 rounded border bg-white">
+                            <img src="${encodeURI(primaryPhoto)}" alt="${escapeHtml(pName)}"
+                                class="rounded border flex-shrink-0" style="width:58px; height:58px; object-fit:cover;"
+                                onerror="handleImgFallback(this, '${encodeURI(primaryPhoto)}')">
+                            <div class="small">
+                                <div class="fw-bold text-primary"><i class="bi bi-camera-fill me-1"></i>Incluye foto del bulto</div>
+                                <div class="text-muted" style="font-size:0.75rem;">Al confirmar se copiarán los datos y la foto para pegar directo en el correo.</div>
+                            </div>
+                        </div>
+                    `;
+                    previewBox.style.display = 'block';
+                    preloadPalletPhotos([pInfo]);
+                } else {
+                    previewBox.innerHTML = '';
+                    previewBox.style.display = 'none';
+                }
             }
 
             const obraInp = document.getElementById('sendToObraInput');
@@ -1967,12 +1994,17 @@
             applyFilters();
             renderRegisteredPalletsGrid();
 
+            copySinglePalletForEmail(
+                pName,
+                null,
+                `✅ ${pName} marcado para ${obraVal} y copiado (Datos + Foto). Ya puedes pegarlo (Ctrl+V) en el correo.`
+            );
+
             const modalEl = document.getElementById('sendToObraModal');
             if (modalEl) {
                 const inst = bootstrap.Modal.getInstance(modalEl);
                 if (inst) inst.hide();
             }
-            showToast(`✅ ${pName} marcado para enviar a ${obraVal}`);
         }
 
         function togglePalletReadyToShip(palletName, event) {
