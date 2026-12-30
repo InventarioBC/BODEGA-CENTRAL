@@ -1273,11 +1273,15 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <i class="bi bi-arrow-repeat fs-6"></i>
                     <span id="btnHeaderSyncText"><span class="d-none d-sm-inline">Actualizar / </span>Sincronizar</span>
                 </button>
-                <button id="btnHeaderIconstruye" type="button" class="btn btn-sm fw-bold rounded-pill px-2 px-md-3 shadow-sm d-flex align-items-center gap-1 editor-only" style="background:#EEF4FF; color:#1E40AF; border:1px solid #93C5FD;" onclick="triggerIconstruyeSync()" title="Descargar stock fresco directamente desde iConstruye (Solo Edición)">
+                <button id="btnHeaderIconstruye" type="button" class="btn btn-sm fw-bold rounded-pill px-3 shadow-sm d-flex align-items-center gap-1 editor-only" style="background:#EEF4FF; color:#1E40AF; border:1px solid #93C5FD;" onclick="triggerIconstruyeSync()" title="Descargar stock, guías y precios actualizados directamente desde iConstruye (Solo Edición)">
                     <i class="bi bi-cloud-download-fill fs-6"></i>
-                    <span id="btnHeaderIconstruyeText" class="d-none d-md-inline">iConstruye</span>
+                    <span id="btnHeaderIconstruyeText">🌐 Descargar Stock de iConstruye</span>
                 </button>
             </div>
+        </div>
+        <div id="iconstruyeSyncStatusBanner" class="alert alert-info py-2 px-3 mb-3 small d-none align-items-center gap-2 shadow-sm">
+            <span id="iconstruyeSyncSpinner" class="spinner-border spinner-border-sm flex-shrink-0" role="status"></span>
+            <span id="iconstruyeSyncStatusText" class="fw-semibold"></span>
         </div>
 
         <!-- VISTA 1: BULTOS Y PALLETS (PRINCIPAL) -->
@@ -1536,18 +1540,11 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         <small class="text-muted" id="inventorySyncLabel">Última actualización: {sync_ts} · Depto. Eléctrico</small>
                     </div>
                 </div>
-                <div class="d-flex align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
                     <span class="badge px-3 py-2 fw-semibold" style="background:#EBF5F0; color:#2D7A56; border:1px solid #86C1A4;">
                         <i class="bi bi-check-circle-fill me-1"></i>Sincronizado en Tiempo Real
                     </span>
-                    <button id="btnSyncIconstruyeInv" type="button" class="btn btn-sm fw-bold rounded-pill px-3 shadow-sm editor-only" style="background:#EEF4FF; color:#1E40AF; border:1px solid #93C5FD;" onclick="triggerIconstruyeSync()" title="Descargar stock, guías y precios actualizados directamente desde iConstruye (Solo Edición)">
-                        <i class="bi bi-cloud-download-fill me-1"></i>🌐 Descargar Stock de iConstruye
-                    </button>
                 </div>
-            </div>
-            <div id="iconstruyeSyncStatusBanner" class="alert alert-info py-2 px-3 mt-2 mb-0 small d-none align-items-center gap-2">
-                <span id="iconstruyeSyncSpinner" class="spinner-border spinner-border-sm flex-shrink-0" role="status"></span>
-                <span id="iconstruyeSyncStatusText" class="fw-semibold"></span>
             </div>
         </div>
         <!-- KPI Dashboard Cards Pastel -->
@@ -7266,23 +7263,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function setIconstruyeButtonsBusy(busy, statusText = '', isError = false, isSuccess = false) {{
-            const invBtn = document.getElementById('btnSyncIconstruyeInv');
             const hdrBtn = document.getElementById('btnHeaderIconstruye');
-            const hdrTxt = document.getElementById('btnHeaderIconstruyeText');
-            [invBtn, hdrBtn].forEach(btn => {{
-                if (!btn) return;
-                btn.disabled = !!busy;
-                btn.classList.toggle('opacity-75', !!busy);
-            }});
-            if (invBtn) {{
-                invBtn.innerHTML = busy
-                    ? '<span class="spinner-border spinner-border-sm me-1"></span>Actualizando iConstruye...'
-                    : '<i class="bi bi-cloud-download-fill me-1"></i>🌐 Descargar Stock de iConstruye';
-            }}
-            if (hdrTxt) {{
-                hdrTxt.innerHTML = busy
-                    ? '<span class="spinner-border spinner-border-sm me-1"></span>Descargando...'
-                    : 'iConstruye';
+            if (hdrBtn) {{
+                hdrBtn.disabled = !!busy;
+                hdrBtn.classList.toggle('opacity-75', !!busy);
+                hdrBtn.innerHTML = busy
+                    ? '<span class="spinner-border spinner-border-sm me-1"></span><span id="btnHeaderIconstruyeText">Actualizando iConstruye...</span>'
+                    : '<i class="bi bi-cloud-download-fill me-1"></i><span id="btnHeaderIconstruyeText">🌐 Descargar Stock de iConstruye</span>';
             }}
             const banner = document.getElementById('iconstruyeSyncStatusBanner');
             const spinner = document.getElementById('iconstruyeSyncSpinner');
@@ -7512,7 +7499,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v41') caches.delete(k);
+                            if (k !== 'bodega-central-v42') caches.delete(k);
                         }});
                     }});
                 }}
@@ -7552,9 +7539,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=41').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=42').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v41 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v42 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});

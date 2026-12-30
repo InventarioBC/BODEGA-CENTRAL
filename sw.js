@@ -1,7 +1,7 @@
 // Service Worker para Bodega Central (Guzmán y Larraín Depto. Eléctrico)
-// Versión 41: Botón en vivo para descargar inventario actualizado desde iConstruye
+// Versión 42: Botón único 'Descargar Stock de iConstruye' visible en ambas pestañas
 
-const CACHE_NAME = 'bodega-central-v41';
+const CACHE_NAME = 'bodega-central-v42';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
       return cache.addAll(PRECACHE_ASSETS).catch(err => {
-        console.warn('[SW v41] Error precacheando:', err);
+        console.warn('[SW v42] Error precacheando:', err);
       });
     })
   );
