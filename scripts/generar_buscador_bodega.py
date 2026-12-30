@@ -2393,7 +2393,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             if (btn) {{ btn.disabled = true; btn.textContent = 'Verificando...'; }}
 
             try {{
-                const resp = await fetch(getApiUrl('/api/verify_pin'), {{
+                const resp = await fetchWithTunnelFallback('/api/verify_pin', {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
                     body: JSON.stringify({{ role, user, pin }})
@@ -2428,8 +2428,12 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     ? `🔓 Sesión iniciada: ${{verifiedUser}} (Bodega / Edición)`
                     : `👁️ Sesión iniciada: ${{verifiedUser}} (Solo Lectura)`);
             }} catch (err) {{
+                const rawMsg = String((err && err.message) || '');
+                const isNetErr = /failed to fetch|networkerror|load failed|name_not_resolved/i.test(rawMsg);
                 if (errEl) {{
-                    errEl.textContent = err.message || 'Clave incorrecta o sin conexión al servidor.';
+                    errEl.textContent = isNetErr
+                        ? 'No se pudo conectar con el servidor de Bodega en línea (túnel en reconexión). Intenta nuevamente en unos segundos o usa http://192.168.1.18:8080/ en la bodega.'
+                        : (rawMsg || 'Clave incorrecta o sin conexión al servidor.');
                     errEl.style.display = 'block';
                 }}
             }} finally {{
@@ -2508,7 +2512,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
             // Validar silenciosamente credenciales en segundo plano por si cambió la clave
             try {{
-                const resp = await fetch(getApiUrl('/api/verify_pin'), {{
+                const resp = await fetchWithTunnelFallback('/api/verify_pin', {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
                     body: JSON.stringify({{ role: CURRENT_USER_ROLE, user: CURRENT_USER_NAME, pin: savedPin }})
@@ -8099,7 +8103,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v44') caches.delete(k);
+                            if (k !== 'bodega-central-v45') caches.delete(k);
                         }});
                     }});
                 }}
@@ -8139,9 +8143,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=44').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=45').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v44 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v45 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});

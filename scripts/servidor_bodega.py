@@ -325,6 +325,18 @@ def rebuild_inventory_async():
     threading.Thread(target=_worker, daemon=True).start()
 
 
+def is_tunnel_url_reachable(url: str, timeout: float = 4.0) -> bool:
+    """Verify a public HTTPS tunnel resolves in DNS and serves /api/status."""
+    if not url or not str(url).startswith("https://"):
+        return False
+    try:
+        target = str(url).rstrip("/") + "/api/status"
+        with urllib.request.urlopen(target, timeout=timeout) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
 FALLBACK_TUNNEL_PROCESS = None
 FALLBACK_TUNNEL_STARTED = False
 
@@ -340,6 +352,7 @@ def start_ssh_tunnel(port: int) -> None:
     ssh_bin = shutil.which("ssh") or r"C:\WINDOWS\System32\OpenSSH\ssh.exe"
     if not Path(ssh_bin).exists():
         print("[WARN] ssh.exe no encontrado para túnel fallback.")
+        FALLBACK_TUNNEL_STARTED = False
         return
 
     def ssh_worker():
@@ -348,7 +361,10 @@ def start_ssh_tunnel(port: int) -> None:
             try:
                 cmd = [
                     ssh_bin,
+                    "-T",
                     "-o", "StrictHostKeyChecking=no",
+                    "-o", "BatchMode=yes",
+                    "-o", "ExitOnForwardFailure=yes",
                     "-o", "ServerAliveInterval=30",
                     "-R", f"80:127.0.0.1:{port}",
                     "nokey@localhost.run"
@@ -366,11 +382,15 @@ def start_ssh_tunnel(port: int) -> None:
                 print(f"[OK] Túnel SSH fallback iniciado con PID: {FALLBACK_TUNNEL_PROCESS.pid}")
 
                 for line in iter(FALLBACK_TUNNEL_PROCESS.stdout.readline, ""):
-                    m = re.search(r"https://[a-zA-Z0-9-]+\.lhr\.life", line)
+                    m = re.search(r"https://[a-zA-Z0-9.-]+\.lhr\.life", line)
                     if m:
                         new_url = m.group(0)
-                        # NEVER overwrite an active Cloudflare tunnel with slow SSH fallback
-                        if not PUBLIC_TUNNEL_URL or "lhr.life" in PUBLIC_TUNNEL_URL:
+                        cf_is_alive = (
+                            PUBLIC_TUNNEL_URL
+                            and "trycloudflare.com" in PUBLIC_TUNNEL_URL
+                            and is_tunnel_url_reachable(PUBLIC_TUNNEL_URL, timeout=3.5)
+                        )
+                        if not cf_is_alive and new_url != PUBLIC_TUNNEL_URL:
                             PUBLIC_TUNNEL_URL = new_url
                             local_ip = get_local_ip()
                             update_launcher_files(PUBLIC_TUNNEL_URL, local_ip, port)
@@ -390,7 +410,7 @@ def start_ssh_tunnel(port: int) -> None:
 
 
 def start_cloudflare_tunnel(port: int) -> None:
-    """Start cloudflared quick tunnel in background and extract public HTTPS URL, with SSH fallback."""
+    """Start cloudflared quick tunnel in background and extract public HTTPS URL, with verified SSH fallback."""
     global PUBLIC_TUNNEL_URL, TUNNEL_PROCESS
 
     cf_bin = find_cloudflared()
@@ -399,14 +419,12 @@ def start_cloudflare_tunnel(port: int) -> None:
         start_ssh_tunnel(port)
         return
 
-    cf_log = Path(r"C:\Users\Bodeg\cloudflared.log")
-
     def tunnel_worker():
         global PUBLIC_TUNNEL_URL, TUNNEL_PROCESS
         backoff = 5
         while True:
+            dns_failed = False
             try:
-                # Truncate log file safely
                 cmd = [
                     cf_bin,
                     "tunnel",
@@ -425,27 +443,41 @@ def start_cloudflare_tunnel(port: int) -> None:
                 )
                 print(f"[OK] cloudflared iniciado con PID: {TUNNEL_PROCESS.pid}")
 
-                found_url = False
                 for line in iter(TUNNEL_PROCESS.stdout.readline, ""):
                     m = re.search(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com", line)
                     if m:
                         new_url = m.group(0)
-                        found_url = True
-                        if new_url != PUBLIC_TUNNEL_URL:
-                            PUBLIC_TUNNEL_URL = new_url
-                            local_ip = get_local_ip()
-                            update_launcher_files(PUBLIC_TUNNEL_URL, local_ip, port)
-                            print("\n" + "=" * 68)
-                            print("  ¡TÚNEL SEGURO HTTPS CLOUDFLARE CONECTADO EXITOSAMENTE!")
-                            print("=" * 68)
-                            print(f"  Acceso Celular (5G / 4G):  {PUBLIC_TUNNEL_URL}")
-                            print(f"  Acceso Wi-Fi Bodega:       http://{local_ip}:{port}/")
-                            print("=" * 68 + "\n")
-                            if FALLBACK_TUNNEL_PROCESS:
-                                try:
-                                    FALLBACK_TUNNEL_PROCESS.terminate()
-                                except Exception:
-                                    pass
+                        verified = False
+                        for _attempt in range(4):
+                            time.sleep(3)
+                            if is_tunnel_url_reachable(new_url, timeout=4.0):
+                                verified = True
+                                break
+                        if verified:
+                            if new_url != PUBLIC_TUNNEL_URL:
+                                PUBLIC_TUNNEL_URL = new_url
+                                local_ip = get_local_ip()
+                                update_launcher_files(PUBLIC_TUNNEL_URL, local_ip, port)
+                                print("\n" + "=" * 68)
+                                print("  ¡TÚNEL SEGURO HTTPS CLOUDFLARE CONECTADO EXITOSAMENTE!")
+                                print("=" * 68)
+                                print(f"  Acceso Celular (5G / 4G):  {PUBLIC_TUNNEL_URL}")
+                                print(f"  Acceso Wi-Fi Bodega:       http://{local_ip}:{port}/")
+                                print("=" * 68 + "\n")
+                                if FALLBACK_TUNNEL_PROCESS:
+                                    try:
+                                        FALLBACK_TUNNEL_PROCESS.terminate()
+                                    except Exception:
+                                        pass
+                        else:
+                            print(f"[WARN] Túnel Cloudflare ({new_url}) sin resolución DNS pública; activando túnel SSH fallback...")
+                            dns_failed = True
+                            start_ssh_tunnel(port)
+                            try:
+                                TUNNEL_PROCESS.terminate()
+                            except Exception:
+                                pass
+                            break
                     if "429" in line:
                         print("[WARN] Cloudflare respondió 429. Activando túnel fallback...")
                         start_ssh_tunnel(port)
@@ -454,15 +486,15 @@ def start_cloudflare_tunnel(port: int) -> None:
                 if TUNNEL_PROCESS.poll() is None:
                     TUNNEL_PROCESS.wait()
 
-                duration = time.time() - t_start
-                if duration > 60:
-                    backoff = 5
+                if dns_failed:
+                    backoff = 45
                 else:
-                    backoff = min(backoff * 2, 120)
+                    duration = time.time() - t_start
+                    backoff = 5 if duration > 60 else min(backoff * 2, 120)
 
                 print(f"[WARN] cloudflared terminó con código {TUNNEL_PROCESS.returncode}. Reintentando en {backoff}s...")
-                # Asegurar que el túnel fallback esté activo si cloudflared cae
-                if not PUBLIC_TUNNEL_URL or "trycloudflare" in PUBLIC_TUNNEL_URL:
+                # Asegurar que el túnel fallback esté activo si cloudflared cae o falló DNS
+                if not PUBLIC_TUNNEL_URL or dns_failed or not is_tunnel_url_reachable(PUBLIC_TUNNEL_URL, timeout=3.0):
                     start_ssh_tunnel(port)
             except Exception as e_tun:
                 print(f"[ERROR] Error en túnel Cloudflare: {e_tun}")
