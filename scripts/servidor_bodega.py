@@ -57,7 +57,7 @@ URL_TXT_FILE = BASE_DIR / "url_celular.txt"
 READY_TO_SHIP_FILE = FOTOS_DIR / "listos_para_enviar.json"
 ACCESS_CONFIG_FILE = Path(r"C:\Bodega\config_acceso.json")
 DEFAULT_EDITOR_PIN = "2026"
-READONLY_USERS = ["FFERREIRA", "JCASTRO", "LGARCIA", "AVEJAR", "ABRAVO", "MLOPEZ"]
+READONLY_USERS = ["FFERREIRA", "JCASTRO", "LGARCIA", "AVEJAR", "ABRAVO", "MLOPEZ", "HWICKI", "JDEVIA"]
 EDITOR_USERS = ["ABRAVO", "MLOPEZ"]
 ICONSTRUYE_SCRIPT = Path(r"C:\Bodega\scripts\iconstruye_bodega_central.py")
 

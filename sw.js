@@ -1,7 +1,7 @@
 // Service Worker para Bodega Central (Guzmán y Larraín Depto. Eléctrico)
-// Versión 45: Reconexión automática de túnel al iniciar sesión con usuario y clave
+// Versión 46: Nuevos usuarios Solo Lectura HWICKI y JDEVIA
 
-const CACHE_NAME = 'bodega-central-v45';
+const CACHE_NAME = 'bodega-central-v46';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
       return cache.addAll(PRECACHE_ASSETS).catch(err => {
-        console.warn('[SW v45] Error precacheando:', err);
+        console.warn('[SW v46] Error precacheando:', err);
       });
     })
   );

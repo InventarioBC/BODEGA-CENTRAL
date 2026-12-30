@@ -2181,6 +2181,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                             <option value="AVEJAR">AVEJAR</option>
                                             <option value="ABRAVO">ABRAVO</option>
                                             <option value="MLOPEZ">MLOPEZ</option>
+                                            <option value="HWICKI">HWICKI</option>
+                                            <option value="JDEVIA">JDEVIA</option>
                                         </select>
                                     </div>
                                     <div class="col-sm-6">
@@ -2271,7 +2273,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         // === CONTROL DE PERFILES Y USUARIOS: SOLO LECTURA vs BODEGA EDICIÓN ===
-        const READONLY_USERS = ['FFERREIRA', 'JCASTRO', 'LGARCIA', 'AVEJAR', 'ABRAVO', 'MLOPEZ'];
+        const READONLY_USERS = ['FFERREIRA', 'JCASTRO', 'LGARCIA', 'AVEJAR', 'ABRAVO', 'MLOPEZ', 'HWICKI', 'JDEVIA'];
         const EDITOR_USERS = ['ABRAVO', 'MLOPEZ'];
         const ROLE_STORAGE_KEY = 'bodega_user_role';
         const USER_STORAGE_KEY = 'bodega_user_name';
@@ -8103,7 +8105,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v45') caches.delete(k);
+                            if (k !== 'bodega-central-v46') caches.delete(k);
                         }});
                     }});
                 }}
@@ -8143,9 +8145,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=45').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=46').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v45 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v46 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});
