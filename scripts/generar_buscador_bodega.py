@@ -2158,46 +2158,75 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 </div>
                 <div class="modal-body p-4 bg-light">
                     <!-- Opción 1: Solo Lectura -->
-                    <div class="card role-card-choice rounded-3 mb-3 p-3 bg-white" onclick="selectReadonlyRole()">
+                    <div class="card rounded-3 mb-3 p-3 bg-white border-primary-subtle shadow-sm">
                         <div class="d-flex align-items-start gap-3">
                             <div class="rounded-circle p-2 bg-primary-subtle text-primary flex-shrink-0">
                                 <i class="bi bi-eye-fill fs-4"></i>
                             </div>
                             <div class="flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1">
                                     <h6 class="fw-bold text-dark mb-1">Solo Lectura / Consulta</h6>
-                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Sin clave</span>
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Usuario + Clave</span>
                                 </div>
                                 <p class="text-muted small mb-2">
-                                    Permite revisar inventario, fotos, bultos, guías, exportar Excel/CSV y <strong>solicitar envío de pallets indicando la obra de destino</strong>. No permite agregar, modificar ni eliminar bultos o fotos.
+                                    Permite revisar inventario, fotos, bultos, guías y <strong>solicitar envío de pallets a obra dejando tu nombre registrado</strong>. No permite modificar ni eliminar bultos o fotos.
                                 </p>
-                                <span class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3">
-                                    <i class="bi bi-box-arrow-in-right me-1"></i>Entrar en Solo Lectura
-                                </span>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-sm-6">
+                                        <select id="roleReadonlyUserSelect" class="form-select form-select-sm fw-bold">
+                                            <option value="">-- Elegir Usuario --</option>
+                                            <option value="FFERREIRA">FFERREIRA</option>
+                                            <option value="JCASTRO">JCASTRO</option>
+                                            <option value="LGARCIA">LGARCIA</option>
+                                            <option value="AVEJAR">AVEJAR</option>
+                                            <option value="ABRAVO">ABRAVO</option>
+                                            <option value="MLOPEZ">MLOPEZ</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-group input-group-sm">
+                                            <input type="password" id="roleReadonlyPinInput" class="form-control fw-bold" inputmode="numeric" maxlength="12" placeholder="Clave" onkeydown="if(event.key==='Enter') submitRoleLogin('readonly')">
+                                            <button type="button" class="btn btn-primary fw-bold px-3" id="btnVerifyReadonlyPin" onclick="submitRoleLogin('readonly')">
+                                                Entrar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="roleReadonlyError" class="small text-danger fw-semibold" style="display:none;"></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Opción 2: Bodega / Edición -->
-                    <div class="card role-card-choice rounded-3 p-3 bg-white border-success-subtle">
+                    <div class="card rounded-3 p-3 bg-white border-success-subtle shadow-sm">
                         <div class="d-flex align-items-start gap-3">
                             <div class="rounded-circle p-2 bg-success-subtle text-success flex-shrink-0">
                                 <i class="bi bi-unlock-fill fs-4"></i>
                             </div>
                             <div class="flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1">
                                     <h6 class="fw-bold text-dark mb-1">Bodega / Edición</h6>
-                                    <span class="badge bg-success-subtle text-success border border-success-subtle">Con PIN</span>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">ABRAVO / MLOPEZ</span>
                                 </div>
                                 <p class="text-muted small mb-2">
-                                    Para personal autorizado que sube bultos, toma fotos, edita ubicaciones y gestiona envíos a obra.
+                                    Únicos usuarios autorizados para crear/editar bultos, subir fotos, actualizar desde iConstruye y también solicitar envíos.
                                 </p>
-                                <div class="input-group input-group-sm mb-2">
-                                    <span class="input-group-text bg-light"><i class="bi bi-key-fill text-success"></i></span>
-                                    <input type="password" id="roleEditorPinInput" class="form-control fw-bold" inputmode="numeric" maxlength="12" placeholder="Ingresa el PIN de Bodega (ej: 4 dígitos)" onkeydown="if(event.key==='Enter') submitEditorPinLogin()">
-                                    <button type="button" class="btn btn-success fw-bold px-3" id="btnVerifyEditorPin" onclick="submitEditorPinLogin()">
-                                        Activar
-                                    </button>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-sm-6">
+                                        <select id="roleEditorUserSelect" class="form-select form-select-sm fw-bold">
+                                            <option value="">-- Elegir Usuario --</option>
+                                            <option value="ABRAVO">ABRAVO</option>
+                                            <option value="MLOPEZ">MLOPEZ</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-group input-group-sm">
+                                            <input type="password" id="roleEditorPinInput" class="form-control fw-bold" inputmode="numeric" maxlength="12" placeholder="Clave" onkeydown="if(event.key==='Enter') submitRoleLogin('editor')">
+                                            <button type="button" class="btn btn-success fw-bold px-3" id="btnVerifyEditorPin" onclick="submitRoleLogin('editor')">
+                                                Activar
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div id="rolePinError" class="small text-danger fw-semibold" style="display:none;"></div>
                             </div>
@@ -2210,10 +2239,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             <i class="bi bi-link-45deg me-1"></i>Copiar Enlace Directo "Solo Lectura" (para compartir)
                         </button>
                         <div id="changePinBox" class="editor-only bg-white p-2 rounded border">
-                            <small class="fw-bold text-muted d-block mb-1"><i class="bi bi-shield-lock me-1"></i>Cambiar PIN de Edición (actualmente activo):</small>
+                            <small class="fw-bold text-muted d-block mb-1"><i class="bi bi-shield-lock me-1"></i>Cambiar Clave de Acceso Compartida (actualmente activa):</small>
                             <div class="input-group input-group-sm">
-                                <input type="password" id="newEditorPinInput" class="form-control" inputmode="numeric" maxlength="12" placeholder="Nuevo PIN (4 a 12 dígitos)">
-                                <button type="button" class="btn btn-outline-primary fw-semibold" onclick="submitChangeEditorPin()">Guardar PIN</button>
+                                <input type="password" id="newEditorPinInput" class="form-control" inputmode="numeric" maxlength="12" placeholder="Nueva clave (4 a 12 caracteres)">
+                                <button type="button" class="btn btn-outline-primary fw-semibold" onclick="submitChangeEditorPin()">Guardar Clave</button>
                             </div>
                         </div>
                     </div>
@@ -2241,13 +2270,17 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             return endpoint;
         }}
 
-        // === CONTROL DE PERFILES: SOLO LECTURA vs BODEGA EDICIÓN ===
+        // === CONTROL DE PERFILES Y USUARIOS: SOLO LECTURA vs BODEGA EDICIÓN ===
+        const READONLY_USERS = ['FFERREIRA', 'JCASTRO', 'LGARCIA', 'AVEJAR', 'ABRAVO', 'MLOPEZ'];
+        const EDITOR_USERS = ['ABRAVO', 'MLOPEZ'];
         const ROLE_STORAGE_KEY = 'bodega_user_role';
+        const USER_STORAGE_KEY = 'bodega_user_name';
         const PIN_STORAGE_KEY = 'bodega_editor_pin';
         let CURRENT_USER_ROLE = 'readonly'; // 'readonly' | 'editor'
+        let CURRENT_USER_NAME = '';
 
         function isEditorRole() {{
-            return CURRENT_USER_ROLE === 'editor';
+            return CURRENT_USER_ROLE === 'editor' && EDITOR_USERS.includes(CURRENT_USER_NAME);
         }}
 
         function getStoredEditorPin() {{
@@ -2263,12 +2296,20 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 'Content-Type': 'application/json',
                 'X-Bodega-Pin': getStoredEditorPin(),
                 'X-Bodega-Role': CURRENT_USER_ROLE,
+                'X-Bodega-User': CURRENT_USER_NAME || '',
                 ...extraHeaders
             }};
         }}
 
-        function applyRoleToUI(role) {{
-            CURRENT_USER_ROLE = (role === 'editor') ? 'editor' : 'readonly';
+        function applyRoleToUI(role, username = '') {{
+            const cleanUser = String(username || CURRENT_USER_NAME || '').trim().toUpperCase();
+            if (role === 'editor' && EDITOR_USERS.includes(cleanUser)) {{
+                CURRENT_USER_ROLE = 'editor';
+                CURRENT_USER_NAME = cleanUser;
+            }} else {{
+                CURRENT_USER_ROLE = 'readonly';
+                CURRENT_USER_NAME = READONLY_USERS.includes(cleanUser) ? cleanUser : '';
+            }}
             const body = document.body;
             if (body) {{
                 if (CURRENT_USER_ROLE === 'editor') {{
@@ -2280,31 +2321,42 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 }}
             }}
             const btn = document.getElementById('btnRoleIndicator');
-            const txt = document.getElementById('roleIndicatorText');
-            if (btn && txt) {{
+            if (btn) {{
                 if (CURRENT_USER_ROLE === 'editor') {{
                     btn.className = 'btn btn-warning btn-sm fw-bold rounded-pill px-3 shadow-sm';
-                    btn.innerHTML = '<i class="bi bi-unlock-fill me-1"></i><span id="roleIndicatorText">Bodega (Edición)</span>';
+                    btn.innerHTML = `<i class="bi bi-unlock-fill me-1"></i><span id="roleIndicatorText">${{escapeHtml(CURRENT_USER_NAME)}} · Bodega (Edición)</span>`;
+                }} else if (CURRENT_USER_NAME) {{
+                    btn.className = 'btn btn-light btn-sm fw-bold rounded-pill px-3 shadow-sm';
+                    btn.innerHTML = `<i class="bi bi-eye-fill text-primary me-1"></i><span id="roleIndicatorText">${{escapeHtml(CURRENT_USER_NAME)}} · Solo Lectura</span>`;
                 }} else {{
                     btn.className = 'btn btn-light btn-sm fw-bold rounded-pill px-3 shadow-sm';
-                    btn.innerHTML = '<i class="bi bi-eye-fill text-primary me-1"></i><span id="roleIndicatorText">Solo Lectura</span>';
+                    btn.innerHTML = '<i class="bi bi-person-circle text-primary me-1"></i><span id="roleIndicatorText">Iniciar Sesión</span>';
                 }}
             }}
         }}
 
-        function openRoleAccessModal(msg = '') {{
-            const errEl = document.getElementById('rolePinError');
-            if (errEl) {{
-                if (msg) {{
-                    errEl.textContent = msg;
-                    errEl.style.display = 'block';
-                }} else {{
-                    errEl.style.display = 'none';
-                    errEl.textContent = '';
+        function openRoleAccessModal(msg = '', focusRole = 'editor') {{
+            const roErr = document.getElementById('roleReadonlyError');
+            const edErr = document.getElementById('rolePinError');
+            if (roErr) {{ roErr.style.display = 'none'; roErr.textContent = ''; }}
+            if (edErr) {{ edErr.style.display = 'none'; edErr.textContent = ''; }}
+            if (msg) {{
+                const targetErr = (focusRole === 'readonly') ? roErr : edErr;
+                if (targetErr) {{
+                    targetErr.textContent = msg;
+                    targetErr.style.display = 'block';
                 }}
             }}
+            const roSel = document.getElementById('roleReadonlyUserSelect');
+            if (roSel && READONLY_USERS.includes(CURRENT_USER_NAME)) roSel.value = CURRENT_USER_NAME;
+            const edSel = document.getElementById('roleEditorUserSelect');
+            if (edSel && EDITOR_USERS.includes(CURRENT_USER_NAME)) edSel.value = CURRENT_USER_NAME;
+
+            const roPin = document.getElementById('roleReadonlyPinInput');
+            if (roPin) roPin.value = '';
             const pinInp = document.getElementById('roleEditorPinInput');
             if (pinInp) pinInp.value = '';
+
             const modalEl = document.getElementById('roleAccessModal');
             if (modalEl) {{
                 const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
@@ -2314,77 +2366,86 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
         function requireEditorAccess() {{
             if (isEditorRole() && getStoredEditorPin()) return true;
-            openRoleAccessModal('Estás en modo Solo Lectura. Ingresa el PIN de Bodega para modificar.');
+            openRoleAccessModal('Solo ABRAVO o MLOPEZ en modo Bodega/Edición con clave pueden modificar.', 'editor');
             return false;
         }}
 
-        function selectReadonlyRole() {{
-            try {{
-                localStorage.setItem(ROLE_STORAGE_KEY, 'readonly');
-                localStorage.removeItem(PIN_STORAGE_KEY);
-            }} catch (e) {{}}
-            applyRoleToUI('readonly');
-            const bultoCol = document.getElementById('formNuevoBultoCollapse');
-            if (bultoCol && bultoCol.classList.contains('show')) {{
-                try {{ bootstrap.Collapse.getOrCreateInstance(bultoCol).hide(); }} catch (e) {{}}
-            }}
-            const modalEl = document.getElementById('roleAccessModal');
-            if (modalEl) {{
-                const inst = bootstrap.Modal.getInstance(modalEl);
-                if (inst) inst.hide();
-            }}
-            try {{ applyFilters(); renderRegisteredPalletsGrid(); }} catch (e) {{}}
-            showToast('👁️ Modo Solo Lectura activado');
-        }}
+        async function submitRoleLogin(targetRole) {{
+            const isEditor = (targetRole === 'editor');
+            const role = isEditor ? 'editor' : 'readonly';
+            const userSel = document.getElementById(isEditor ? 'roleEditorUserSelect' : 'roleReadonlyUserSelect');
+            const pinInp = document.getElementById(isEditor ? 'roleEditorPinInput' : 'roleReadonlyPinInput');
+            const errEl = document.getElementById(isEditor ? 'rolePinError' : 'roleReadonlyError');
+            const btn = document.getElementById(isEditor ? 'btnVerifyEditorPin' : 'btnVerifyReadonlyPin');
 
-        async function submitEditorPinLogin() {{
-            const pinInp = document.getElementById('roleEditorPinInput');
-            const errEl = document.getElementById('rolePinError');
-            const btn = document.getElementById('btnVerifyEditorPin');
-            const pin = pinInp ? pinInp.value.trim() : '';
+            const user = userSel ? String(userSel.value || '').trim().toUpperCase() : '';
+            const pin = pinInp ? String(pinInp.value || '').trim() : '';
+
+            if (!user) {{
+                if (errEl) {{ errEl.textContent = 'Selecciona tu usuario.'; errEl.style.display = 'block'; }}
+                return;
+            }}
             if (!pin) {{
-                if (errEl) {{ errEl.textContent = 'Ingresa el PIN de Bodega.'; errEl.style.display = 'block'; }}
+                if (errEl) {{ errEl.textContent = 'Ingresa la clave de acceso.'; errEl.style.display = 'block'; }}
                 return;
             }}
             if (errEl) errEl.style.display = 'none';
             if (btn) {{ btn.disabled = true; btn.textContent = 'Verificando...'; }}
+
             try {{
                 const resp = await fetch(getApiUrl('/api/verify_pin'), {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
-                    body: JSON.stringify({{ pin }})
+                    body: JSON.stringify({{ role, user, pin }})
                 }});
                 const data = await resp.json();
                 if (!resp.ok || !data.success) {{
-                    throw new Error(data.error || 'PIN incorrecto');
+                    throw new Error(data.error || 'Usuario o clave incorrectos');
                 }}
+                const verifiedUser = String(data.user || user).toUpperCase();
+                const verifiedRole = (data.role === 'editor') ? 'editor' : 'readonly';
+
                 try {{
-                    localStorage.setItem(ROLE_STORAGE_KEY, 'editor');
+                    localStorage.setItem(ROLE_STORAGE_KEY, verifiedRole);
+                    localStorage.setItem(USER_STORAGE_KEY, verifiedUser);
                     localStorage.setItem(PIN_STORAGE_KEY, pin);
                 }} catch (e) {{}}
-                applyRoleToUI('editor');
+
+                applyRoleToUI(verifiedRole, verifiedUser);
+                if (verifiedRole !== 'editor') {{
+                    const bultoCol = document.getElementById('formNuevoBultoCollapse');
+                    if (bultoCol && bultoCol.classList.contains('show')) {{
+                        try {{ bootstrap.Collapse.getOrCreateInstance(bultoCol).hide(); }} catch (e) {{}}
+                    }}
+                }}
                 const modalEl = document.getElementById('roleAccessModal');
                 if (modalEl) {{
                     const inst = bootstrap.Modal.getInstance(modalEl);
                     if (inst) inst.hide();
                 }}
                 try {{ applyFilters(); renderRegisteredPalletsGrid(); }} catch (e) {{}}
-                showToast('🔓 Modo Bodega / Edición activado');
+                showToast(verifiedRole === 'editor'
+                    ? `🔓 Sesión iniciada: ${{verifiedUser}} (Bodega / Edición)`
+                    : `👁️ Sesión iniciada: ${{verifiedUser}} (Solo Lectura)`);
             }} catch (err) {{
                 if (errEl) {{
-                    errEl.textContent = err.message || 'PIN incorrecto o sin conexión al servidor.';
+                    errEl.textContent = err.message || 'Clave incorrecta o sin conexión al servidor.';
                     errEl.style.display = 'block';
                 }}
             }} finally {{
-                if (btn) {{ btn.disabled = false; btn.textContent = 'Activar'; }}
+                if (btn) {{ btn.disabled = false; btn.textContent = isEditor ? 'Activar' : 'Entrar'; }}
             }}
+        }}
+
+        function submitEditorPinLogin() {{
+            return submitRoleLogin('editor');
         }}
 
         async function submitChangeEditorPin() {{
             const inp = document.getElementById('newEditorPinInput');
             const newPin = inp ? inp.value.trim() : '';
             if (newPin.length < 4) {{
-                alert('El nuevo PIN debe tener al menos 4 dígitos o caracteres.');
+                alert('La nueva clave debe tener al menos 4 dígitos o caracteres.');
                 return;
             }}
             try {{
@@ -2395,13 +2456,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 }});
                 const data = await resp.json();
                 if (!resp.ok || !data.success) {{
-                    throw new Error(data.error || 'No se pudo cambiar el PIN');
+                    throw new Error(data.error || 'No se pudo cambiar la clave');
                 }}
                 try {{ localStorage.setItem(PIN_STORAGE_KEY, newPin); }} catch (e) {{}}
                 if (inp) inp.value = '';
-                showToast('🔑 Nuevo PIN guardado correctamente');
+                showToast('🔑 Nueva clave guardada correctamente');
             }} catch (err) {{
-                alert('Error al cambiar PIN: ' + err.message);
+                alert('Error al cambiar clave: ' + err.message);
             }}
         }}
 
@@ -2413,43 +2474,56 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         async function initRoleAccess() {{
             const params = new URLSearchParams(window.location.search);
             const modo = (params.get('modo') || params.get('rol') || '').toLowerCase();
-            if (modo === 'consulta' || modo === 'lectura' || modo === 'readonly') {{
-                try {{
-                    localStorage.setItem(ROLE_STORAGE_KEY, 'readonly');
-                    localStorage.removeItem(PIN_STORAGE_KEY);
-                }} catch (e) {{}}
-                applyRoleToUI('readonly');
-                return;
-            }}
             let savedRole = '';
+            let savedUser = '';
             let savedPin = '';
             try {{
                 savedRole = localStorage.getItem(ROLE_STORAGE_KEY) || '';
+                savedUser = (localStorage.getItem(USER_STORAGE_KEY) || '').trim().toUpperCase();
                 savedPin = localStorage.getItem(PIN_STORAGE_KEY) || '';
             }} catch (e) {{}}
 
-            if (savedRole === 'editor' && savedPin) {{
-                applyRoleToUI('editor');
-                // Validar silenciosamente con el servidor en background por si cambió el PIN
-                try {{
-                    const resp = await fetch(getApiUrl('/api/verify_pin'), {{
-                        method: 'POST',
-                        headers: {{ 'Content-Type': 'application/json' }},
-                        body: JSON.stringify({{ pin: savedPin }})
-                    }});
-                    if (resp.status === 403) {{
+            if (modo === 'consulta' || modo === 'lectura' || modo === 'readonly') {{
+                if (READONLY_USERS.includes(savedUser) && savedPin) {{
+                    try {{
                         localStorage.setItem(ROLE_STORAGE_KEY, 'readonly');
-                        localStorage.removeItem(PIN_STORAGE_KEY);
-                        applyRoleToUI('readonly');
-                    }}
-                }} catch (e) {{}}
+                    }} catch (e) {{}}
+                    applyRoleToUI('readonly', savedUser);
+                }} else {{
+                    CURRENT_USER_NAME = '';
+                    applyRoleToUI('readonly', '');
+                    setTimeout(() => openRoleAccessModal('Elige tu usuario e ingresa la clave para acceder.', 'readonly'), 350);
+                    return;
+                }}
+            }} else if (savedRole === 'editor' && EDITOR_USERS.includes(savedUser) && savedPin) {{
+                applyRoleToUI('editor', savedUser);
+            }} else if (savedRole === 'readonly' && READONLY_USERS.includes(savedUser) && savedPin) {{
+                applyRoleToUI('readonly', savedUser);
+            }} else {{
+                CURRENT_USER_NAME = '';
+                applyRoleToUI('readonly', '');
+                setTimeout(() => openRoleAccessModal(), 350);
                 return;
             }}
 
-            applyRoleToUI('readonly');
-            if (!savedRole) {{
-                setTimeout(() => openRoleAccessModal(), 350);
-            }}
+            // Validar silenciosamente credenciales en segundo plano por si cambió la clave
+            try {{
+                const resp = await fetch(getApiUrl('/api/verify_pin'), {{
+                    method: 'POST',
+                    headers: {{ 'Content-Type': 'application/json' }},
+                    body: JSON.stringify({{ role: CURRENT_USER_ROLE, user: CURRENT_USER_NAME, pin: savedPin }})
+                }});
+                if (resp.status === 403) {{
+                    try {{
+                        localStorage.removeItem(ROLE_STORAGE_KEY);
+                        localStorage.removeItem(USER_STORAGE_KEY);
+                        localStorage.removeItem(PIN_STORAGE_KEY);
+                    }} catch (e) {{}}
+                    CURRENT_USER_NAME = '';
+                    applyRoleToUI('readonly', '');
+                    setTimeout(() => openRoleAccessModal('Tu sesión expiró o cambió la clave. Inicia sesión nuevamente.', 'readonly'), 350);
+                }}
+            }} catch (e) {{}}
         }}
 
         async function fetchAutoBackendUrl() {{
@@ -2628,6 +2702,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         let READY_TO_SHIP_PALLETS = new Set();
         let READY_TO_SHIP_NOTES = {{}};
         let READY_TO_SHIP_OBRAS = {{}};
+        let READY_TO_SHIP_REQUESTERS = {{}};
         const READY_TO_SHIP_LOCAL_KEY = 'BODEGA_READY_TO_SHIP_V32';
 
         function escapeHtml(str) {{
@@ -2664,6 +2739,30 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }}
         }}
 
+        function getPalletRequester(pName) {{
+            if (!pName || !READY_TO_SHIP_REQUESTERS) return '';
+            if (READY_TO_SHIP_REQUESTERS[pName]) return READY_TO_SHIP_REQUESTERS[pName];
+            const clean = String(pName).trim().toLowerCase();
+            for (const k of Object.keys(READY_TO_SHIP_REQUESTERS)) {{
+                if (String(k).trim().toLowerCase() === clean && READY_TO_SHIP_REQUESTERS[k]) {{
+                    return READY_TO_SHIP_REQUESTERS[k];
+                }}
+            }}
+            return '';
+        }}
+
+        function setLocalPalletRequester(pName, requester) {{
+            const clean = String(pName || '').trim().toLowerCase();
+            for (const k of Object.keys(READY_TO_SHIP_REQUESTERS)) {{
+                if (String(k).trim().toLowerCase() === clean) {{
+                    delete READY_TO_SHIP_REQUESTERS[k];
+                }}
+            }}
+            if (requester) {{
+                READY_TO_SHIP_REQUESTERS[pName] = String(requester).trim().toUpperCase();
+            }}
+        }}
+
         function getKnownObrasList() {{
             const set = new Set();
             Object.values(READY_TO_SHIP_OBRAS || {{}}).forEach(o => {{
@@ -2695,6 +2794,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     if (Array.isArray(data.pallets)) READY_TO_SHIP_PALLETS = new Set(data.pallets);
                     if (data.notes && typeof data.notes === 'object') READY_TO_SHIP_NOTES = {{ ...data.notes }};
                     if (data.obras && typeof data.obras === 'object') READY_TO_SHIP_OBRAS = {{ ...data.obras }};
+                    if (data.requesters && typeof data.requesters === 'object') READY_TO_SHIP_REQUESTERS = {{ ...data.requesters }};
                 }}
             }} catch(e) {{
                 console.warn('Error loading ready to ship from localStorage:', e);
@@ -2709,6 +2809,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     pallets: Array.from(READY_TO_SHIP_PALLETS),
                     notes: READY_TO_SHIP_NOTES,
                     obras: READY_TO_SHIP_OBRAS,
+                    requesters: READY_TO_SHIP_REQUESTERS,
                     updated_at: new Date().toISOString()
                 }};
                 localStorage.setItem(READY_TO_SHIP_LOCAL_KEY, JSON.stringify(payload));
@@ -2731,6 +2832,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     if (data.pallet_obras && typeof data.pallet_obras === 'object') {{
                         READY_TO_SHIP_OBRAS = {{ ...data.pallet_obras }};
                     }}
+                    if (data.pallet_requesters && typeof data.pallet_requesters === 'object') {{
+                        READY_TO_SHIP_REQUESTERS = {{ ...data.pallet_requesters }};
+                    }}
                     saveReadyToShipLocal();
                     applyFilters();
                     renderRegisteredPalletsGrid();
@@ -2747,6 +2851,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     headers: getAuthHeaders(),
                     body: JSON.stringify({{
                         action,
+                        requester: CURRENT_USER_NAME || '',
                         ...payload
                     }})
                 }});
@@ -2760,6 +2865,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     }}
                     if (data.pallet_obras && typeof data.pallet_obras === 'object') {{
                         READY_TO_SHIP_OBRAS = {{ ...data.pallet_obras }};
+                    }}
+                    if (data.pallet_requesters && typeof data.pallet_requesters === 'object') {{
+                        READY_TO_SHIP_REQUESTERS = {{ ...data.pallet_requesters }};
                     }}
                     saveReadyToShipLocal();
                     updateReadyToShipBadges();
@@ -2805,6 +2913,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         function openSendToObraModal(palletName) {{
             const pName = String(palletName || '').trim();
             if (!pName) return;
+            if (!CURRENT_USER_NAME || !getStoredEditorPin()) {{
+                openRoleAccessModal('Selecciona tu usuario e ingresa la clave 2026 para indicar el envío.', 'readonly');
+                return;
+            }}
             pendingSendPalletName = pName;
 
             const catalog = getAllPalletsCatalog();
@@ -2819,7 +2931,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             const subEl = document.getElementById('sendToObraSub');
             if (subEl) {{
                 const matCount = pInfo.items ? pInfo.items.length : 0;
-                subEl.textContent = `${{pInfo.ubic ? 'Rack: ' + pInfo.ubic + ' · ' : ''}}${{matCount}} material(es)`;
+                subEl.textContent = `${{pInfo.ubic ? 'Rack: ' + pInfo.ubic + ' · ' : ''}}${{matCount}} material(es) · Solicitante: ${{CURRENT_USER_NAME}}`;
             }}
 
             const previewBox = document.getElementById('sendToObraPhotoPreview');
@@ -2903,6 +3015,8 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }}
             if (!alreadyInSet) READY_TO_SHIP_PALLETS.add(pName);
             setLocalPalletObra(pName, obraVal);
+            const reqUser = CURRENT_USER_NAME || getPalletRequester(pName) || '';
+            if (reqUser) setLocalPalletRequester(pName, reqUser);
             if (noteVal) {{
                 READY_TO_SHIP_NOTES[pName] = noteVal;
             }} else {{
@@ -2910,7 +3024,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }}
 
             saveReadyToShipLocal();
-            syncReadyToShipServer('mark_pallet', {{ pallet: pName, obra: obraVal, note: noteVal }});
+            syncReadyToShipServer('mark_pallet', {{ pallet: pName, obra: obraVal, note: noteVal, requester: reqUser }});
             updateReadyToShipBadges();
             applyFilters();
             renderRegisteredPalletsGrid();
@@ -2918,7 +3032,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             copySinglePalletForEmail(
                 pName,
                 null,
-                `✅ ${{pName}} marcado para ${{obraVal}} y copiado (Datos + Foto). Ya puedes pegarlo (Ctrl+V) en el correo.`
+                `✅ ${{pName}} marcado para ${{obraVal}}${{reqUser ? ' (' + reqUser + ')' : ''}} y copiado (Datos + Foto). Ya puedes pegarlo (Ctrl+V) en el correo.`
             );
 
             const modalEl = document.getElementById('sendToObraModal');
@@ -2943,6 +3057,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
             if (foundKey) {{
                 READY_TO_SHIP_PALLETS.delete(foundKey);
+                setLocalPalletRequester(foundKey, '');
                 showToast(`❌ ${{pName}} quitado de la lista de envío`);
                 saveReadyToShipLocal();
                 syncReadyToShipServer('toggle_pallet', {{ pallet: pName, toggle_pallet: pName }});
@@ -2959,8 +3074,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             const pName = String(palletName).trim();
             const obra = String(obraText || '').trim();
             setLocalPalletObra(pName, obra);
+            const reqUser = getPalletRequester(pName) || CURRENT_USER_NAME || '';
+            if (reqUser && !getPalletRequester(pName)) setLocalPalletRequester(pName, reqUser);
             saveReadyToShipLocal();
-            syncReadyToShipServer('save_obra', {{ pallet: pName, obra: obra }});
+            syncReadyToShipServer('save_obra', {{ pallet: pName, obra: obra, requester: reqUser }});
             const obraInputs = document.querySelectorAll(`[data-pallet-obra="${{pName}}"]`);
             obraInputs.forEach(inp => {{ if (inp.value !== obra) inp.value = obra; }});
         }}
@@ -2974,8 +3091,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }} else {{
                 delete READY_TO_SHIP_NOTES[pName];
             }}
+            const reqUser = getPalletRequester(pName) || CURRENT_USER_NAME || '';
+            if (reqUser && !getPalletRequester(pName)) setLocalPalletRequester(pName, reqUser);
             saveReadyToShipLocal();
-            syncReadyToShipServer('save_note', {{ pallet: pName, note: note }});
+            syncReadyToShipServer('save_note', {{ pallet: pName, note: note, requester: reqUser }});
             const noteInputs = document.querySelectorAll(`[data-pallet-note="${{pName}}"]`);
             noteInputs.forEach(inp => {{ if (inp.value !== note) inp.value = note; }});
         }}
@@ -2999,6 +3118,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             READY_TO_SHIP_PALLETS.clear();
             READY_TO_SHIP_NOTES = {{}};
             READY_TO_SHIP_OBRAS = {{}};
+            READY_TO_SHIP_REQUESTERS = {{}};
             saveReadyToShipLocal();
             syncReadyToShipServer('clear_all', {{}});
             applyFilters();
@@ -3276,11 +3396,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', file: '', files: [], items: [] }};
                 const note = (READY_TO_SHIP_NOTES[pName] || READY_TO_SHIP_NOTES[pName.toLowerCase()] || '').trim();
                 const obraEnvio = (getPalletDispatchObra(pName) || pInfo.obra || '').trim();
+                const requester = (getPalletRequester(pName) || CURRENT_USER_NAME || '').trim();
                 const photoFiles = (pInfo.files && pInfo.files.length) ? pInfo.files : (pInfo.file ? [pInfo.file] : []);
 
                 plainText += `*${{names.length > 1 ? (idx + 1) + '. ' : ''}}${{pName.toUpperCase()}}*`;
                 if (pInfo.ubic) plainText += ` (Rack: ${{pInfo.ubic}})`;
                 plainText += `:\\n`;
+                if (requester) plainText += `   👤 *Solicitado por:* ${{requester}}\\n`;
                 if (obraEnvio) plainText += `   🏗️ *Enviar a Obra:* ${{obraEnvio}}\\n`;
                 if (pInfo.items && pInfo.items.length) {{
                     pInfo.items.forEach(it => {{
@@ -3300,9 +3422,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 html += `<strong style="font-size:15px; color:#0f172a;">${{names.length > 1 ? (idx + 1) + '. ' : ''}}${{escapeHtml(pName.toUpperCase())}}</strong>`;
                 if (pInfo.ubic) html += ` <span style="background:#ffffff; border:1px solid #cbd5e1; padding:2px 8px; border-radius:12px; font-size:12px; margin-left:6px;">📍 Rack: ${{escapeHtml(pInfo.ubic)}}</span>`;
                 if (obraEnvio) html += ` <span style="background:#1d4ed8; color:#ffffff; padding:2px 8px; border-radius:12px; font-size:12px; margin-left:6px;">🏗️ Obra: ${{escapeHtml(obraEnvio)}}</span>`;
+                if (requester) html += ` <span style="background:#111827; color:#ffffff; padding:2px 8px; border-radius:12px; font-size:12px; margin-left:6px;">👤 Solicitado por: ${{escapeHtml(requester)}}</span>`;
                 html += `</div>`;
 
                 html += `<div style="padding:10px 12px;">`;
+                if (requester) {{
+                    html += `<div style="font-size:13px; margin-bottom:8px; color:#111827;">👤 <strong>Solicitado por:</strong> ${{escapeHtml(requester)}}</div>`;
+                }}
                 if (pInfo.items && pInfo.items.length) {{
                     html += `<table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:8px;">`;
                     html += `<thead><tr style="background:#f8fafc; text-align:left;"><th style="padding:6px; border:1px solid #e2e8f0;">Código</th><th style="padding:6px; border:1px solid #e2e8f0;">Material</th><th style="padding:6px; border:1px solid #e2e8f0; text-align:right;">Cantidad</th></tr></thead><tbody>`;
@@ -3395,9 +3521,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', items: [] }};
                 const note = (READY_TO_SHIP_NOTES[pName] || '').trim();
                 const obraEnvio = (getPalletDispatchObra(pName) || pInfo.obra || '').trim();
+                const requester = (getPalletRequester(pName) || CURRENT_USER_NAME || '').trim();
                 text += `*${{idx + 1}}. ${{pName.toUpperCase()}}*`;
                 if (pInfo.ubic) text += ` (Rack: ${{pInfo.ubic}})`;
                 text += `:\\n`;
+                if (requester) {{
+                    text += `   👤 *Solicitado por:* ${{requester}}\\n`;
+                }}
                 if (obraEnvio) {{
                     text += `   🏗️ *Enviar a Obra:* ${{obraEnvio}}\\n`;
                 }}
@@ -3449,6 +3579,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     selectedPInfos.push(pInfo);
                     const note = READY_TO_SHIP_NOTES[pName] || '';
                     const obraEnvio = getPalletDispatchObra(pName) || pInfo.obra || '';
+                    const requester = getPalletRequester(pName) || '';
                     const matCount = pInfo.items ? pInfo.items.length : 0;
                     const primaryPhoto = (pInfo.files && pInfo.files[0]) || pInfo.file || '';
 
@@ -3463,6 +3594,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                         <i class="bi bi-geo-alt-fill text-danger me-1"></i>${{escapeHtml(pInfo.ubic || 'Sin rack')}}
                                     </span>
                                     ${{obraEnvio ? `<span class="badge bg-primary text-white"><i class="bi bi-building me-1"></i>Obra: ${{escapeHtml(obraEnvio)}}</span>` : '<span class="badge bg-warning text-dark">Falta indicar obra</span>'}}
+                                    ${{requester ? `<span class="badge bg-dark text-white"><i class="bi bi-person-fill me-1"></i>Solicitó: ${{escapeHtml(requester)}}</span>` : ''}}
                                     <span class="badge bg-secondary-subtle text-secondary border">
                                         ${{matCount}} material${{matCount === 1 ? '' : 'es'}}
                                     </span>
@@ -7307,6 +7439,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 const isPalletReady = hasReadyPallet(p.name);
                 const palletNote = READY_TO_SHIP_NOTES[p.name] || READY_TO_SHIP_NOTES[p.name.toLowerCase()] || '';
                 const palletDispatchObra = getPalletDispatchObra(p.name) || '';
+                const palletRequester = getPalletRequester(p.name) || '';
 
                 const searchHay = [
                     p.name,
@@ -7315,6 +7448,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     p.prov,
                     p.obra,
                     palletDispatchObra,
+                    palletRequester,
                     palletNote,
                     ...p.items.map(m => `${{m.it.c}} ${{m.it.d}} ${{m.ph.guia}} ${{m.ph.prov}} ${{m.ph.obra || ''}}`)
                 ].join(' ').toUpperCase();
@@ -7380,10 +7514,13 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                         <span class="fw-bold"><i class="bi bi-send-check-fill me-1 text-success"></i>SOLICITADO PARA ENVIAR</span>
                                         <span class="badge bg-success"><i class="bi bi-check-lg me-1"></i>En Lista</span>
                                     </div>
-                                    <div class="mt-1 small">
+                                    <div class="mt-1 small d-flex flex-wrap gap-1 align-items-center">
                                         ${{palletDispatchObra
                                             ? `<span class="badge bg-primary text-white"><i class="bi bi-building me-1"></i>Enviar a Obra: ${{escapeHtml(palletDispatchObra)}}</span>`
                                             : `<span class="badge bg-warning text-dark"><i class="bi bi-exclamation-triangle me-1"></i>Indica abajo la obra de destino</span>`}}
+                                        ${{palletRequester
+                                            ? `<span class="badge bg-dark text-white"><i class="bi bi-person-fill me-1"></i>Solicitó: ${{escapeHtml(palletRequester)}}</span>`
+                                            : ''}}
                                     </div>
                                 </div>
                             ` : ''}}
@@ -7962,7 +8099,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v43') caches.delete(k);
+                            if (k !== 'bodega-central-v44') caches.delete(k);
                         }});
                     }});
                 }}
@@ -8002,9 +8139,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=43').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=44').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v43 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v44 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});

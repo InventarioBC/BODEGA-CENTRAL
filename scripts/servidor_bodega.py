@@ -57,6 +57,8 @@ URL_TXT_FILE = BASE_DIR / "url_celular.txt"
 READY_TO_SHIP_FILE = FOTOS_DIR / "listos_para_enviar.json"
 ACCESS_CONFIG_FILE = Path(r"C:\Bodega\config_acceso.json")
 DEFAULT_EDITOR_PIN = "2026"
+READONLY_USERS = ["FFERREIRA", "JCASTRO", "LGARCIA", "AVEJAR", "ABRAVO", "MLOPEZ"]
+EDITOR_USERS = ["ABRAVO", "MLOPEZ"]
 ICONSTRUYE_SCRIPT = Path(r"C:\Bodega\scripts\iconstruye_bodega_central.py")
 
 UPLOAD_LOCK = threading.Lock()
@@ -516,6 +518,23 @@ def verify_editor_pin(pin: str) -> bool:
     return bool(expected) and str(pin or "").strip() == expected
 
 
+def verify_user_credentials(role: str, user: str, pin: str) -> tuple[bool, str]:
+    clean_role = str(role or "editor").strip().lower()
+    clean_user = str(user or "").strip().upper()
+    clean_pin = str(pin or "").strip()
+    if clean_role == "editor":
+        if clean_user not in EDITOR_USERS:
+            return False, f"Acceso denegado: Solo {', '.join(EDITOR_USERS)} pueden ingresar como Bodega / Edición."
+    elif clean_role == "readonly":
+        if clean_user not in READONLY_USERS:
+            return False, "Por favor selecciona un usuario válido de Solo Lectura."
+    else:
+        return False, "Perfil no válido."
+    if not verify_editor_pin(clean_pin):
+        return False, "Clave incorrecta (debe ser la clave configurada). Verifica e intenta nuevamente."
+    return True, ""
+
+
 def is_provisional_pallet_name(pallet_name: str, explicit_flag: bool = False) -> bool:
     if explicit_flag:
         return True
@@ -580,18 +599,20 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, X-Bodega-Pin, X-Bodega-Role")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, X-Bodega-Pin, X-Bodega-Role, X-Bodega-User")
         self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
         super().end_headers()
 
     def _require_editor_auth(self) -> bool:
         pin = self.headers.get("X-Bodega-Pin", "")
-        if verify_editor_pin(pin):
+        user = str(self.headers.get("X-Bodega-User", "")).strip().upper()
+        ok, err_msg = verify_user_credentials("editor", user, pin)
+        if ok:
             return True
         self.send_json({
             "success": False,
             "auth_required": True,
-            "error": "Acceso denegado: Modo Solo Lectura. Ingresa el PIN de Bodega/Edición para realizar cambios."
+            "error": err_msg or "Acceso denegado: Solo ABRAVO o MLOPEZ con clave de Bodega/Edición pueden realizar cambios."
         }, status=403)
         return False
 
@@ -898,10 +919,19 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 return
             data = json.loads(self.rfile.read(content_length).decode("utf-8"))
             pin = str(data.get("pin", "")).strip()
-            if verify_editor_pin(pin):
-                self.send_json({"success": True, "role": "editor", "message": "Modo Bodega / Edición activado"})
+            role = str(data.get("role", "editor")).strip().lower()
+            user = str(data.get("user", "")).strip().upper()
+            ok, err_msg = verify_user_credentials(role, user, pin)
+            if ok:
+                label = "Bodega / Edición" if role == "editor" else "Solo Lectura"
+                self.send_json({
+                    "success": True,
+                    "role": role,
+                    "user": user,
+                    "message": f"Sesión iniciada: {user} ({label})"
+                })
             else:
-                self.send_json({"success": False, "error": "PIN incorrecto. Verifica e intenta nuevamente."}, status=403)
+                self.send_json({"success": False, "error": err_msg}, status=403)
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, status=500)
 
@@ -930,15 +960,17 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             if READY_TO_SHIP_FILE.exists():
                 data = json.loads(READY_TO_SHIP_FILE.read_text(encoding="utf-8"))
             else:
-                data = {"codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}, "updated_at": ""}
+                data = {"codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}, "pallet_requesters": {}, "updated_at": ""}
             if "pallet_notes" not in data or not isinstance(data.get("pallet_notes"), dict):
                 data["pallet_notes"] = {}
             if "pallet_obras" not in data or not isinstance(data.get("pallet_obras"), dict):
                 data["pallet_obras"] = {}
+            if "pallet_requesters" not in data or not isinstance(data.get("pallet_requesters"), dict):
+                data["pallet_requesters"] = {}
             self.send_json({"success": True, **data})
         except Exception as e:
             print(f"[WARN] Error leyendo listos_para_enviar.json: {e}")
-            self.send_json({"success": False, "codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}, "error": str(e)})
+            self.send_json({"success": False, "codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}, "pallet_requesters": {}, "error": str(e)})
 
     def handle_save_ready_to_ship(self):
         try:
@@ -950,7 +982,7 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             data = json.loads(body_bytes.decode("utf-8"))
 
             with DISPATCH_LOCK:
-                current = {"codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}}
+                current = {"codes": [], "pallets": [], "pallet_notes": {}, "pallet_obras": {}, "pallet_requesters": {}}
                 if READY_TO_SHIP_FILE.exists():
                     try:
                         current = json.loads(READY_TO_SHIP_FILE.read_text(encoding="utf-8"))
@@ -961,8 +993,10 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                 pallets_set = set(current.get("pallets", []))
                 pallet_notes = dict(current.get("pallet_notes", {})) if isinstance(current.get("pallet_notes"), dict) else {}
                 pallet_obras = dict(current.get("pallet_obras", {})) if isinstance(current.get("pallet_obras"), dict) else {}
+                pallet_requesters = dict(current.get("pallet_requesters", {})) if isinstance(current.get("pallet_requesters"), dict) else {}
 
                 action = str(data.get("action", "")).strip()
+                req_user = str(data.get("requester") or self.headers.get("X-Bodega-User", "")).strip().upper()
 
                 # Reemplazo de lista completa solo si se envía explícitamente
                 has_pallets_list = "pallets" in data and isinstance(data["pallets"], list)
@@ -972,6 +1006,8 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                     pallet_notes = dict(data["pallet_notes"])
                 if "pallet_obras" in data and isinstance(data["pallet_obras"], dict):
                     pallet_obras = dict(data["pallet_obras"])
+                if "pallet_requesters" in data and isinstance(data["pallet_requesters"], dict):
+                    pallet_requesters = dict(data["pallet_requesters"])
 
                 has_codes_list = "codes" in data and isinstance(data["codes"], list)
                 if has_codes_list:
@@ -985,7 +1021,7 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                         else:
                             codes_set.add(toggle_code)
 
-                # Marcar explícitamente un pallet para enviar (opcionalmente con obra y nota)
+                # Marcar explícitamente un pallet para enviar (opcionalmente con obra, nota y usuario solicitante)
                 if action == "mark_pallet":
                     m_pallet = str(data.get("pallet", "")).strip()
                     if m_pallet:
@@ -1006,6 +1042,8 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                                 pallet_notes[m_pallet] = m_note
                             else:
                                 pallet_notes.pop(m_pallet, None)
+                        if req_user:
+                            pallet_requesters[m_pallet] = req_user
                 elif not has_pallets_list:
                     toggle_pallet = data.get("toggle_pallet") or (data.get("pallet") if action == "toggle_pallet" else None)
                     if toggle_pallet:
@@ -1017,8 +1055,11 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                                 break
                         if existing:
                             pallets_set.remove(existing)
+                            pallet_requesters.pop(existing, None)
                         else:
                             pallets_set.add(toggle_pallet)
+                            if req_user:
+                                pallet_requesters[toggle_pallet] = req_user
 
                 # Guardar o actualizar obra de destino de un pallet
                 if action == "save_obra" or ("pallet" in data and "obra" in data and action != "mark_pallet"):
@@ -1029,6 +1070,8 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                             pallet_obras[p_name] = p_obra
                         else:
                             pallet_obras.pop(p_name, None)
+                        if req_user and p_name not in pallet_requesters:
+                            pallet_requesters[p_name] = req_user
 
                 # Guardar o actualizar nota de un pallet individual
                 p_note = data.get("pallet_note")
@@ -1040,6 +1083,8 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                             pallet_notes[p_name] = p_txt
                         else:
                             pallet_notes.pop(p_name, None)
+                        if req_user and p_name not in pallet_requesters:
+                            pallet_requesters[p_name] = req_user
 
                 if action == "save_note" or ("pallet" in data and "note" in data and action != "mark_pallet"):
                     p_name = str(data.get("pallet", "")).strip()
@@ -1049,6 +1094,8 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                             pallet_notes[p_name] = p_txt
                         else:
                             pallet_notes.pop(p_name, None)
+                        if req_user and p_name not in pallet_requesters:
+                            pallet_requesters[p_name] = req_user
 
                 # Limpiar todo si se solicita
                 if data.get("clear_all") or action == "clear_all":
@@ -1056,19 +1103,21 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
                     pallets_set.clear()
                     pallet_notes.clear()
                     pallet_obras.clear()
+                    pallet_requesters.clear()
 
                 out_data = {
                     "codes": sorted(list(codes_set)),
                     "pallets": sorted(list(pallets_set)),
                     "pallet_notes": pallet_notes,
                     "pallet_obras": pallet_obras,
+                    "pallet_requesters": pallet_requesters,
                     "updated_at": datetime.now().isoformat()
                 }
                 READY_TO_SHIP_FILE.parent.mkdir(parents=True, exist_ok=True)
                 READY_TO_SHIP_FILE.write_text(json.dumps(out_data, ensure_ascii=False, indent=2), encoding="utf-8")
                 global LAST_SERVER_UPDATE
                 LAST_SERVER_UPDATE = time.time()
-            print(f"[DISPATCH] Listos para enviar guardado: {len(pallets_set)} bultos: {list(pallets_set)}, {len(pallet_obras)} obras, {len(pallet_notes)} notas")
+            print(f"[DISPATCH] Listos para enviar guardado: {len(pallets_set)} bultos: {list(pallets_set)}, {len(pallet_obras)} obras, {len(pallet_notes)} notas, solicitantes: {pallet_requesters}")
             self.send_json({"success": True, **out_data})
         except Exception as e:
             print(f"[ERROR] Error guardando listos_para_enviar.json: {e}")
