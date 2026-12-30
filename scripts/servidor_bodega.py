@@ -57,9 +57,19 @@ URL_TXT_FILE = BASE_DIR / "url_celular.txt"
 READY_TO_SHIP_FILE = FOTOS_DIR / "listos_para_enviar.json"
 ACCESS_CONFIG_FILE = Path(r"C:\Bodega\config_acceso.json")
 DEFAULT_EDITOR_PIN = "2026"
+ICONSTRUYE_SCRIPT = Path(r"C:\Bodega\scripts\iconstruye_bodega_central.py")
 
 UPLOAD_LOCK = threading.Lock()
 DISPATCH_LOCK = threading.Lock()
+ICONSTRUYE_SYNC_LOCK = threading.Lock()
+ICONSTRUYE_SYNC_STATE = {
+    "running": False,
+    "stage": "idle",
+    "message": "",
+    "started_at": None,
+    "finished_at": None,
+    "error": "",
+}
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -717,6 +727,10 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             self.handle_get_ready_to_ship()
             return
 
+        if path == "/api/iconstruye_sync_status":
+            self.handle_get_iconstruye_sync_status()
+            return
+
         super().do_GET()
 
     def do_POST(self):
@@ -724,6 +738,11 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
         if parsed.path in ("/api/sync_inventory", "/api/inventario"):
             self.path = parsed.path
             self.do_GET()
+            return
+        elif parsed.path == "/api/sync_iconstruye":
+            if not self._require_editor_auth():
+                return
+            self.handle_start_iconstruye_sync()
             return
         elif parsed.path == "/api/verify_pin":
             self.handle_verify_pin()
@@ -768,6 +787,108 @@ class BodegaHTTPRequestHandler(SimpleHTTPRequestHandler):
             return
 
         self.send_error(HTTPStatus.NOT_FOUND, "Endpoint desconocido")
+
+    def handle_get_iconstruye_sync_status(self):
+        with ICONSTRUYE_SYNC_LOCK:
+            snapshot = dict(ICONSTRUYE_SYNC_STATE)
+        self.send_json({"success": True, **snapshot})
+
+    def handle_start_iconstruye_sync(self):
+        if not ICONSTRUYE_SCRIPT.exists():
+            self.send_json({
+                "success": False,
+                "error": f"No se encontró el extractor en el computador: {ICONSTRUYE_SCRIPT}"
+            }, status=404)
+            return
+
+        with ICONSTRUYE_SYNC_LOCK:
+            if ICONSTRUYE_SYNC_STATE["running"]:
+                snapshot = dict(ICONSTRUYE_SYNC_STATE)
+                self.send_json({"success": True, "already_running": True, **snapshot})
+                return
+            ICONSTRUYE_SYNC_STATE.update({
+                "running": True,
+                "stage": "extracting",
+                "message": "Conectando a iConstruye y descargando Bodegas 56 y 121...",
+                "started_at": datetime.now().isoformat(),
+                "finished_at": None,
+                "error": "",
+            })
+            snapshot = dict(ICONSTRUYE_SYNC_STATE)
+
+        def _worker():
+            global LAST_SERVER_UPDATE
+            try:
+                py_exe = Path(sys.executable)
+                if py_exe.name.lower() == "pythonw.exe":
+                    cand = py_exe.with_name("python.exe")
+                    if cand.exists():
+                        py_exe = cand
+                cf = 0x08000000 if sys.platform == "win32" else 0
+                print(f"[ICONSTRUYE] Iniciando extracción bajo demanda desde la app ({ICONSTRUYE_SCRIPT})...")
+                res = subprocess.run(
+                    [str(py_exe), str(ICONSTRUYE_SCRIPT)],
+                    cwd=str(ICONSTRUYE_SCRIPT.parent),
+                    capture_output=True,
+                    text=True,
+                    timeout=360,
+                    creationflags=cf,
+                )
+                if res.returncode != 0:
+                    tail = (res.stderr or res.stdout or "").strip().splitlines()[-3:]
+                    raise RuntimeError("Fallo al descargar desde iConstruye: " + (" | ".join(tail) or f"código {res.returncode}"))
+
+                with ICONSTRUYE_SYNC_LOCK:
+                    ICONSTRUYE_SYNC_STATE.update({
+                        "stage": "building",
+                        "message": "Consolidando inventario, guías y valorización...",
+                    })
+
+                import importlib
+                importlib.reload(gen)
+                gen.build_all()
+                LAST_SERVER_UPDATE = time.time()
+
+                with ICONSTRUYE_SYNC_LOCK:
+                    ICONSTRUYE_SYNC_STATE.update({
+                        "stage": "pushing",
+                        "message": "Publicando actualización en GitHub...",
+                    })
+
+                auto_push_script = Path(r"C:\Bodega\scripts\git_auto_push.py")
+                if auto_push_script.exists():
+                    try:
+                        subprocess.run(
+                            [str(py_exe), str(auto_push_script), "Actualización manual desde app web (iConstruye)"],
+                            capture_output=True,
+                            timeout=90,
+                            creationflags=cf,
+                        )
+                    except Exception as e_push:
+                        print(f"[WARN] Push a GitHub tras sync iConstruye: {e_push}")
+
+                with ICONSTRUYE_SYNC_LOCK:
+                    ICONSTRUYE_SYNC_STATE.update({
+                        "running": False,
+                        "stage": "done",
+                        "message": "¡Inventario descargado y actualizado desde iConstruye!",
+                        "finished_at": datetime.now().isoformat(),
+                        "error": "",
+                    })
+                print("[ICONSTRUYE] Actualización completa desde app web finalizada con éxito.")
+            except Exception as e_ic:
+                print(f"[ERROR] Error en actualización bajo demanda desde iConstruye: {e_ic}")
+                with ICONSTRUYE_SYNC_LOCK:
+                    ICONSTRUYE_SYNC_STATE.update({
+                        "running": False,
+                        "stage": "error",
+                        "message": f"Error al actualizar desde iConstruye: {e_ic}",
+                        "finished_at": datetime.now().isoformat(),
+                        "error": str(e_ic),
+                    })
+
+        threading.Thread(target=_worker, daemon=True).start()
+        self.send_json({"success": True, "already_running": False, **snapshot})
 
     def handle_verify_pin(self):
         try:

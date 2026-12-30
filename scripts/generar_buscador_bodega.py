@@ -1273,6 +1273,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <i class="bi bi-arrow-repeat fs-6"></i>
                     <span id="btnHeaderSyncText"><span class="d-none d-sm-inline">Actualizar / </span>Sincronizar</span>
                 </button>
+                <button id="btnHeaderIconstruye" type="button" class="btn btn-sm fw-bold rounded-pill px-2 px-md-3 shadow-sm d-flex align-items-center gap-1 editor-only" style="background:#EEF4FF; color:#1E40AF; border:1px solid #93C5FD;" onclick="triggerIconstruyeSync()" title="Descargar stock fresco directamente desde iConstruye (Solo Edición)">
+                    <i class="bi bi-cloud-download-fill fs-6"></i>
+                    <span id="btnHeaderIconstruyeText" class="d-none d-md-inline">iConstruye</span>
+                </button>
             </div>
         </div>
 
@@ -1532,11 +1536,18 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         <small class="text-muted" id="inventorySyncLabel">Última actualización: {sync_ts} · Depto. Eléctrico</small>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center flex-wrap gap-2">
                     <span class="badge px-3 py-2 fw-semibold" style="background:#EBF5F0; color:#2D7A56; border:1px solid #86C1A4;">
                         <i class="bi bi-check-circle-fill me-1"></i>Sincronizado en Tiempo Real
                     </span>
+                    <button id="btnSyncIconstruyeInv" type="button" class="btn btn-sm fw-bold rounded-pill px-3 shadow-sm editor-only" style="background:#EEF4FF; color:#1E40AF; border:1px solid #93C5FD;" onclick="triggerIconstruyeSync()" title="Descargar stock, guías y precios actualizados directamente desde iConstruye (Solo Edición)">
+                        <i class="bi bi-cloud-download-fill me-1"></i>🌐 Descargar Stock de iConstruye
+                    </button>
                 </div>
+            </div>
+            <div id="iconstruyeSyncStatusBanner" class="alert alert-info py-2 px-3 mt-2 mb-0 small d-none align-items-center gap-2">
+                <span id="iconstruyeSyncSpinner" class="spinner-border spinner-border-sm flex-shrink-0" role="status"></span>
+                <span id="iconstruyeSyncStatusText" class="fw-semibold"></span>
             </div>
         </div>
         <!-- KPI Dashboard Cards Pastel -->
@@ -7236,6 +7247,151 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }}
         }}
 
+        let iconstruyePollTimer = null;
+        let iconstruyePollFailures = 0;
+
+        async function fetchWithTunnelFallback(path, options = {{}}) {{
+            let url = getApiUrl(path);
+            try {{
+                const resp = await fetch(url, options);
+                return resp;
+            }} catch (netErr) {{
+                const newServer = await fetchAutoBackendUrl();
+                const retryUrl = getApiUrl(path);
+                if (newServer && retryUrl !== url) {{
+                    return await fetch(retryUrl, options);
+                }}
+                throw netErr;
+            }}
+        }}
+
+        function setIconstruyeButtonsBusy(busy, statusText = '', isError = false, isSuccess = false) {{
+            const invBtn = document.getElementById('btnSyncIconstruyeInv');
+            const hdrBtn = document.getElementById('btnHeaderIconstruye');
+            const hdrTxt = document.getElementById('btnHeaderIconstruyeText');
+            [invBtn, hdrBtn].forEach(btn => {{
+                if (!btn) return;
+                btn.disabled = !!busy;
+                btn.classList.toggle('opacity-75', !!busy);
+            }});
+            if (invBtn) {{
+                invBtn.innerHTML = busy
+                    ? '<span class="spinner-border spinner-border-sm me-1"></span>Actualizando iConstruye...'
+                    : '<i class="bi bi-cloud-download-fill me-1"></i>🌐 Descargar Stock de iConstruye';
+            }}
+            if (hdrTxt) {{
+                hdrTxt.innerHTML = busy
+                    ? '<span class="spinner-border spinner-border-sm me-1"></span>Descargando...'
+                    : 'iConstruye';
+            }}
+            const banner = document.getElementById('iconstruyeSyncStatusBanner');
+            const spinner = document.getElementById('iconstruyeSyncSpinner');
+            const txtEl = document.getElementById('iconstruyeSyncStatusText');
+            if (banner && txtEl) {{
+                if (!statusText) {{
+                    banner.classList.add('d-none');
+                    banner.classList.remove('d-flex');
+                }} else {{
+                    banner.classList.remove('d-none', 'alert-info', 'alert-danger', 'alert-success');
+                    banner.classList.add('d-flex');
+                    if (isError) banner.classList.add('alert-danger');
+                    else if (isSuccess) banner.classList.add('alert-success');
+                    else banner.classList.add('alert-info');
+                    if (spinner) spinner.classList.toggle('d-none', !busy);
+                    txtEl.textContent = statusText;
+                }}
+            }}
+        }}
+
+        function startIconstruyeStatusPolling() {{
+            if (iconstruyePollTimer) {{
+                clearTimeout(iconstruyePollTimer);
+                iconstruyePollTimer = null;
+            }}
+            iconstruyePollFailures = 0;
+
+            const pollOnce = async () => {{
+                try {{
+                    const resp = await fetchWithTunnelFallback('/api/iconstruye_sync_status?t=' + Date.now(), {{ method: 'GET' }});
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    const data = await resp.json();
+                    iconstruyePollFailures = 0;
+
+                    if (data.running) {{
+                        setIconstruyeButtonsBusy(true, data.message || 'Descargando stock desde iConstruye...', false, false);
+                        iconstruyePollTimer = setTimeout(pollOnce, 2500);
+                        return;
+                    }}
+
+                    iconstruyePollTimer = null;
+                    if (data.stage === 'done') {{
+                        setIconstruyeButtonsBusy(false, data.message || '✅ Inventario descargado desde iConstruye. Recargando aplicación...', false, true);
+                        await syncAndUpdateInventory();
+                        showToast('✅ ¡Stock descargado desde iConstruye y actualizado!');
+                    }} else if (data.stage === 'error') {{
+                        const errMsg = data.error || data.message || 'Error desconocido';
+                        setIconstruyeButtonsBusy(false, '❌ ' + errMsg, true, false);
+                        showToast('❌ Error en iConstruye: ' + errMsg);
+                    }} else {{
+                        setIconstruyeButtonsBusy(false, '', false, false);
+                    }}
+                }} catch (err) {{
+                    iconstruyePollFailures += 1;
+                    if (iconstruyePollFailures < 6) {{
+                        iconstruyePollTimer = setTimeout(pollOnce, 3000);
+                    }} else {{
+                        iconstruyePollTimer = null;
+                        setIconstruyeButtonsBusy(false, '⚠️ Se perdió conexión temporal mientras iConstruye actualizaba. Recarga en 1 minuto para ver el resultado.', true, false);
+                    }}
+                }}
+            }};
+
+            pollOnce();
+        }}
+
+        async function checkOngoingIconstruyeSync() {{
+            try {{
+                const resp = await fetchWithTunnelFallback('/api/iconstruye_sync_status?t=' + Date.now(), {{ method: 'GET' }});
+                if (!resp || !resp.ok) return;
+                const data = await resp.json();
+                if (data && data.running) {{
+                    startIconstruyeStatusPolling();
+                }}
+            }} catch (e) {{}}
+        }}
+
+        async function triggerIconstruyeSync() {{
+            if (!requireEditorAccess()) return;
+            if (!confirm('¿Descargar el inventario actualizado directamente desde iConstruye ahora?\\n\\nEsto consulta Stock, Recepciones, Traspasos y Valorización en tiempo real (tarda aprox. 1 a 2 minutos) y no desconecta a quienes están usando la aplicación.')) {{
+                return;
+            }}
+            setIconstruyeButtonsBusy(true, 'Iniciando conexión segura con iConstruye...', false, false);
+            try {{
+                const resp = await fetchWithTunnelFallback('/api/sync_iconstruye', {{
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({{}})
+                }});
+                let data = {{}};
+                try {{ data = await resp.json(); }} catch (e) {{}}
+                if (resp.status === 403 || data.auth_required) {{
+                    setIconstruyeButtonsBusy(false, '', false, false);
+                    openRoleAccessModal(data.error || 'Se requiere PIN de Bodega (Edición) para descargar stock de iConstruye.');
+                    return;
+                }}
+                if (!resp.ok || !data.success) {{
+                    throw new Error(data.error || ('Servidor respondió con código ' + resp.status));
+                }}
+                showToast('🌐 Descargando stock desde iConstruye (aprox. 1-2 min)...');
+                startIconstruyeStatusPolling();
+            }} catch (err) {{
+                console.error('[iConstruye Sync]', err);
+                const msg = err.message || 'No se pudo conectar con el servidor';
+                setIconstruyeButtonsBusy(false, '❌ ' + msg, true, false);
+                showToast('❌ Error al iniciar descarga de iConstruye: ' + msg);
+            }}
+        }}
+
         function forceSyncServerPallets() {{
             return syncAndUpdateInventory();
         }}
@@ -7356,7 +7512,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v40') caches.delete(k);
+                            if (k !== 'bodega-central-v41') caches.delete(k);
                         }});
                     }});
                 }}
@@ -7396,9 +7552,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=40').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=41').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v40 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v41 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});
@@ -7420,6 +7576,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     resetCameraForm();
                 }});
             }}
+
+            // Si ya hay una extracción de iConstruye en curso en el servidor, mostrar progreso sin interrumpir
+            checkOngoingIconstruyeSync();
 
             // Modo silencioso: la actualización solo se ejecuta cuando el usuario presiona el botón 'Actualizar' manualmente
         }}
