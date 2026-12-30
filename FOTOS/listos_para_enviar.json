@@ -1,9 +1,6 @@
 {
   "codes": [],
-  "pallets": [
-    "Bulto 179",
-    "Bulto178"
-  ],
+  "pallets": [],
   "pallet_notes": {
     "Bulto174": "Enviar en proximo camion a Arica",
     "Bulto 112": "no enviar",
@@ -16,9 +13,6 @@
     "Bulto 179": "MZ 8",
     "Bulto178": "Lincoyan"
   },
-  "pallet_requesters": {
-    "Bulto 179": "MLOPEZ",
-    "Bulto178": "MLOPEZ"
-  },
-  "updated_at": "2026-12-30T12:12:31.272351"
+  "pallet_requesters": {},
+  "updated_at": "2026-12-30T12:15:52.723402"
 }
