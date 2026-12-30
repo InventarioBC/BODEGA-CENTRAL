@@ -1,7 +1,7 @@
 // Service Worker para Bodega Central (Guzmán y Larraín Depto. Eléctrico)
-// Versión 46: Nuevos usuarios Solo Lectura HWICKI y JDEVIA
+// Versión 47: Eliminadas alertas, tarjetas, filtros y hoja Excel de Stock Bajo
 
-const CACHE_NAME = 'bodega-central-v46';
+const CACHE_NAME = 'bodega-central-v47';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
       return cache.addAll(PRECACHE_ASSETS).catch(err => {
-        console.warn('[SW v46] Error precacheando:', err);
+        console.warn('[SW v47] Error precacheando:', err);
       });
     })
   );

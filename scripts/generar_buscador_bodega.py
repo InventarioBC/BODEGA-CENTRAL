@@ -800,7 +800,7 @@ def generate_excel_workbook(items: list[dict], out_path: Path, sync_ts: str) -> 
                 it["sd"], it.get("pallet_lbl", "") or "-",
                 it["tot_rec"], format_guides_summary(it["recs"])
             ],
-            bool(it["low"]),
+            False,
             False,
         )
 
@@ -818,16 +818,12 @@ def generate_excel_workbook(items: list[dict], out_path: Path, sync_ts: str) -> 
                 recs_k = [rc for rc in it["recs"] if rc["b"] == k]
                 return (
                     [it["c"], it["d"], it["cat"], it["u"], d_val, it.get("pallet_lbl", "") or "-", format_guides_summary(recs_k)],
-                    0 < d_val <= smart_low_threshold(it["u"]),
+                    False,
                     False,
                 )
             return _m
 
         write_sheet(ws_b, sub_rows, b_headers, b_widths, make_mapper(cc_key))
-
-    ws_alert = wb.create_sheet("Alertas Stock Bajo")
-    alert_rows = [it for it in items if it["low"] == 1]
-    write_sheet(ws_alert, alert_rows, cons_headers, cons_widths, map_cons)
 
     # Dedicated reception guides and transfers detail sheet (solo materiales con stock)
     ws_rec = wb.create_sheet("Detalle Guías y Traspasos")
@@ -1549,15 +1545,16 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         </div>
         <!-- KPI Dashboard Cards Pastel -->
         <div class="row g-3 mb-3">
-            <div class="col-md-3 col-6">
+            <div class="col-md-4 col-12">
                 <div class="card card-stat kpi-stat-active p-3 text-center" onclick="quickSetStock('all')" title="{val_fecha_label}">
                     <span class="small fw-bold" style="color:#5A738E;">MATERIALES CON STOCK</span>
                     <h3 class="my-1 fw-bold kpi-num-active" id="kpiActive">{total_active:,}</h3>
                     <small class="text-secondary" id="kpiCatalogSub">Bodega Central (56 + 121)</small>
                     <div class="small fw-bold mt-1" style="color:#4A657E;" id="kpiTotalValSub">{val_total_str}</div>
+                    <small class="text-muted d-block mt-1" id="kpiGuidesSub">Guías y traspasos: {total_guides:,}</small>
                 </div>
             </div>
-            <div class="col-md-3 col-6">
+            <div class="col-md-4 col-6">
                 <div class="card card-stat kpi-stat-56 p-3 text-center" onclick="quickSetWarehouse('56')">
                     <span class="small fw-bold" style="color:#28728F;">BODEGA N° 56</span>
                     <h3 class="my-1 fw-bold kpi-num-56" id="kpi56">{b56_active:,}</h3>
@@ -1565,7 +1562,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <div class="small fw-bold mt-1" style="color:#28728F;" id="kpi56ValSub">{val_56_str}</div>
                 </div>
             </div>
-            <div class="col-md-3 col-6">
+            <div class="col-md-4 col-6">
                 <div class="card card-stat kpi-stat-121 p-3 text-center" onclick="quickSetWarehouse('121')">
                     <span class="small fw-bold" style="color:#2D7A56;">BODEGA N° 121</span>
                     <h3 class="my-1 fw-bold kpi-num-121" id="kpi121">{b121_active:,}</h3>
@@ -1573,19 +1570,12 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <div class="small fw-bold mt-1" style="color:#2D7A56;" id="kpi121ValSub">{val_121_str}</div>
                 </div>
             </div>
-            <div class="col-md-3 col-6">
-                <div class="card card-stat kpi-stat-low p-3 text-center" onclick="quickSetStock('bajo')">
-                    <span class="small fw-bold" style="color:#B86B14;">ALERTAS STOCK BAJO</span>
-                    <h3 class="my-1 fw-bold kpi-num-low" id="kpiLow">{low_count:,}</h3>
-                    <small class="text-muted" id="kpiGuidesSub">Guías y traspasos: {total_guides:,}</small>
-                </div>
-            </div>
         </div>
 
         <!-- Search & Filter Container -->
         <div class="search-container">
             <div class="row g-2 align-items-center mb-3">
-                <div class="col-lg-7 position-relative">
+                <div class="col-lg-8 position-relative">
                     <i class="bi bi-search search-icon-lg"></i>
                     <input type="text" id="searchInput" class="form-control search-input-lg"
                            placeholder="Buscar por bulto (BULTO 1, BULTO 5), código (1UB2736), guía (1808577), material..."
@@ -1594,19 +1584,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         <i class="bi bi-x-circle-fill"></i>
                     </button>
                 </div>
-                <div class="col-lg-3 col-md-7">
+                <div class="col-lg-4 col-md-12">
                     <select id="categorySelect" class="form-select" onchange="applyFilters()">
                         <option value="all">Todas las Categorías / Tipos</option>
                         {cat_options_html}
-                    </select>
-                </div>
-                <div class="col-lg-2 col-md-5">
-                    <select id="thresholdSelect" class="form-select" onchange="recomputeLowAlerts()" title="Umbral para alerta de stock bajo">
-                        <option value="smart" selected>Alerta: Inteligente</option>
-                        <option value="10">Alerta: ≤ 10</option>
-                        <option value="25">Alerta: ≤ 25</option>
-                        <option value="50">Alerta: ≤ 50</option>
-                        <option value="200">Alerta: ≤ 200</option>
                     </select>
                 </div>
             </div>
@@ -1631,7 +1612,6 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     <button class="filter-btn st-btn" data-st="cuadrado" onclick="setStockFilter('cuadrado', this)" title="Cantidad en fotos igual al 100% del stock disponible">✅ Total Completo</button>
                     <button class="filter-btn st-btn" data-st="falta_foto" onclick="setStockFilter('falta_foto', this)" title="Cantidad en fotos menor al stock disponible">⏳ Falta por Subir</button>
                     <button class="filter-btn st-btn" data-st="excede_stock" onclick="setStockFilter('excede_stock', this)" title="Cantidad en fotos mayor al stock en inventario">⚠️ Hay de Más</button>
-                    <button class="filter-btn st-btn" data-st="bajo" onclick="setStockFilter('bajo', this)">⚠️ Stock Bajo</button>
                 </div>
             </div>
         </div>
@@ -2571,7 +2551,6 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         const searchInput = document.getElementById('searchInput');
         const clearBtn = document.getElementById('clearSearchBtn');
         const categorySelect = document.getElementById('categorySelect');
-        const thresholdSelect = document.getElementById('thresholdSelect');
         const desktopBody = document.getElementById('desktopTableBody');
         const mobileBody = document.getElementById('mobileCardsBody');
         const countBadge = document.getElementById('resultsCount');
@@ -2589,21 +2568,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             return '$' + Math.round(Number(n || 0)).toLocaleString('es-CL');
         }}
 
-        function smartThreshold(unit) {{
-            const u = (unit || '').toUpperCase();
-            if (u === 'ML' || u === 'MT' || u === 'M') return 300;
-            if (u === 'ROLLO' || u === 'TIRA' || u === 'KG') return 10;
-            if (u === 'SET' || u === 'BOLSA' || u === 'CAJA' || u === 'PAR') return 5;
-            return 15;
-        }}
-
         function recomputeLowAlerts() {{
-            const mode = thresholdSelect.value;
-            INVENTORY_DATA.forEach(it => {{
-                const thr = mode === 'smart' ? (it.sc > 0 ? it.sc : smartThreshold(it.u)) : Number(mode);
-                it.thr = thr;
-                it.low = (it.sd > 0 && it.sd <= thr) ? 1 : 0;
-            }});
             refreshKpis();
             applyFilters();
         }}
@@ -2614,9 +2579,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             document.getElementById('kpiCatalogSub').textContent = 'Bodega Central (56 + 121)';
             document.getElementById('kpi56').textContent = INVENTORY_DATA.filter(it => it.d56 > 0).length.toLocaleString('es-CL');
             document.getElementById('kpi121').textContent = INVENTORY_DATA.filter(it => it.d121 > 0).length.toLocaleString('es-CL');
-            document.getElementById('kpiLow').textContent = INVENTORY_DATA.filter(it => it.low === 1).length.toLocaleString('es-CL');
             const totalG = INVENTORY_DATA.reduce((acc, it) => acc + (it.g_cnt || 0), 0);
-            document.getElementById('kpiGuidesSub').textContent = `Guías y traspasos: ${{totalG.toLocaleString('es-CL')}}`;
+            const guidesEl = document.getElementById('kpiGuidesSub');
+            if (guidesEl) guidesEl.textContent = `Guías y traspasos: ${{totalG.toLocaleString('es-CL')}}`;
 
             let val56 = INVENTORY_DATA.reduce((acc, it) => acc + Number(it.v56 || 0), 0);
             let val121 = INVENTORY_DATA.reduce((acc, it) => acc + Number(it.v121 || 0), 0);
@@ -2668,7 +2633,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             stFilter = st;
             document.querySelectorAll('.st-btn').forEach(b => b.classList.remove('active', 'active-warn'));
             if (btn) {{
-                if (st === 'bajo' || st === 'sin_foto') btn.classList.add('active-warn');
+                if (st === 'sin_foto') btn.classList.add('active-warn');
                 else btn.classList.add('active');
             }}
             if (st === 'listo_envio' && searchInput && searchInput.value) {{
@@ -3737,7 +3702,6 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                     if (!it) return false;
                     const d56 = Number(it.d56 || 0);
                     const d121 = Number(it.d121 || 0);
-                    const thr = Number(it.thr || 15);
 
                     if (stFilter !== 'listo_envio') {{
                         if (whFilter === '56' && d56 <= 0) return false;
@@ -3758,10 +3722,6 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         if (getPhotoStockComparison(it).status !== 'excede_stock') return false;
                     }} else if (stFilter === 'listo_envio') {{
                         if (!isReadyToShip(it)) return false;
-                    }} else if (stFilter === 'bajo') {{
-                        if (whFilter === '56' && !(d56 > 0 && d56 <= thr)) return false;
-                        else if (whFilter === '121' && !(d121 > 0 && d121 <= thr)) return false;
-                        else if (whFilter !== '56' && whFilter !== '121' && it.low !== 1) return false;
                     }}
 
                     if (cat !== 'all' && it.cat !== cat) return false;
@@ -4422,8 +4382,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
             batch.forEach(it => {{
                 const dispVal = whFilter === '56' ? it.d56 : (whFilter === '121' ? it.d121 : it.sd);
-                const isLow = dispVal > 0 && dispVal <= it.thr;
-                const dispCls = isLow ? 'qty-low' : 'qty-disp';
+                const dispCls = 'qty-disp';
 
                 const col56 = it.d56 > 0
                     ? `<span class="fw-bold text-primary">${{fmtNum(it.d56)}}</span>`
@@ -4461,7 +4420,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                         <td>${{photoVsStockCellHtml}}</td>
                     </tr>`;
 
-                const cardCls = (isLow ? 'is-low ' : '') + (isReady ? 'border-success border-2 shadow-sm' : '');
+                const cardCls = isReady ? 'border-success border-2 shadow-sm' : '';
                 const mobilePhotos = (it.photos && it.photos.length) ? it.photos : (it.photo && it.photo.pallet ? [it.photo] : []);
                 let photoMobileHtml = '';
                 if (mobilePhotos.length > 0) {{
@@ -8105,7 +8064,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v46') caches.delete(k);
+                            if (k !== 'bodega-central-v47') caches.delete(k);
                         }});
                     }});
                 }}
@@ -8145,9 +8104,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=46').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=47').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v46 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v47 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});
