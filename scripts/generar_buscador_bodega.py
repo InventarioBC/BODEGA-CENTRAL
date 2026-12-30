@@ -2804,9 +2804,10 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             pendingSendPalletName = pName;
 
             const catalog = getAllPalletsCatalog();
-            const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', obra: '', items: [] }};
+            const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', file: '', files: [], obra: '', items: [] }};
             const existingObra = getPalletDispatchObra(pName) || pInfo.obra || '';
             const existingNote = READY_TO_SHIP_NOTES[pName] || READY_TO_SHIP_NOTES[pName.toLowerCase()] || '';
+            const primaryPhoto = (pInfo.files && pInfo.files[0]) || pInfo.file || '';
 
             const titleEl = document.getElementById('sendToObraTitle');
             if (titleEl) titleEl.innerHTML = `<i class="bi bi-send-check-fill text-warning me-2"></i>Enviar ${{escapeHtml(pName)}} a Obra`;
@@ -2815,6 +2816,28 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             if (subEl) {{
                 const matCount = pInfo.items ? pInfo.items.length : 0;
                 subEl.textContent = `${{pInfo.ubic ? 'Rack: ' + pInfo.ubic + ' · ' : ''}}${{matCount}} material(es)`;
+            }}
+
+            const previewBox = document.getElementById('sendToObraPhotoPreview');
+            if (previewBox) {{
+                if (primaryPhoto) {{
+                    previewBox.innerHTML = `
+                        <div class="d-flex align-items-center gap-3 p-2 rounded border bg-white">
+                            <img src="${{encodeURI(primaryPhoto)}}" alt="${{escapeHtml(pName)}}"
+                                class="rounded border flex-shrink-0" style="width:58px; height:58px; object-fit:cover;"
+                                onerror="handleImgFallback(this, '${{encodeURI(primaryPhoto)}}')">
+                            <div class="small">
+                                <div class="fw-bold text-primary"><i class="bi bi-camera-fill me-1"></i>Incluye foto del bulto</div>
+                                <div class="text-muted" style="font-size:0.75rem;">Al confirmar se copiarán los datos y la foto para pegar directo en el correo.</div>
+                            </div>
+                        </div>
+                    `;
+                    previewBox.style.display = 'block';
+                    preloadPalletPhotos([pInfo]);
+                }} else {{
+                    previewBox.innerHTML = '';
+                    previewBox.style.display = 'none';
+                }}
             }}
 
             const obraInp = document.getElementById('sendToObraInput');
@@ -2888,12 +2911,17 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             applyFilters();
             renderRegisteredPalletsGrid();
 
+            copySinglePalletForEmail(
+                pName,
+                null,
+                `✅ ${{pName}} marcado para ${{obraVal}} y copiado (Datos + Foto). Ya puedes pegarlo (Ctrl+V) en el correo.`
+            );
+
             const modalEl = document.getElementById('sendToObraModal');
             if (modalEl) {{
                 const inst = bootstrap.Modal.getInstance(modalEl);
                 if (inst) inst.hide();
             }}
-            showToast(`✅ ${{pName}} marcado para enviar a ${{obraVal}}`);
         }}
 
         function togglePalletReadyToShip(palletName, event) {{
@@ -2979,6 +3007,376 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }}
         }}
 
+        const PHOTO_DATA_URL_CACHE = {{}};
+
+        function resolvePublicPhotoUrl(rawPath) {{
+            const clean = String(rawPath || '').trim().replace(/^\/+/, '');
+            if (!clean) return '';
+            if (/^https?:\/\//i.test(clean)) return clean;
+            if (window.location.protocol === 'file:') {{
+                return 'https://inventariobc.github.io/BODEGA-CENTRAL/' + encodeURI(clean);
+            }}
+            try {{
+                return new URL(encodeURI(clean), window.location.href).href;
+            }} catch (e) {{
+                return encodeURI(clean);
+            }}
+        }}
+
+        function resolvePhotoCandidateUrls(rawPath) {{
+            const clean = String(rawPath || '').trim().replace(/^\/+/, '');
+            if (!clean) return [];
+            const candidates = [];
+            if (/^https?:\/\//i.test(clean)) {{
+                candidates.push(clean);
+                return candidates;
+            }}
+            const encoded = encodeURI(clean);
+            if (window.location.protocol !== 'file:') {{
+                candidates.push(encoded);
+            }}
+            const apiUrl = getApiUrl('/' + clean);
+            if (apiUrl && !candidates.includes(apiUrl)) candidates.push(apiUrl);
+            const ghUrl = 'https://inventariobc.github.io/BODEGA-CENTRAL/' + encoded;
+            if (!candidates.includes(ghUrl)) candidates.push(ghUrl);
+            return candidates;
+        }}
+
+        async function loadPhotoAsCanvasData(rawPath, maxWidth = 760) {{
+            const clean = String(rawPath || '').trim();
+            if (!clean) return null;
+            if (PHOTO_DATA_URL_CACHE[clean]) return PHOTO_DATA_URL_CACHE[clean];
+
+            const candidates = resolvePhotoCandidateUrls(clean);
+            for (const url of candidates) {{
+                try {{
+                    const resp = await fetch(url, {{ mode: 'cors' }});
+                    if (!resp || !resp.ok) continue;
+                    const blob = await resp.blob();
+                    if (!blob || !blob.size) continue;
+                    const objUrl = URL.createObjectURL(blob);
+                    try {{
+                        const img = await new Promise((resolve, reject) => {{
+                            const im = new Image();
+                            im.onload = () => resolve(im);
+                            im.onerror = reject;
+                            im.src = objUrl;
+                        }});
+                        let w = img.naturalWidth || img.width || 600;
+                        let h = img.naturalHeight || img.height || 450;
+                        if (w > maxWidth) {{
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }}
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                        const result = {{
+                            dataUrl,
+                            width: w,
+                            height: h,
+                            publicUrl: resolvePublicPhotoUrl(clean)
+                        }};
+                        PHOTO_DATA_URL_CACHE[clean] = result;
+                        return result;
+                    }} finally {{
+                        URL.revokeObjectURL(objUrl);
+                    }}
+                }} catch (e) {{}}
+            }}
+            return null;
+        }}
+
+        async function dataUrlToPngBlob(dataUrl) {{
+            const img = await new Promise((resolve, reject) => {{
+                const im = new Image();
+                im.onload = () => resolve(im);
+                im.onerror = reject;
+                im.src = dataUrl;
+            }});
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth || img.width;
+            canvas.height = img.naturalHeight || img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            return await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        }}
+
+        function preloadPalletPhotos(pInfoList) {{
+            (pInfoList || []).forEach(pInfo => {{
+                const files = (pInfo && pInfo.files && pInfo.files.length) ? pInfo.files : (pInfo && pInfo.file ? [pInfo.file] : []);
+                files.forEach(f => {{
+                    if (f && !PHOTO_DATA_URL_CACHE[f]) {{
+                        loadPhotoAsCanvasData(f).catch(() => {{}});
+                    }}
+                }});
+            }});
+        }}
+
+        function copyHtmlDomFallback(htmlString, plainText) {{
+            try {{
+                const box = document.createElement('div');
+                box.setAttribute('contenteditable', 'true');
+                box.style.position = 'fixed';
+                box.style.left = '-9999px';
+                box.style.top = '0';
+                box.style.background = '#ffffff';
+                box.style.color = '#111827';
+                box.innerHTML = htmlString;
+                document.body.appendChild(box);
+                const range = document.createRange();
+                range.selectNodeContents(box);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+                const ok = document.execCommand('copy');
+                sel.removeAllRanges();
+                document.body.removeChild(box);
+                return !!ok;
+            }} catch (e) {{
+                return false;
+            }}
+        }}
+
+        async function copyRichEmailPayload(payloadPromise, successToastFn, triggerBtn = null) {{
+            const prevHtml = triggerBtn ? triggerBtn.innerHTML : null;
+            if (triggerBtn) {{
+                triggerBtn.disabled = true;
+                triggerBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Copiando...';
+            }}
+            try {{
+                let copied = false;
+                if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {{
+                    try {{
+                        const item = new ClipboardItem({{
+                            'text/html': payloadPromise.then(p => new Blob([p.html], {{ type: 'text/html' }})),
+                            'text/plain': payloadPromise.then(p => new Blob([p.plainText], {{ type: 'text/plain' }}))
+                        }});
+                        await navigator.clipboard.write([item]);
+                        copied = true;
+                    }} catch (promiseErr) {{
+                        const payload = await payloadPromise;
+                        try {{
+                            const itemSync = new ClipboardItem({{
+                                'text/html': new Blob([payload.html], {{ type: 'text/html' }}),
+                                'text/plain': new Blob([payload.plainText], {{ type: 'text/plain' }})
+                            }});
+                            await navigator.clipboard.write([itemSync]);
+                            copied = true;
+                        }} catch (syncErr) {{
+                            copied = copyHtmlDomFallback(payload.html, payload.plainText);
+                        }}
+                    }}
+                }}
+                const payload = await payloadPromise;
+                if (!copied) {{
+                    copied = copyHtmlDomFallback(payload.html, payload.plainText);
+                }}
+                if (copied) {{
+                    const msg = typeof successToastFn === 'function' ? successToastFn(payload) : successToastFn;
+                    showToast(msg || '✅ Datos y foto copiados para pegar en el correo');
+                }} else {{
+                    copyText(payload.plainText, '📋 Texto copiado (tu navegador bloqueó copiar la imagen)');
+                }}
+            }} catch (err) {{
+                console.error('[CopyRichEmail]', err);
+                try {{
+                    const payload = await payloadPromise;
+                    copyText(payload.plainText, '📋 Datos copiados en texto');
+                }} catch (e2) {{
+                    showToast('⚠️ No se pudo copiar al portapapeles');
+                }}
+            }} finally {{
+                if (triggerBtn) {{
+                    triggerBtn.disabled = false;
+                    triggerBtn.innerHTML = prevHtml;
+                }}
+            }}
+        }}
+
+        async function copySinglePalletPhotoOnly(palletName, triggerBtn = null) {{
+            const pName = String(palletName || '').trim();
+            if (!pName) return;
+            const catalog = getAllPalletsCatalog();
+            const pInfo = catalog[pName.toLowerCase()];
+            const filePath = pInfo && ((pInfo.files && pInfo.files[0]) || pInfo.file);
+            if (!filePath) {{
+                showToast('ℹ️ Este bulto no tiene fotografía registrada.');
+                return;
+            }}
+            const prevHtml = triggerBtn ? triggerBtn.innerHTML : null;
+            if (triggerBtn) {{
+                triggerBtn.disabled = true;
+                triggerBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+            }}
+            try {{
+                if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {{
+                    const pngPromise = loadPhotoAsCanvasData(filePath, 1000).then(res => {{
+                        if (!res || !res.dataUrl) throw new Error('Sin foto');
+                        return dataUrlToPngBlob(res.dataUrl);
+                    }});
+                    try {{
+                        await navigator.clipboard.write([new ClipboardItem({{ 'image/png': pngPromise }})]);
+                        showToast(`🖼️ Foto de ${{pName}} copiada. Ya puedes pegarla (Ctrl+V).`);
+                        return;
+                    }} catch (e1) {{
+                        const res = await loadPhotoAsCanvasData(filePath, 1000);
+                        if (res && res.dataUrl) {{
+                            const pngBlob = await dataUrlToPngBlob(res.dataUrl);
+                            await navigator.clipboard.write([new ClipboardItem({{ 'image/png': pngBlob }})]);
+                            showToast(`🖼️ Foto de ${{pName}} copiada. Ya puedes pegarla (Ctrl+V).`);
+                            return;
+                        }}
+                    }}
+                }}
+                const url = resolvePublicPhotoUrl(filePath);
+                window.open(url, '_blank');
+                showToast('🖼️ Se abrió la foto en una pestaña para guardarla o copiarla');
+            }} catch (err) {{
+                console.error('[CopyPhotoOnly]', err);
+                showToast('⚠️ Tu navegador no permitió copiar la foto directa; usa "Datos + Foto".');
+            }} finally {{
+                if (triggerBtn) {{
+                    triggerBtn.disabled = false;
+                    triggerBtn.innerHTML = prevHtml;
+                }}
+            }}
+        }}
+
+        async function buildPalletsDispatchPayload(palletNames) {{
+            const names = Array.from(palletNames || []).filter(Boolean);
+            const catalog = getAllPalletsCatalog();
+            const dateStr = `${{new Date().toLocaleDateString('es-CL')}} ${{new Date().toLocaleTimeString('es-CL', {{hour:'2-digit', minute:'2-digit'}})}}`;
+
+            let plainText = names.length === 1
+                ? `📦 *DETALLE DE BULTO / PALLET PARA DESPACHO*\\n`
+                : `📦 *LISTA DE PALLETS / BULTOS PARA DESPACHO*\\n`;
+            plainText += `📅 Fecha: ${{dateStr}}\\n`;
+            if (names.length > 1) plainText += `📋 Total Pallets: ${{names.length}}\\n`;
+            plainText += `\\n`;
+
+            let html = `<div style="font-family: 'Segoe UI', Arial, sans-serif; color:#1f2937; max-width:680px;">`;
+            html += `<div style="background:#1e3a5f; color:#ffffff; padding:12px 16px; border-radius:8px 8px 0 0;">`;
+            html += `<div style="font-size:16px; font-weight:700;">📦 ${{names.length === 1 ? 'DETALLE DE BULTO / PALLET PARA DESPACHO' : 'LISTA DE PALLETS / BULTOS PARA DESPACHO (' + names.length + ')'}}</div>`;
+            html += `<div style="font-size:12px; opacity:0.9; margin-top:2px;">📅 Fecha: ${{escapeHtml(dateStr)}} · Bodega Central Depto. Eléctrico</div>`;
+            html += `</div>`;
+            html += `<div style="border:1px solid #d1d5db; border-top:none; padding:14px; border-radius:0 0 8px 8px; background:#ffffff;">`;
+
+            let totalPhotos = 0;
+
+            for (let idx = 0; idx < names.length; idx++) {{
+                const pName = names[idx];
+                const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', file: '', files: [], items: [] }};
+                const note = (READY_TO_SHIP_NOTES[pName] || READY_TO_SHIP_NOTES[pName.toLowerCase()] || '').trim();
+                const obraEnvio = (getPalletDispatchObra(pName) || pInfo.obra || '').trim();
+                const photoFiles = (pInfo.files && pInfo.files.length) ? pInfo.files : (pInfo.file ? [pInfo.file] : []);
+
+                plainText += `*${{names.length > 1 ? (idx + 1) + '. ' : ''}}${{pName.toUpperCase()}}*`;
+                if (pInfo.ubic) plainText += ` (Rack: ${{pInfo.ubic}})`;
+                plainText += `:\\n`;
+                if (obraEnvio) plainText += `   🏗️ *Enviar a Obra:* ${{obraEnvio}}\\n`;
+                if (pInfo.items && pInfo.items.length) {{
+                    pInfo.items.forEach(it => {{
+                        plainText += `   • [${{it.c}}] ${{it.d}} | Cant: ${{fmtNum(it.cant)}} ${{it.u}}\\n`;
+                    }});
+                }} else {{
+                    plainText += `   • (Materiales registrados en el pallet)\\n`;
+                }}
+                if (note) {{
+                    plainText += `   📝 *Nota:* ${{note}}\\n`;
+                }} else {{
+                    plainText += `   ✅ *Estado:* Pallet completo\\n`;
+                }}
+
+                html += `<div style="margin-bottom:16px; border:1px solid #cbd5e1; border-radius:8px; overflow:hidden;">`;
+                html += `<div style="background:#f1f5f9; padding:10px 12px; border-bottom:1px solid #cbd5e1;">`;
+                html += `<strong style="font-size:15px; color:#0f172a;">${{names.length > 1 ? (idx + 1) + '. ' : ''}}${{escapeHtml(pName.toUpperCase())}}</strong>`;
+                if (pInfo.ubic) html += ` <span style="background:#ffffff; border:1px solid #cbd5e1; padding:2px 8px; border-radius:12px; font-size:12px; margin-left:6px;">📍 Rack: ${{escapeHtml(pInfo.ubic)}}</span>`;
+                if (obraEnvio) html += ` <span style="background:#1d4ed8; color:#ffffff; padding:2px 8px; border-radius:12px; font-size:12px; margin-left:6px;">🏗️ Obra: ${{escapeHtml(obraEnvio)}}</span>`;
+                html += `</div>`;
+
+                html += `<div style="padding:10px 12px;">`;
+                if (pInfo.items && pInfo.items.length) {{
+                    html += `<table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:8px;">`;
+                    html += `<thead><tr style="background:#f8fafc; text-align:left;"><th style="padding:6px; border:1px solid #e2e8f0;">Código</th><th style="padding:6px; border:1px solid #e2e8f0;">Material</th><th style="padding:6px; border:1px solid #e2e8f0; text-align:right;">Cantidad</th></tr></thead><tbody>`;
+                    pInfo.items.forEach(it => {{
+                        html += `<tr><td style="padding:6px; border:1px solid #e2e8f0; font-weight:700; color:#1e40af; white-space:nowrap;">${{escapeHtml(it.c)}}</td><td style="padding:6px; border:1px solid #e2e8f0;">${{escapeHtml(it.d)}}</td><td style="padding:6px; border:1px solid #e2e8f0; text-align:right; font-weight:700; white-space:nowrap;">${{escapeHtml(fmtNum(it.cant))}} ${{escapeHtml(it.u)}}</td></tr>`;
+                    }});
+                    html += `</tbody></table>`;
+                }} else {{
+                    html += `<p style="font-size:13px; color:#64748b; margin:4px 0 8px 0;">(Materiales registrados en el pallet)</p>`;
+                }}
+
+                html += `<div style="font-size:13px; margin-bottom:8px;">`;
+                if (note) {{
+                    html += `📝 <strong>Nota:</strong> ${{escapeHtml(note)}}`;
+                }} else {{
+                    html += `✅ <strong>Estado:</strong> Pallet completo`;
+                }}
+                html += `</div>`;
+
+                if (photoFiles.length > 0) {{
+                    for (const pf of photoFiles) {{
+                        const loaded = await loadPhotoAsCanvasData(pf, 720);
+                        const pubUrl = (loaded && loaded.publicUrl) ? loaded.publicUrl : resolvePublicPhotoUrl(pf);
+                        if (pubUrl) {{
+                            plainText += `   📷 *Foto:* ${{pubUrl}}\\n`;
+                        }}
+                        if (loaded && loaded.dataUrl) {{
+                            totalPhotos++;
+                            html += `<div style="margin-top:8px;">`;
+                            html += `<img src="${{loaded.dataUrl}}" alt="${{escapeHtml(pName)}}" style="max-width:440px; width:100%; height:auto; border:1px solid #cbd5e1; border-radius:6px; display:block;" />`;
+                            if (pubUrl) {{
+                                html += `<div style="font-size:11px; margin-top:3px;"><a href="${{pubUrl}}" target="_blank" style="color:#2563eb;">📷 Ver foto en alta resolución</a></div>`;
+                            }}
+                            html += `</div>`;
+                        }} else if (pubUrl) {{
+                            html += `<div style="font-size:12px; margin-top:6px;">📷 <a href="${{pubUrl}}" target="_blank" style="color:#2563eb;">Ver foto del bulto</a></div>`;
+                        }}
+                    }}
+                }} else {{
+                    html += `<div style="font-size:12px; color:#64748b; font-style:italic;">(Sin fotografía registrada)</div>`;
+                }}
+
+                html += `</div></div>`;
+                plainText += `\\n`;
+            }}
+
+            html += `</div></div>`;
+            return {{ plainText, html, photoCount: totalPhotos, palletCount: names.length }};
+        }}
+
+        function copySinglePalletForEmail(palletName, triggerBtn = null, customToast = '') {{
+            const pName = String(palletName || '').trim();
+            if (!pName) return;
+            const payloadPromise = buildPalletsDispatchPayload([pName]);
+            copyRichEmailPayload(
+                payloadPromise,
+                (p) => customToast || (p.photoCount > 0
+                    ? `📧 ${{pName}}: datos y ${{p.photoCount}} foto(s) copiados. Pega (Ctrl+V) en tu correo.`
+                    : `📋 ${{pName}}: datos copiados para correo (sin foto asignada).`),
+                triggerBtn
+            );
+        }}
+
+        function copyDispatchForEmail(triggerBtn = null) {{
+            if (!READY_TO_SHIP_PALLETS.size) {{
+                alert('No hay pallets ni bultos marcados para enviar.');
+                return;
+            }}
+            const payloadPromise = buildPalletsDispatchPayload(Array.from(READY_TO_SHIP_PALLETS));
+            copyRichEmailPayload(
+                payloadPromise,
+                (p) => p.photoCount > 0
+                    ? `📧 ${{p.palletCount}} bulto(s) y ${{p.photoCount}} foto(s) copiados. Pega (Ctrl+V) en tu correo.`
+                    : `📋 Lista de ${{p.palletCount}} bulto(s) copiada para correo.`,
+                triggerBtn
+            );
+        }}
+
         function copyDispatchList() {{
             if (!READY_TO_SHIP_PALLETS.size) {{
                 alert('No hay pallets ni bultos marcados para enviar.');
@@ -3014,7 +3412,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 text += `\\n`;
             }});
 
-            copyText(text, '📋 Lista de despacho con obras y notas copiada para WhatsApp');
+            copyText(text, '📋 Lista de despacho en texto copiada');
         }}
 
         function openDispatchSummaryModal() {{
@@ -3032,6 +3430,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             }} else {{
                 const catalog = getAllPalletsCatalog();
                 refreshKnownObrasDatalist();
+                const selectedPInfos = [];
                 let bultosHtml = `
                     <div class="mb-3">
                         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -3042,32 +3441,60 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 `;
 
                 Array.from(READY_TO_SHIP_PALLETS).forEach(pName => {{
-                    const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', file: '', items: [] }};
+                    const pInfo = catalog[pName.toLowerCase()] || {{ name: pName, ubic: '', file: '', files: [], items: [] }};
+                    selectedPInfos.push(pInfo);
                     const note = READY_TO_SHIP_NOTES[pName] || '';
                     const obraEnvio = getPalletDispatchObra(pName) || pInfo.obra || '';
                     const matCount = pInfo.items ? pInfo.items.length : 0;
+                    const primaryPhoto = (pInfo.files && pInfo.files[0]) || pInfo.file || '';
 
                     bultosHtml += `
                         <div class="card border rounded-3 shadow-sm">
-                            <div class="card-header bg-white d-flex align-items-center justify-content-between p-2">
+                            <div class="card-header bg-white d-flex align-items-center justify-content-between flex-wrap gap-2 p-2">
                                 <div class="d-flex align-items-center gap-2 flex-wrap">
                                     <span class="badge" style="background:#586F86; color:#ffffff; font-size:0.9rem;">
-                                        <i class="bi bi-qr-code me-1"></i>${{pName}}
+                                        <i class="bi bi-qr-code me-1"></i>${{escapeHtml(pName)}}
                                     </span>
                                     <span class="badge bg-light text-dark border">
-                                        <i class="bi bi-geo-alt-fill text-danger me-1"></i>${{pInfo.ubic || 'Sin rack'}}
+                                        <i class="bi bi-geo-alt-fill text-danger me-1"></i>${{escapeHtml(pInfo.ubic || 'Sin rack')}}
                                     </span>
                                     ${{obraEnvio ? `<span class="badge bg-primary text-white"><i class="bi bi-building me-1"></i>Obra: ${{escapeHtml(obraEnvio)}}</span>` : '<span class="badge bg-warning text-dark">Falta indicar obra</span>'}}
                                     <span class="badge bg-secondary-subtle text-secondary border">
                                         ${{matCount}} material${{matCount === 1 ? '' : 'es'}}
                                     </span>
                                 </div>
-                                <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" style="font-size:0.75rem;"
-                                    onclick="togglePalletReadyToShip('${{pName}}', event); openDispatchSummaryModal();" title="Quitar de despacho">
-                                    <i class="bi bi-x-lg me-1"></i>Quitar
-                                </button>
+                                <div class="d-flex align-items-center gap-1 flex-wrap">
+                                    <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 fw-semibold" style="font-size:0.75rem;"
+                                        onclick="copySinglePalletForEmail('${{escapeHtml(pName)}}', this)" title="Copiar datos y foto de este bulto para correo">
+                                        <i class="bi bi-envelope-paper me-1"></i>Correo (Datos + Foto)
+                                    </button>
+                                    ${{primaryPhoto ? `
+                                        <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size:0.75rem;"
+                                            onclick="copySinglePalletPhotoOnly('${{escapeHtml(pName)}}', this)" title="Copiar únicamente la imagen del bulto">
+                                            <i class="bi bi-image me-1"></i>Solo Foto
+                                        </button>
+                                    ` : ''}}
+                                    <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" style="font-size:0.75rem;"
+                                        onclick="togglePalletReadyToShip('${{escapeHtml(pName)}}', event); openDispatchSummaryModal();" title="Quitar de despacho">
+                                        <i class="bi bi-x-lg me-1"></i>Quitar
+                                    </button>
+                                </div>
                             </div>
                             <div class="card-body p-2 bg-light">
+                                ${{primaryPhoto ? `
+                                    <div class="d-flex align-items-center gap-3 p-2 mb-2 rounded border bg-white">
+                                        <img src="${{encodeURI(primaryPhoto)}}" alt="${{escapeHtml(pName)}}"
+                                            class="rounded border shadow-sm cursor-pointer flex-shrink-0"
+                                            style="width:76px; height:76px; object-fit:cover;"
+                                            onclick="openPalletPhotoViewer('${{escapeHtml(pName)}}')"
+                                            onerror="handleImgFallback(this, '${{encodeURI(primaryPhoto)}}')"
+                                            title="Clic para ampliar foto">
+                                        <div class="small">
+                                            <div class="fw-bold text-dark"><i class="bi bi-camera-fill text-primary me-1"></i>Fotografía del bulto adjuntable</div>
+                                            <div class="text-muted" style="font-size:0.75rem;">Al copiar para correo se incluirá la foto junto con todo el detalle.</div>
+                                        </div>
+                                    </div>
+                                ` : ''}}
                                 <!-- Obra de destino y Nota para el Pallet (Disponible para ambos perfiles) -->
                                 <div class="p-2 mb-2 rounded border bg-white">
                                     <div class="input-group input-group-sm mb-2">
@@ -3113,6 +3540,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
 
                 bultosHtml += `</div></div>`;
                 container.innerHTML = bultosHtml;
+                preloadPalletPhotos(selectedPInfos);
             }}
 
             const modal = new bootstrap.Modal(document.getElementById('dispatchSummaryModal'));
@@ -3353,6 +3781,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                 name: pName,
                                 ubic: ph.ubic || '',
                                 file: ph.file || '',
+                                files: ph.file ? [ph.file] : [],
                                 guia: ph.guia || '',
                                 prov: ph.prov || '',
                                 obra: ph.obra || '',
@@ -3360,6 +3789,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                             }};
                         }}
                         if (!map[k].file && ph.file) map[k].file = ph.file;
+                        if (ph.file && !map[k].files.includes(ph.file)) map[k].files.push(ph.file);
                         if (!map[k].ubic && ph.ubic) map[k].ubic = ph.ubic;
                         if (!map[k].guia && ph.guia) map[k].guia = ph.guia;
                         if (!map[k].prov && ph.prov) map[k].prov = ph.prov;
@@ -4006,7 +4436,29 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
         }}
 
         function copyText(val, msg) {{
-            navigator.clipboard.writeText(val).then(() => showToast(msg || `¡${{val}} copiado!`));
+            if (navigator.clipboard && navigator.clipboard.writeText) {{
+                navigator.clipboard.writeText(val).then(() => showToast(msg || `¡${{val}} copiado!`)).catch(() => copyTextLegacyFallback(val, msg));
+            }} else {{
+                copyTextLegacyFallback(val, msg);
+            }}
+        }}
+
+        function copyTextLegacyFallback(val, msg) {{
+            try {{
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                ta.style.top = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(msg || `¡${{val}} copiado!`);
+            }} catch (e) {{
+                showToast('⚠️ No se pudo copiar automáticamente');
+            }}
         }}
 
         let toastTimeout = null;
@@ -6879,7 +7331,14 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                                     </span>
                                     ${{p.obra ? `<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle fw-bold" title="Obra o Proyecto del bulto"><i class="bi bi-building me-1"></i>${{escapeHtml(p.obra)}}</span>` : ''}}
                                 </div>
-                                <div class="d-flex align-items-center gap-1">
+                                <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary bg-white py-1 px-2 fw-semibold d-flex align-items-center gap-1"
+                                        style="font-size:0.78rem; height:32px;"
+                                        onclick="event.stopPropagation(); copySinglePalletForEmail('${{escapeHtml(p.name)}}', this)"
+                                        title="Copiar datos y foto de este bulto para pegar en un correo">
+                                        <i class="bi bi-envelope-paper"></i>
+                                        <span class="d-none d-sm-inline">Copiar</span>
+                                    </button>
                                     <button type="button" class="btn btn-sm ${{isPalletReady ? 'btn-success text-white shadow' : 'btn-outline-primary bg-light'}} py-1 px-3 fw-bold d-flex align-items-center gap-1"
                                         style="font-size:0.82rem; height:32px; ${{isPalletReady ? 'background: #198754 !important; border-color: #198754 !important;' : ''}}"
                                         onclick="togglePalletReadyToShip('${{escapeHtml(p.name)}}', event)"
@@ -7499,7 +7958,7 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
                 if ('caches' in window) {{
                     caches.keys().then(keys => {{
                         keys.forEach(k => {{
-                            if (k !== 'bodega-central-v42') caches.delete(k);
+                            if (k !== 'bodega-central-v43') caches.delete(k);
                         }});
                     }});
                 }}
@@ -7539,9 +7998,9 @@ def generate_html_dashboard(items: list[dict], out_path: Path, sync_ts: str, src
             setTimeout(syncPendingPalletsToServer, 2500);
 
             if ('serviceWorker' in navigator) {{
-                navigator.serviceWorker.register('sw.js?v=42').then(reg => {{
+                navigator.serviceWorker.register('sw.js?v=43').then(reg => {{
                     reg.update();
-                    console.log('[PWA] Service Worker v42 registrado:', reg.scope);
+                    console.log('[PWA] Service Worker v43 registrado:', reg.scope);
                 }}).catch(err => {{
                     console.warn('[PWA] Service Worker notice:', err);
                 }});

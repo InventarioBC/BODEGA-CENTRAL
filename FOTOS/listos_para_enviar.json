@@ -1,7 +1,16 @@
 {
   "codes": [],
-  "pallets": [],
-  "pallet_notes": {},
-  "pallet_obras": {},
-  "updated_at": "2026-12-28T10:24:05.040671"
+  "pallets": [
+    "Bulto 112",
+    "Bulto174"
+  ],
+  "pallet_notes": {
+    "Bulto174": "Enviar en proximo camion a Arica",
+    "Bulto 112": "no enviar"
+  },
+  "pallet_obras": {
+    "Bulto174": "Lincoyan",
+    "Bulto 112": "Lincoyan"
+  },
+  "updated_at": "2026-12-30T11:39:40.034484"
 }
