@@ -1,8 +1,8 @@
 ENLACE MOVIL (DATOS 5G / 4G):
-https://fda5369688417c.app.lhr.life/?v=35
+https://7c923d04f7013a.app.lhr.life/?v=35
 
 ENLACE WI-FI BODEGA (PERMANENTE / NUNCA VENCE):
 http://192.168.1.18:8080/?v=35
 
 DESCARGAR APP ANDROID (.APK):
-https://fda5369688417c.app.lhr.life/BodegaCentral.apk
+https://7c923d04f7013a.app.lhr.life/BodegaCentral.apk
